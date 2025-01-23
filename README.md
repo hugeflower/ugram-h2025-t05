@@ -1,3 +1,8 @@
+Charlie Brassard 536 874 757
+Sandrine Comeau 111 156 006
+Hugo Lafleur 909 199 969
+Alexis Leduc 536 784 932
+
 # ugram-h2025
 
 # Technologies
