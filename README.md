@@ -8,7 +8,7 @@ Alexis Leduc 536 784 932
 # Technologies
 - Docker
 - AWS
-- Database a determiner (entity manager)
+- database : PostgreSQL
 - API REST
 
 ## Backend
@@ -36,7 +36,5 @@ Alexis Leduc 536 784 932
 ```npm run dev```
 
 ## Pipeline CI/CD
-- Github action
-
-## Deployment
-- AWS
+- CI: Github action 
+- CD: a determiner (voir ce qui se dit dans le cours)
