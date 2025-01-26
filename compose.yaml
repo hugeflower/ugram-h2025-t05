@@ -3,39 +3,39 @@ name: ugram
 services:
   backend:
     build:
-      context: ./backend/app
+      context: ./backend/ugram
     ports:
-      - 8080:8080
+      - 8181:8181
+#    depends_on:
+#      postgres:
+#        condition: service_healthy
+#    environment:
+#      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5000/bdpostgres
+#      - SPRING_DATASOURCE_USERNAME=equipe5
+#      - SPRING_DATASOURCE_PASSWORD=ave_caesar
   frontend:
     build:
       context: ./frontend/ugram
     ports:
       - 3000:3000
-    depends_on:
-      postgres:
-        condition: service_healthy
-    environment:
-      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5000/bdpostgres
-      - SPRING_DATASOURCE_USERNAME=equipe5
-      - SPRING_DATASOURCE_PASSWORD=ave_caesar
-  postgres:
-    image: postgres
-    restart: 
-    secrets:
-      - db-password
-    ports:
-      -"5000:5000"
-    container_name: postgres
-    environment:
-      - POSTGRES_USER=equipe5
-      - POSTGRES_PASSWORD=ave_caesar
-      - POSTGRES_DB=bdpostgres
-    healthcheck:
-      test: ["CMD-SHELL", "pg_isready"]
-      interval: 5s
-      timeout: 5s
-      retries: 5
-    volumes:
-      - pgdata: /var/lib/postgresql/data
-volumes:
-  pgdata:
+#  postgres:
+#    image: postgres
+#    restart: 
+#    secrets:
+#      - db-password
+#    ports:
+#     -"5000:5000"
+#    container_name: postgres
+#   environment:
+#      - POSTGRES_USER=equipe5
+#      - POSTGRES_PASSWORD=ave_caesar
+#      - POSTGRES_DB=bdpostgres
+#    healthcheck:
+#      test: ["CMD-SHELL", "pg_isready"]
+#      interval: 5s
+#      timeout: 5s
+#      retries: 5
+#    volumes:
+#      - pgdata: /var/lib/postgresql/data
+#volumes:
+# pgdata:
