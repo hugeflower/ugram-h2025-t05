@@ -28,12 +28,9 @@ Alexis Leduc 536 784 932
   - Husky
   - Zod (validation de forms)
 
-    
-### Setup
-```npm install```
 
 ### Start app
-```npm run dev```
+```docker compose up -d```
 
 ## Pipeline CI/CD
 - CI: Github action 
