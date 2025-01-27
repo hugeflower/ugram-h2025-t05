@@ -4,9 +4,6 @@
 2. ```mvn compile```
 3. ```mvn spring-boot:run```
 
-## Docker
-```docker-compose up -d```
-
 ## Swagger
 The `springdoc` library was used for API documentation and integration with Swagger UI. ([Documentation](https://springdoc.org))
 
