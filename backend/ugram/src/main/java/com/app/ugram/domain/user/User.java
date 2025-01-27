@@ -1,8 +1,8 @@
 package com.app.ugram.domain.user;
 
-import java.util.UUID;
-
 import com.app.ugram.domain.utils.Email;
+
+import java.util.UUID;
 
 public class User {
     private UUID id;
@@ -33,6 +33,7 @@ public class User {
         if (obj == this) {
             return true;
         }
+
         if (!(obj instanceof User)) {
             return false;
         }
@@ -40,5 +41,3 @@ public class User {
         return user.id.equals(this.id);
     }
 }
-
-
