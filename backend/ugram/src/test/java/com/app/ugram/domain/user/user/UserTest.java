@@ -1,10 +1,8 @@
 package com.app.ugram.domain.user.user;
 
-import org.junit.jupiter.api.BeforeEach;
-import org.junit.jupiter.api.Test;
-
 import com.app.ugram.domain.user.User;
 import com.app.ugram.fixtures.UserFixture;
+import org.junit.jupiter.api.Test;
 
 import static org.junit.jupiter.api.Assertions.assertFalse;
 import static org.junit.jupiter.api.Assertions.assertTrue;
@@ -20,6 +18,7 @@ public class UserTest {
 
         assertTrue(result);
     }
+
     @Test
     public void givenTwoDifferentUser_whenEquals_shouldReturnFalse() {
         User user1 = UserFixture.ANY_EXISTING_USER;

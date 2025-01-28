@@ -1,9 +1,9 @@
 package com.app.ugram.fixtures;
 
-import java.util.UUID;
-
 import com.app.ugram.domain.user.User;
 import com.app.ugram.domain.utils.Email;
+
+import java.util.UUID;
 
 public class UserFixture {
     public static final String ANY_NAME = "Poulpe Gluant";
