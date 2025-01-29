@@ -1,5 +1,8 @@
 package com.app.ugram.api.user;
 
+import com.app.ugram.api.user.mapper.UserResponseMapper;
+import com.app.ugram.api.user.response.UserResponse;
+import com.app.ugram.domain.user.User;
 import com.app.ugram.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -26,22 +29,16 @@ public class UserResource {
     }
 
     @GetMapping
-    public ResponseEntity<List<UserResponseDto>>  getAllUsers() {
+    public ResponseEntity<List<UserResponse>>  getAllUsers() {
+        List<UserResponse> response = UserResponseMapper.from(service.getAllUsers());
 
-        List<UserResponseDto> userResponseDtosList = service.getAllUsers();
-
-        return ResponseEntity
-                .ok()
-                .body(userResponseDtosList);
+        return ResponseEntity.ok().body(response);
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<UserResponseDto>  getUserById(UUID id) {
+    public ResponseEntity<UserResponse> getUserById(UUID id) {
+        UserResponse response = UserResponseMapper.from(service.getUserById(id));
 
-        UserResponseDto userResponseDto = service.getUserById(id);
-
-        return ResponseEntity
-                .ok()
-                .body(userResponseDto);
+        return ResponseEntity.ok().body(response);
     }
 }

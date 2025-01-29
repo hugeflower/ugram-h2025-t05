@@ -9,12 +9,13 @@ import java.util.UUID;
 import org.springframework.stereotype.Repository;
 
 @Repository
-public class UserRepositortyInMemory implements UserRepository {
+public class InMemoryUserRepository implements UserRepository {
     @Override
     public List<User> findAll() {
         //à modifier un coup qu'on va avoir la bd
         Email email = new Email("email@email.com");
         User user = User.create("test", email);
+
         return List.of(user);
     }
 
@@ -23,6 +24,7 @@ public class UserRepositortyInMemory implements UserRepository {
         //à modifier un coup qu'on va avoir la bd
         Email email = new Email("email@email.com");
         User user = User.create("test", email);
+
         return user;
     }
 }
