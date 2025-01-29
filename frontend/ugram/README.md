@@ -7,6 +7,24 @@ Currently, two official plugins are available:
 - [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react/README.md) uses [Babel](https://babeljs.io/) for Fast Refresh
 - [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
 
+## Building and running your image
+
+If you want to build this specific image :
+`docker build -t frontend .`
+
+The image will be visible in Docker Desktop with the name you chose (in this case frontend)
+
+You can run the image with this command `docker run -d frontend .` or click run in Docker Desktop
+
+You can use the `-d` flag to run in detached mode (as a background task instead of using your current terminal)
+
+Your application will be available at http://localhost:3000.
+
+`docker compose up [-d]` also works at this level to start the docker file in one command.
+
+### References
+* [Docker's Node.js guide](https://docs.docker.com/language/nodejs/)
+
 ## Expanding the ESLint configuration
 
 If you are developing a production application, we recommend updating the configuration to enable type aware lint rules:
