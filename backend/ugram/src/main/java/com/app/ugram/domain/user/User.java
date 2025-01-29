@@ -5,9 +5,9 @@ import com.app.ugram.domain.utils.Email;
 import java.util.UUID;
 
 public class User {
-    private UUID id;
-    private String name;
-    private Email email;
+    private final UUID id;
+    private final String name;
+    private final Email email;
 
     private User(UUID id, String name, Email email) {
         this.id = id;
@@ -34,10 +34,9 @@ public class User {
             return true;
         }
 
-        if (!(obj instanceof User)) {
+        if (!(obj instanceof User user)) {
             return false;
         }
-        User user = (User) obj;
         return user.id.equals(this.id);
     }
 

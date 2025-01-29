@@ -3,10 +3,10 @@ package com.app.ugram.infrastructure;
 import com.app.ugram.domain.user.User;
 import com.app.ugram.domain.user.UserRepository;
 import com.app.ugram.domain.utils.Email;
+import org.springframework.stereotype.Repository;
 
 import java.util.List;
 import java.util.UUID;
-import org.springframework.stereotype.Repository;
 
 @Repository
 public class InMemoryUserRepository implements UserRepository {

@@ -1,7 +1,5 @@
 package com.app.ugram.service;
 
-import com.app.ugram.api.user.mapper.UserResponseMapper;
-import com.app.ugram.api.user.response.UserResponse;
 import com.app.ugram.domain.user.User;
 import com.app.ugram.domain.user.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
