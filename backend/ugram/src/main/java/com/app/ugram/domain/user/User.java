@@ -24,6 +24,14 @@ public class User {
         return new User(id, name, email);
     }
 
+    public UserDto toDto() {
+        return new UserDto(
+                id,
+                name,
+                email
+        );
+    }
+
     @Override
     public int hashCode() {
         return super.hashCode();
