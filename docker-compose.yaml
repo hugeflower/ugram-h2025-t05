@@ -1,6 +1,19 @@
 
 name: ugram
 services:
+  postgres:
+    image: postgres:latest
+    environment:
+      POSTGRES_USER: user
+      POSTGRES_PASSWORD: password
+      POSTGRES_DB: ugram-dev
+    ports:
+      - 5432:5432
+    volumes:
+      - postgres_data:/var/lib/postgresql/data
+    networks:
+      - ugram-network
+
   backend:
     build:
       context: ./backend/ugram
@@ -8,13 +21,9 @@ services:
       - 8181:8181
     networks:
       - ugram-network
-#    depends_on:
-#      postgres:
-#        condition: service_healthy
-#    environment:
-#      - SPRING_DATASOURCE_URL=jdbc:postgresql://postgres:5000/bdpostgres
-#      - SPRING_DATASOURCE_USERNAME=equipe5
-#      - SPRING_DATASOURCE_PASSWORD=ave_caesar
+    depends_on:
+    - postgres
+
   frontend:
     build:
       context: ./frontend/ugram
@@ -24,27 +33,10 @@ services:
       - ugram-network
     depends_on:
       - backend
-#  postgres:
-#    image: postgres
-#    restart: 
-#    secrets:
-#      - db-password
-#    ports:
-#     -"5000:5000"
-#    container_name: postgres
-#   environment:
-#      - POSTGRES_USER=equipe5
-#      - POSTGRES_PASSWORD=ave_caesar
-#      - POSTGRES_DB=bdpostgres
-#    healthcheck:
-#      test: ["CMD-SHELL", "pg_isready"]
-#      interval: 5s
-#      timeout: 5s
-#      retries: 5
-#    volumes:
-#      - pgdata: /var/lib/postgresql/data
+
 networks:
   ugram-network:
     driver: bridge
-#volumes:
-# pgdata:
+
+volumes:
+  postgres_data:
