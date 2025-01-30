@@ -1,15 +1,15 @@
 package com.app.ugram.api.user;
 
-import com.app.ugram.api.user.mapper.UserResponseMapper;
+import com.app.ugram.api.user.mapper.UserMapper;
+import com.app.ugram.api.user.request.UserRequest;
 import com.app.ugram.api.user.response.UserResponse;
+import com.app.ugram.domain.user.User;
 import com.app.ugram.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.web.bind.annotation.GetMapping;
-import org.springframework.web.bind.annotation.PostMapping;
-import org.springframework.web.bind.annotation.RequestMapping;
-import org.springframework.web.bind.annotation.RestController;
+import org.springframework.web.bind.annotation.*;
 
+import java.net.URI;
 import java.util.List;
 import java.util.UUID;
 
@@ -23,27 +23,26 @@ public class UserResource {
         this.service = service;
     }
 
-    @GetMapping("/health")
-    public String healthCheck() {
-        return service.healthCheck();
-    }
-
     @GetMapping
     public ResponseEntity<List<UserResponse>> getAllUsers() {
-        List<UserResponse> response = UserResponseMapper.from(service.getAllUsers());
+        List<UserResponse> response = UserMapper.from(service.getAllUsers());
 
         return ResponseEntity.ok().body(response);
     }
 
     @GetMapping("/{id}")
     public ResponseEntity<UserResponse> getUserById(UUID id) {
-        UserResponse response = UserResponseMapper.from(service.getUserById(id));
+        UserResponse response = UserMapper.from(service.getUserById(id));
 
         return ResponseEntity.ok().body(response);
     }
 
     @PostMapping()
-    public void save() {
-        // TODO: not implemented yet
+    public ResponseEntity<String> save(@RequestBody UserRequest request) {
+        User user = UserMapper.from(request);
+        service.save(user);
+        URI location = URI.create(String.format("/users/%s", user.getId().toString()));
+
+        return ResponseEntity.created(location).build();
     }
 }

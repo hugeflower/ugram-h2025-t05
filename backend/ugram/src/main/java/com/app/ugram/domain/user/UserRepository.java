@@ -5,6 +5,8 @@ import java.util.UUID;
 
 public interface UserRepository {
     List<User> findAll();
+
     User findById(UUID id);
-    void save();
+
+    void save(User user);
 }
