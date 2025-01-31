@@ -1,5 +1,5 @@
 import { Button } from "@material-tailwind/react";
-type Props = {
+interface Props {
     text: string;
     size?: 'sm' | 'md' | 'lg';
 
