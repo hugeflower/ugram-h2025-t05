@@ -17,10 +17,6 @@ public class UserService {
         this.userRepository = userRepository;
     }
 
-    public String healthCheck() {
-        return "Azathoth is lurking in the shadows... Be on your guard!";
-    }
-
     public List<User> getAllUsers() {
         return userRepository.findAll();
     }
@@ -29,7 +25,7 @@ public class UserService {
         return userRepository.findById(id);
     }
 
-    public void save() {
-        userRepository.save();
+    public void create(User user) {
+        userRepository.create(user);
     }
 }

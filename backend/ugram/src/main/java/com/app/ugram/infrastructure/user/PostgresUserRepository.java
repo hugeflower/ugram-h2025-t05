@@ -12,10 +12,12 @@ import java.util.UUID;
 @Component
 public class PostgresUserRepository implements UserRepository {
     private final PostgresUserClient client;
+
     @Autowired
     public PostgresUserRepository(PostgresUserClient client) {
         this.client = client;
     }
+
     @Override
     public List<User> findAll() {
         List<UserModel> models = client.findAll();
@@ -31,9 +33,8 @@ public class PostgresUserRepository implements UserRepository {
     }
 
     @Override
-    public void save() {
-        // todo : map domain to model
-        // UserModel model = UserModelMapper.from(user)
-        // client.save(model);
+    public void create(User user) {
+        UserModel model = UserModelMapper.from(user);
+        client.save(model);
     }
 }
