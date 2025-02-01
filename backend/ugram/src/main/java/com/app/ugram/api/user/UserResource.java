@@ -38,9 +38,9 @@ public class UserResource {
     }
 
     @PostMapping()
-    public ResponseEntity<String> save(@RequestBody UserRequest request) {
+    public ResponseEntity<String> create(@RequestBody UserRequest request) {
         User user = UserMapper.from(request);
-        service.save(user);
+        service.create(user);
         URI location = URI.create(String.format("/users/%s", user.getId().toString()));
 
         return ResponseEntity.created(location).build();

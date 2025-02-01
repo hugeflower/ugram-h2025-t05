@@ -33,7 +33,7 @@ public class PostgresUserRepository implements UserRepository {
     }
 
     @Override
-    public void save(User user) {
+    public void create(User user) {
         UserModel model = UserModelMapper.from(user);
         client.save(model);
     }

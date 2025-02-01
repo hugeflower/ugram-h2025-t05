@@ -8,5 +8,5 @@ public interface UserRepository {
 
     User findById(UUID id);
 
-    void save(User user);
+    void create(User user);
 }
