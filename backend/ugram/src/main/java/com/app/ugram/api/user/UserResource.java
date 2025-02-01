@@ -6,6 +6,7 @@ import com.app.ugram.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.GetMapping;
+import org.springframework.web.bind.annotation.PostMapping;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
@@ -17,7 +18,7 @@ import java.util.UUID;
 public class UserResource {
     private final UserService service;
 
-    @Autowired // dependency injection
+    @Autowired
     public UserResource(UserService service) {
         this.service = service;
     }
@@ -39,5 +40,10 @@ public class UserResource {
         UserResponse response = UserResponseMapper.from(service.getUserById(id));
 
         return ResponseEntity.ok().body(response);
+    }
+
+    @PostMapping()
+    public void save() {
+        // TODO: not implemented yet
     }
 }

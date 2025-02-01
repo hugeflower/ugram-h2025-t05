@@ -12,7 +12,7 @@ import java.util.UUID;
 public class UserService {
     private final UserRepository userRepository;
 
-    @Autowired // injection
+    @Autowired
     public UserService(UserRepository userRepository) {
         this.userRepository = userRepository;
     }
@@ -27,5 +27,9 @@ public class UserService {
 
     public User getUserById(UUID id) {
         return userRepository.findById(id);
+    }
+
+    public void save() {
+        userRepository.save();
     }
 }
