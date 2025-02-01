@@ -1,14 +1,13 @@
 import withMT from "@material-tailwind/react/utils/withMT/index.js";
 
-
 withMT({
-    content: [
-        "./src/**/*.{ts,tsx}",
-        ".node_modules/@material-tailwind/react/components/**/*.{ts,tsx}",
-        ".node_modules/@material-tailwind/react/theme/components/**/*.{ts,tsx}",
-    ],
-    theme: {
-        extend: {},
-    },
-    plugins: [],
+  content: [
+    "./src/**/*.{ts,tsx}",
+    ".node_modules/@material-tailwind/react/components/**/*.{ts,tsx}",
+    ".node_modules/@material-tailwind/react/theme/components/**/*.{ts,tsx}",
+  ],
+  theme: {
+    extend: {},
+  },
+  plugins: [],
 });
