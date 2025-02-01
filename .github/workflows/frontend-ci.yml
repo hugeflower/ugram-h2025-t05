@@ -29,6 +29,6 @@ jobs:
         run: npm run build
         working-directory: ./frontend/ugram
 
-      - name: lint:check
+      - name: lint
         run: npm run lint:check
         working-directory: ./frontend/ugram
