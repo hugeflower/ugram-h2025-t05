@@ -20,7 +20,7 @@ export default [
   pluginReact.configs.flat.recommended,
   {
     rules: {
-      "react/react-in-jsx-scope": "off", // Plus besoin de `import React from "react"` avec React 17+
+      "react/react-in-jsx-scope": "off",
       "prettier/prettier": ["error", { endOfLine: "auto" }],
     },
   },
