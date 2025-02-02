@@ -11,16 +11,56 @@ public class UserModel {
     private String id;
     private String name;
     private String email;
+    private String lastName;
+    private String firstName;
+    private String phoneNumber;
+    private String registrationDate;
+    private String profilePictureUrl;
 
-    public UserModel(String id, String name, String email) {
+    public UserModel(String id, String userName, String email, String lastName, String firstName, String phoneNumber, String registrationDate,
+                     String profilePictureUrl) {
         this.id = id;
-        this.name = name;
+        this.name = userName;
         this.email = email;
+        this.lastName = lastName;
+        this.firstName = firstName;
+        this.phoneNumber = phoneNumber;
+        this.registrationDate = registrationDate;
+        this.profilePictureUrl = profilePictureUrl;
     }
 
-    public UserModel() { }
+    public UserModel() {
+    }
 
     public String getId() {
         return id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public String getEmail() {
+        return email;
+    }
+
+    public String getLastName() {
+        return lastName;
+    }
+
+    public String getFirstName() {
+        return firstName;
+    }
+
+    public String getPhoneNumber() {
+        return phoneNumber;
+    }
+
+    public String getRegistrationDate() {
+        return registrationDate;
+    }
+
+    public String getProfilePictureUrl() {
+        return profilePictureUrl;
     }
 }
