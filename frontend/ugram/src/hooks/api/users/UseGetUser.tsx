@@ -1,35 +1,36 @@
 import { useEffect, useState } from "react";
 import axios from "axios";
+import { getUserUrl } from "./endpoints";
 
-export const callUserApi = (userId: string) => {
+export const useGetUser = (userId: string) => {
   const [user, setUser] = useState(null);
-  const [isLoading, setIsLoading] = useState(false);
-  const [error, setError] = useState(null);
+  const [isLoading, setIsLoading] = useState<boolean>(false);
+  const [error, setError] = useState<string | null>(null);
 
-  const fetchUser = async () => {
+  const fetchUser = () => {
     setIsLoading(true);
+    setError(null);
 
     axios
-      .get(import.meta.env.BASE_URL + import.meta.env.USERS, {
+      .get(import.meta.env.BASE_URL + getUserUrl, {
         params: {
           ID: userId,
         },
       })
       .then((response) => {
         setUser(response.data);
-        setIsLoading(false);
       })
       .catch((error) => {
         setError(error.message);
+      })
+      .finally(() => {
         setIsLoading(false);
       });
-
-    setIsLoading(false);
   };
 
   useEffect(() => {
     fetchUser();
-  }, []);
+  }, [userId]);
 
   return { user, isLoading, error };
 };
