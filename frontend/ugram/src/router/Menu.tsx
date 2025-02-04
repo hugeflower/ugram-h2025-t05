@@ -1,0 +1,55 @@
+import {
+  IconButton,
+  SpeedDial,
+  SpeedDialHandler,
+  SpeedDialContent,
+} from "@material-tailwind/react";
+import {
+  PlusIcon,
+  HomeIcon,
+  UserCircleIcon,
+  AdjustmentsHorizontalIcon,
+} from "@heroicons/react/24/outline";
+import { NavIcon } from "@/router/NavIcon.tsx";
+import { routes } from "@/router/routes.ts";
+
+interface Props {
+  className: string;
+}
+
+function Menu({ className }: Props) {
+  return (
+    <div className={className}>
+      <SpeedDial>
+        <SpeedDialHandler>
+          <IconButton
+            size="lg"
+            className="rounded-full bg-linear-to-r/srgb from-violet-600 to-blue-900"
+          >
+            <PlusIcon className="h-7 w-7 transition-transform group-hover:rotate-45" />
+          </IconButton>
+        </SpeedDialHandler>
+
+        <SpeedDialContent>
+          <NavIcon
+            name={routes.home.name}
+            route={routes.home.path}
+            icon={<HomeIcon />}
+          />
+          <NavIcon
+            name={routes.settings.name}
+            route={routes.settings.path}
+            icon={<AdjustmentsHorizontalIcon />}
+          />
+          <NavIcon
+            name={routes.profile.name}
+            route={routes.profile.path}
+            icon={<UserCircleIcon />}
+          />
+        </SpeedDialContent>
+      </SpeedDial>
+    </div>
+  );
+}
+
+export { Menu };
