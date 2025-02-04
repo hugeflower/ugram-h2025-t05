@@ -1,0 +1,26 @@
+package com.app.ugram.api.publication.builder;
+
+import com.app.ugram.api.publication.request.PublicationRequest;
+import com.app.ugram.domain.publication.Description;
+import com.app.ugram.domain.mention.Mention;
+import com.app.ugram.domain.publication.Publication;
+import com.app.ugram.domain.tag.Tag;
+import com.app.ugram.domain.time.UTCDateTime;
+import com.app.ugram.domain.utils.Url;
+
+import java.time.Instant;
+import java.util.List;
+import java.util.UUID;
+
+public class PublicationBuilder {
+    public static Publication build(PublicationRequest request) {
+        UUID userId = UUID.fromString(request.userId());
+        Url pictureUrl = new Url(request.pictureUrl());
+        Description description = new Description(request.description());
+        List<Tag> tags = request.tags().stream().map(TagBuilder::build).toList();
+        List<Mention> mentions = request.mentions().stream().map(MentionBuilder::build).toList();
+        UTCDateTime creationDate = new UTCDateTime(Instant.now());
+
+        return Publication.create(userId, description, tags, pictureUrl, mentions, creationDate);
+    }
+}

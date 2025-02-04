@@ -2,8 +2,9 @@ package com.app.ugram.api.user.mapper;
 
 import com.app.ugram.api.user.request.UserRequest;
 import com.app.ugram.api.user.response.UserResponse;
-import com.app.ugram.domain.time.GMTDate;
+import com.app.ugram.domain.time.UTCDateTime;
 import com.app.ugram.domain.user.User;
+import com.app.ugram.domain.user.UserName;
 import com.app.ugram.domain.utils.Email;
 import com.app.ugram.domain.utils.PhoneNumber;
 
@@ -20,13 +21,14 @@ public final class UserMapper {
     }
 
     public static User from(UserRequest request) {
+        UserName userName = new UserName(request.userName());
         Email email = new Email(request.email());
         PhoneNumber phoneNumber = new PhoneNumber(request.phoneNumber());
         Instant instant = Instant.parse(request.registrationDate()); // todo : handle error
-        GMTDate registrationDate = new GMTDate(instant);
+        UTCDateTime registrationDate = new UTCDateTime(instant);
 
         return User.create(
-            request.userName(),
+            userName,
             email,
             request.lastName(),
             request.firstName(),

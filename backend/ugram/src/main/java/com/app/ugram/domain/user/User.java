@@ -1,6 +1,6 @@
 package com.app.ugram.domain.user;
 
-import com.app.ugram.domain.time.GMTDate;
+import com.app.ugram.domain.time.UTCDateTime;
 import com.app.ugram.domain.utils.Email;
 import com.app.ugram.domain.utils.PhoneNumber;
 
@@ -8,15 +8,15 @@ import java.util.UUID;
 
 public class User {
     private final UUID id;
-    private final String userName;
+    private final UserName userName;
     private final Email email;
     private final String lastName;
     private final String firstName;
     private final PhoneNumber phoneNumber;
-    private final GMTDate registrationDate;
+    private final UTCDateTime registrationDate;
     private final String profilePictureUrl;
 
-    private User(UUID id, String userName, Email email, String lastName, String firstName, PhoneNumber phoneNumber, GMTDate registrationDate,
+    private User(UUID id, UserName userName, Email email, String lastName, String firstName, PhoneNumber phoneNumber, UTCDateTime registrationDate,
                  String profilePictureUrl) {
         this.id = id;
         this.userName = userName;
@@ -28,14 +28,14 @@ public class User {
         this.profilePictureUrl = profilePictureUrl;
     }
 
-    public static User create(String userName, Email email, String lastName, String firstName, PhoneNumber phoneNumber, GMTDate registrationDate,
+    public static User create(UserName userName, Email email, String lastName, String firstName, PhoneNumber phoneNumber, UTCDateTime registrationDate,
                               String profilePictureUrl) {
         UUID id = UUID.randomUUID();
         return new User(id, userName, email, lastName, firstName, phoneNumber, registrationDate, profilePictureUrl);
     }
 
-    public static User rebuild(UUID id, String userName, Email email, String lastName, String firstName, PhoneNumber phoneNumber, GMTDate registrationDate,
-                               String profilePictureUrl) {
+    public static User rebuild(UUID id, UserName userName, Email email, String lastName, String firstName, PhoneNumber phoneNumber,
+                               UTCDateTime registrationDate, String profilePictureUrl) {
         return new User(id, userName, email, lastName, firstName, phoneNumber, registrationDate, profilePictureUrl);
     }
 
@@ -59,7 +59,7 @@ public class User {
         return id;
     }
 
-    public String getUserName() {
+    public UserName getUserName() {
         return userName;
     }
 
@@ -79,7 +79,7 @@ public class User {
         return phoneNumber;
     }
 
-    public GMTDate getRegistrationDate() {
+    public UTCDateTime getRegistrationDate() {
         return registrationDate;
     }
 
