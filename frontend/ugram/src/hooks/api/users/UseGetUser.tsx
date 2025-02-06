@@ -11,14 +11,9 @@ export const useGetUser = (userId: string) => {
     setError(null);
 
     fetch(`${import.meta.env.VITE_API_BASE_URL}${getUserUrl}?ID=${userId}`)
-      .then((response) => {
-        if (!response.ok) {
-          setError(`Error: ${response.status}`);
-        }
-        return response.json();
-      })
-      .then((data) => {
-        setUser(data);
+      .then(async (response) => {
+        const userData = await response.json();
+        setUser(userData);
       })
       .catch((error) => {
         setError(error.message);
