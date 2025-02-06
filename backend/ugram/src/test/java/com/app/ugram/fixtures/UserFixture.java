@@ -17,7 +17,6 @@ public class UserFixture {
     public static final String ANY_FIRST_NAME = "Poulpe";
     public static final PhoneNumber ANY_PHONE_NUMBER = new PhoneNumber("666-666-6666");
     public static final UTCDateTime ANY_REGISTRATION_DATE = new UTCDateTime(2025, 1, 1);
-    public static final String ANY_PROFILE_PICTURE_URL = "https://www.elexir-fantomatique.com";
 
     // User 2
     public static final UserName ANY_OTHER_USERNAME = new UserName("grenouille.immobile");
@@ -25,12 +24,9 @@ public class UserFixture {
     public static final String ANY_OTHER_FIRST_NAME = "Grenouille";
     public static final String ANY_OTHER_LAST_NAME = "Immobile";
     public static final PhoneNumber ANY_OTHER_PHONE_NUMBER = new PhoneNumber("555-555-5555");
-    public static final UTCDateTime ANY_OTHER_REGISTRATION_DATE = new UTCDateTime(2024, 9, 2);
-    public static final String ANY_OTHER_PROFILE_PICTURE_URL = "https://www.sous-marin.com";
 
     public static User ANY_EXISTING_USER =
-        User.rebuild(ANY_UUID, ANY_USERNAME, ANY_EMAIL, ANY_LAST_NAME, ANY_FIRST_NAME, ANY_PHONE_NUMBER, ANY_REGISTRATION_DATE, ANY_PROFILE_PICTURE_URL);
+        User.rebuild(ANY_UUID, ANY_USERNAME, ANY_EMAIL, ANY_LAST_NAME, ANY_FIRST_NAME, ANY_PHONE_NUMBER, ANY_REGISTRATION_DATE);
     public static User ANY_NEW_USER =
-        User.create(ANY_OTHER_USERNAME, ANY_OTHER_EMAIL, ANY_OTHER_LAST_NAME, ANY_OTHER_FIRST_NAME, ANY_OTHER_PHONE_NUMBER, ANY_OTHER_REGISTRATION_DATE,
-            ANY_OTHER_PROFILE_PICTURE_URL);
+        User.create(ANY_OTHER_USERNAME, ANY_OTHER_EMAIL, ANY_OTHER_LAST_NAME, ANY_OTHER_FIRST_NAME, ANY_OTHER_PHONE_NUMBER);
 }

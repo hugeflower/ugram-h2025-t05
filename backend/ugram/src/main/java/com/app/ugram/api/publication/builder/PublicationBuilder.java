@@ -15,7 +15,7 @@ import java.util.UUID;
 public class PublicationBuilder {
     public static Publication build(PublicationRequest request) {
         UUID userId = UUID.fromString(request.userId());
-        Url pictureUrl = new Url(request.pictureUrl());
+        Url pictureUrl = new Url(null); // todo add picture url from aws s3 after upload
         Description description = new Description(request.description());
         List<Tag> tags = request.tags().stream().map(TagBuilder::build).toList();
         List<Mention> mentions = request.mentions().stream().map(MentionBuilder::build).toList();

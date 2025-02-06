@@ -18,8 +18,7 @@ public class UserModelMapper {
             user.getLastName(),
             user.getFirstName(),
             user.getPhoneNumber().toString(),
-            user.getRegistrationDate().toString(),
-            user.getProfilePictureUrl()
+            user.getRegistrationDate().toString()
         );
     }
 
@@ -38,8 +37,7 @@ public class UserModelMapper {
             userModel.getLastName(),
             userModel.getFirstName(),
             phoneNumber,
-            registrationDate,
-            userModel.getProfilePictureUrl()
+            registrationDate
         );
     }
 }

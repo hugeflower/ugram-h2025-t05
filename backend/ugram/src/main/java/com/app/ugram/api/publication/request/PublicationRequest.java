@@ -6,7 +6,6 @@ import java.util.List;
 
 public record PublicationRequest(
     String userId,
-    String pictureUrl,
     @Nullable
     String description,
     @Nullable
