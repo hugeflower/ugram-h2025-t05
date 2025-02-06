@@ -4,3 +4,11 @@ Button{
     @apply cursor-pointer;
 }
 
+body {
+    @apply bg-gradient-to-b from-blue-950 from-10% via-gray-900 via-30% to-gray-950 to-90%;
+}
+
+.title {
+    @apply text-4xl text-indigo-500;
+}
+
