@@ -1,5 +1,4 @@
 import { useEffect, useState } from "react";
-import axios from "axios";
 import { getUserUrl } from "./endpoints";
 
 export const useGetUser = (userId: string) => {
@@ -11,14 +10,15 @@ export const useGetUser = (userId: string) => {
     setIsLoading(true);
     setError(null);
 
-    axios
-      .get(import.meta.env.BASE_URL + getUserUrl, {
-        params: {
-          ID: userId,
-        },
-      })
+    fetch(`${import.meta.env.VITE_API_BASE_URL}${getUserUrl}?ID=${userId}`)
       .then((response) => {
-        setUser(response.data);
+        if (!response.ok) {
+          setError(`Erreur ${response.status}`);
+        }
+        return response.json();
+      })
+      .then((data) => {
+        setUser(data);
       })
       .catch((error) => {
         setError(error.message);
