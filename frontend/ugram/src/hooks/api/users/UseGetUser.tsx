@@ -13,7 +13,7 @@ export const useGetUser = (userId: string) => {
     fetch(`${import.meta.env.VITE_API_BASE_URL}${getUserUrl}?ID=${userId}`)
       .then((response) => {
         if (!response.ok) {
-          setError(`Erreur ${response.status}`);
+          setError(`Error: ${response.status}`);
         }
         return response.json();
       })
