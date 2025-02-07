@@ -24,3 +24,4 @@ public class PublicationBuilder {
         return Publication.create(userId, description, tags, pictureUrl, mentions, creationDate);
     }
 }
+

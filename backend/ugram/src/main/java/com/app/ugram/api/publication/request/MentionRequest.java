@@ -1,7 +1,7 @@
 package com.app.ugram.api.publication.request;
 
 public record MentionRequest(
-    String userId,
+    String mentionedUserId,
     String username,
     String publicationId
 ) { }

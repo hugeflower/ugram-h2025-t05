@@ -10,13 +10,13 @@ public class MentionModel {
     @Id
     private String id;
     private String publicationId;
-    private String userId;
+    private String mentionedUserId;
     private String username;
 
-    public MentionModel(String id, String publicationId, String userId, String username) {
+    public MentionModel(String id, String publicationId, String mentionedUserId, String username) {
         this.id = id;
         this.publicationId = publicationId;
-        this.userId = userId;
+        this.mentionedUserId = mentionedUserId;
         this.username = username;
     }
 
@@ -30,8 +30,8 @@ public class MentionModel {
         return publicationId;
     }
 
-    public String getUserId() {
-        return userId;
+    public String getMentionedUserId() {
+        return mentionedUserId;
     }
 
     public String getUsername() {

@@ -8,10 +8,10 @@ import java.util.UUID;
 
 public class MentionBuilder {
     public static Mention build(MentionRequest request) {
-        UUID userId = UUID.fromString(request.userId());
+        UUID mentionedUserId = UUID.fromString(request.mentionedUserId());
         UserName username = new UserName(request.username());
         UUID publicationId = UUID.fromString(request.publicationId());
 
-        return Mention.create(userId, username, publicationId);
+        return Mention.create(mentionedUserId, username, publicationId);
     }
 }
