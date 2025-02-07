@@ -1,4 +1,4 @@
-export type UserModel = {
+export type UserSchema = {
   id: string;
   userName: string;
   email: string;
@@ -6,5 +6,4 @@ export type UserModel = {
   firstName: string;
   phoneNumber: string;
   registrationDate: string;
-  profilePictureUrl: string;
 };
