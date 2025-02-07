@@ -1,7 +1,9 @@
 import { Logo } from "@/components/system/Logo.tsx";
 import { Avatar } from "@material-tailwind/react";
+// import {useGetUser} from "@/hooks/users/UseGetUser.tsx";
 
 function Profile() {
+  // const { data, isLoading, error } = useGetUser(userId); ### usage example
   return (
     <>
       <section className={"bg-gradient-to-t from-zinc-900 to-blue-800"}>
