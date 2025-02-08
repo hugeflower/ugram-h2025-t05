@@ -6,9 +6,7 @@ import com.app.ugram.domain.tag.Tag;
 import java.util.UUID;
 
 public class TagBuilder {
-    public static Tag build(TagRequest request) {
-        UUID publicationId = UUID.fromString(request.publicationId());
-
-        return Tag.create(request.name(), publicationId);
+    public static Tag build(TagRequest request, UUID publicationId) {
+        return Tag.createNew(request.name(), publicationId);
     }
 }

@@ -1,0 +1,13 @@
+package com.app.ugram.api.publication.response;
+
+import java.util.List;
+
+public record PublicationResponse(
+    String id,
+    String userId,
+    String description,
+    String pictureUrl,
+    List<TagResponse> tags,
+    List<MentionResponse> mentions,
+    String creationDate) {
+}

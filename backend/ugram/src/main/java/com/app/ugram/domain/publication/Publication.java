@@ -9,13 +9,13 @@ import java.util.List;
 import java.util.UUID;
 
 public class Publication {
-    private UUID id;
-    private UUID userId;
-    private Description description;
+    private final UUID id;
+    private final UUID userId;
+    private final Description description;
+    private final Url pictureUrl;
+    private final UTCDateTime creationDate;
     private List<Tag> tags;
-    private Url pictureUrl;
     private List<Mention> mentions;
-    private UTCDateTime creationDate;
 
     private Publication(UUID id, UUID userId, Description description, List<Tag> tags, Url pictureUrl, List<Mention> mentions, UTCDateTime creationDate) {
         this.id = id;
@@ -27,13 +27,14 @@ public class Publication {
         this.creationDate = creationDate;
     }
 
-    public static Publication create(UUID userId, Description description, List<Tag> tags, Url pictureUrl, List<Mention> mentions, UTCDateTime creationDate) {
+    public static Publication createNew(UUID userId, Description description, List<Tag> tags, Url pictureUrl, List<Mention> mentions,
+                                        UTCDateTime creationDate) {
         UUID id = UUID.randomUUID();
         return new Publication(id, userId, description, tags, pictureUrl, mentions, creationDate);
     }
 
-    public static Publication rebuild(UUID id, UUID userId, Description description, List<Tag> tags, Url pictureUrl, List<Mention> mentions,
-                                      UTCDateTime creationDate) {
+    public static Publication createWithId(UUID id, UUID userId, Description description, List<Tag> tags, Url pictureUrl, List<Mention> mentions,
+                                           UTCDateTime creationDate) {
         return new Publication(id, userId, description, tags, pictureUrl, mentions, creationDate);
     }
 
@@ -53,12 +54,20 @@ public class Publication {
         return tags;
     }
 
+    public void setTags(List<Tag> tags) {
+        this.tags = tags;
+    }
+
     public Url getPictureUrl() {
         return pictureUrl;
     }
 
     public List<Mention> getMentions() {
         return mentions;
+    }
+
+    public void setMentions(List<Mention> mentions) {
+        this.mentions = mentions;
     }
 
     public UTCDateTime getCreationDate() {

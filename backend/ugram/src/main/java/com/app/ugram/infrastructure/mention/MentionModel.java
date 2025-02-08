@@ -20,7 +20,8 @@ public class MentionModel {
         this.username = username;
     }
 
-    public MentionModel() { }
+    public MentionModel() {
+    }
 
     public String getId() {
         return id;

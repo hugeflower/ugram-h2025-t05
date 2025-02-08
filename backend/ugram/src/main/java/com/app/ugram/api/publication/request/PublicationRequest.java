@@ -12,4 +12,5 @@ public record PublicationRequest(
     List<TagRequest> tags,
     @Nullable
     List<MentionRequest> mentions
-) { }
+) {
+}

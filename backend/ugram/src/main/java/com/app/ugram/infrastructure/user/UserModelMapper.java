@@ -2,9 +2,9 @@ package com.app.ugram.infrastructure.user;
 
 import com.app.ugram.domain.time.UTCDateTime;
 import com.app.ugram.domain.user.User;
+import com.app.ugram.domain.user.UserName;
 import com.app.ugram.domain.utils.Email;
 import com.app.ugram.domain.utils.PhoneNumber;
-import com.app.ugram.domain.user.UserName;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -30,7 +30,7 @@ public class UserModelMapper {
         Instant instant = Instant.parse(userModel.getRegistrationDate()); // todo : extract to factory
         UTCDateTime registrationDate = new UTCDateTime(instant);
 
-        return User.rebuild(
+        return User.createWithId(
             id,
             userName,
             email,
