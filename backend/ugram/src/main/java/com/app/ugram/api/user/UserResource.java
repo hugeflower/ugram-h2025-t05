@@ -1,5 +1,6 @@
 package com.app.ugram.api.user;
 
+import com.app.ugram.api.user.builder.UserBuilder;
 import com.app.ugram.api.user.mapper.UserMapper;
 import com.app.ugram.api.user.request.UserRequest;
 import com.app.ugram.api.user.response.UserResponse;
@@ -39,7 +40,7 @@ public class UserResource {
 
     @PostMapping()
     public ResponseEntity<String> create(@RequestBody UserRequest request) {
-        User user = UserMapper.from(request);
+        User user = UserBuilder.build(request);
         service.create(user);
         URI location = URI.create(String.format("/users/%s", user.getId().toString()));
 
