@@ -3,7 +3,6 @@ package com.app.ugram.infrastructure.publication;
 import com.app.ugram.domain.publication.Publication;
 import com.app.ugram.domain.publication.PublicationRepository;
 import com.app.ugram.infrastructure.publication.exceptions.PublicationNotFoundException;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -26,10 +25,14 @@ public class PostgresPublicationRepository implements PublicationRepository {
 
     @Override
     public Publication findById(UUID id) {
-        PublicationModel model = client.findById(id.toString()).orElse(null);
+        PublicationModel model = client
+            .findById(id.toString())
+            .orElse(null);
+
         if (model == null) {
             throw new PublicationNotFoundException("Publication not found for id: " + id);
         }
+
         return PublicationModelMapper.from(model);
     }
 }

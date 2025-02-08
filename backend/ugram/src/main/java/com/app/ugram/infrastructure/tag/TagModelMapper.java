@@ -8,17 +8,14 @@ public class TagModelMapper {
     public static TagModel from(Tag tag) {
         return new TagModel(
             tag.getId().toString(),
-            tag.getPublicationId().toString(),
             tag.getName());
     }
 
     public static Tag from(TagModel model) {
         UUID id = UUID.fromString(model.getId());
-        UUID publicationId = UUID.fromString(model.getPublicationId());
         return Tag.createWithId(
             id,
-            model.getName(),
-            publicationId
+            model.getName()
         );
     }
 }

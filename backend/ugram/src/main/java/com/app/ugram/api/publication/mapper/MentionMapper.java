@@ -10,8 +10,7 @@ public class MentionMapper {
         return new MentionResponse(
             mention.getId().toString(),
             mention.getMentionedUserId().toString(),
-            mention.getUsername().toString(),
-            mention.getPublicationId().toString());
+            mention.getUsername().toString());
     }
 
     public static List<MentionResponse> from(List<Mention> mentions) {

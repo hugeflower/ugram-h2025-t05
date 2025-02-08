@@ -7,10 +7,7 @@ import java.util.List;
 
 public class TagMapper {
     public static TagResponse from(Tag tag) {
-        return new TagResponse(
-            tag.getId().toString(),
-            tag.getName(),
-            tag.getPublicationId().toString());
+        return new TagResponse(tag.getId().toString(), tag.getName());
     }
 
     public static List<TagResponse> from(List<Tag> tags) {

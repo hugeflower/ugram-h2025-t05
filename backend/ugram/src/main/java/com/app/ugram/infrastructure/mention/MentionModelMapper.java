@@ -9,7 +9,6 @@ public class MentionModelMapper {
     public static MentionModel from(Mention mention) {
         return new MentionModel(
             mention.getId().toString(),
-            mention.getPublicationId().toString(),
             mention.getMentionedUserId().toString(),
             mention.getUsername().toString()
         );
@@ -17,15 +16,13 @@ public class MentionModelMapper {
 
     public static Mention from(MentionModel model) {
         UUID id = UUID.fromString(model.getId());
-        UUID publicationId = UUID.fromString(model.getPublicationId());
         UserName username = new UserName(model.getUsername());
         UUID mentionedUserId = UUID.fromString(model.getMentionedUserId());
 
         return Mention.createWithId(
             id,
             mentionedUserId,
-            username,
-            publicationId
+            username
         );
     }
 }

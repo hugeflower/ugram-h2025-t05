@@ -7,10 +7,10 @@ import com.app.ugram.domain.user.UserName;
 import java.util.UUID;
 
 public class MentionBuilder {
-    public static Mention build(MentionRequest request, UUID publicationId) {
+    public static Mention build(MentionRequest request) {
         UUID mentionedUserId = UUID.fromString(request.mentionedUserId());
         UserName username = new UserName(request.username());
 
-        return Mention.createNew(mentionedUserId, username, publicationId);
+        return Mention.createNew(mentionedUserId, username);
     }
 }

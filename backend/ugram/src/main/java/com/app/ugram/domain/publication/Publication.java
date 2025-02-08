@@ -54,20 +54,12 @@ public class Publication {
         return tags;
     }
 
-    public void setTags(List<Tag> tags) {
-        this.tags = tags;
-    }
-
     public Url getPictureUrl() {
         return pictureUrl;
     }
 
     public List<Mention> getMentions() {
         return mentions;
-    }
-
-    public void setMentions(List<Mention> mentions) {
-        this.mentions = mentions;
     }
 
     public UTCDateTime getCreationDate() {

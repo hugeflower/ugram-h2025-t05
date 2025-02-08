@@ -6,6 +6,10 @@ import com.app.ugram.domain.publication.Publication;
 import com.app.ugram.domain.tag.Tag;
 import com.app.ugram.domain.time.UTCDateTime;
 import com.app.ugram.domain.utils.Url;
+import com.app.ugram.infrastructure.mention.MentionModel;
+import com.app.ugram.infrastructure.mention.MentionModelMapper;
+import com.app.ugram.infrastructure.tag.TagModel;
+import com.app.ugram.infrastructure.tag.TagModelMapper;
 
 import java.time.Instant;
 import java.util.List;
@@ -13,13 +17,26 @@ import java.util.UUID;
 
 public class PublicationModelMapper {
     public static PublicationModel from(Publication publication) {
-        return new PublicationModel(
+        PublicationModel publicationModel = new PublicationModel(
             publication.getId().toString(),
             publication.getUserId().toString(),
             publication.getDescription().toString(),
             publication.getPictureUrl().toString(),
-            publication.getCreationDate().toString()
+            publication.getCreationDate().toString(),
+            null,
+            null
         );
+
+        List<TagModel> tagModels = publication.getTags().stream().map(TagModelMapper::from).toList();
+        List<MentionModel> mentionModels = publication.getMentions().stream().map(MentionModelMapper::from).toList();
+
+        // sets database relationships
+        tagModels.forEach(tagModel -> tagModel.setPublication(publicationModel));
+        mentionModels.forEach(mentionModel -> mentionModel.setPublication(publicationModel));
+        publicationModel.setTags(tagModels);
+        publicationModel.setMentions(mentionModels);
+
+        return publicationModel;
     }
 
     public static Publication from(PublicationModel model) {
@@ -28,8 +45,8 @@ public class PublicationModelMapper {
         Description description = new Description(model.getDescription());
         Url pictureUrl = new Url(model.getPictureUrl());
         UTCDateTime creationDate = new UTCDateTime(Instant.parse(model.getCreationDate()));
-        List<Tag> tags = null;
-        List<Mention> mentions = null;
+        List<Tag> tags = model.getTags().stream().map(TagModelMapper::from).toList();
+        List<Mention> mentions = model.getMentions().stream().map(MentionModelMapper::from).toList();
 
         return Publication.createWithId(
             id,
