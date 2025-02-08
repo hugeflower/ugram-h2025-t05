@@ -24,7 +24,8 @@ public class PublicationResource {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<PublicationResponse> getPublicationById(UUID id) {
+    public ResponseEntity<PublicationResponse> getPublicationById(
+        @PathVariable UUID id) {
         Publication publication = service.getPublicationById(id);
         PublicationResponse response = PublicationMapper.from(publication);
 
