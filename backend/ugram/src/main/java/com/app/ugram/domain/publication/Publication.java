@@ -11,9 +11,9 @@ import java.util.UUID;
 public class Publication {
     private final UUID id;
     private final UUID userId;
-    private final Description description;
     private final Url pictureUrl;
     private final UTCDateTime creationDate;
+    private Description description;
     private List<Tag> tags;
     private List<Mention> mentions;
 
@@ -50,8 +50,16 @@ public class Publication {
         return description;
     }
 
+    public void setDescription(Description description) {
+        this.description = description;
+    }
+
     public List<Tag> getTags() {
         return tags;
+    }
+
+    public void setTags(List<Tag> tags) {
+        this.tags = tags;
     }
 
     public Url getPictureUrl() {
@@ -60,6 +68,10 @@ public class Publication {
 
     public List<Mention> getMentions() {
         return mentions;
+    }
+
+    public void setMentions(List<Mention> mentions) {
+        this.mentions = mentions;
     }
 
     public UTCDateTime getCreationDate() {

@@ -24,4 +24,8 @@ public class PublicationService {
     public Publication getPublicationById(UUID id) {
         return publicationRepository.findById(id);
     }
+
+    public void updatePublication(Publication publication) {
+        publicationRepository.update(publication);
+    }
 }

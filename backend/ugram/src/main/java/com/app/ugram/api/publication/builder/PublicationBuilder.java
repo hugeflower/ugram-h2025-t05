@@ -1,6 +1,8 @@
 package com.app.ugram.api.publication.builder;
 
+import com.app.ugram.api.publication.request.MentionRequest;
 import com.app.ugram.api.publication.request.PublicationRequest;
+import com.app.ugram.api.publication.request.TagRequest;
 import com.app.ugram.domain.mention.Mention;
 import com.app.ugram.domain.publication.Description;
 import com.app.ugram.domain.publication.Publication;
@@ -14,22 +16,36 @@ import java.util.UUID;
 
 public class PublicationBuilder {
     public static Publication build(PublicationRequest request) {
-        UUID userId = UUID.fromString(request.userId());
-        Url pictureUrl = new Url(null); // todo add picture url from aws s3 after upload
+        UUID userId = UUID.randomUUID(); // todo: get from authentication when it is implemented
+        Url pictureUrl = new Url(""); // todo add picture url from aws s3 after upload
         Description description = new Description(request.description());
         UTCDateTime creationDate = new UTCDateTime(Instant.now());
-
-        List<Tag> tags = request.tags()
-            .stream()
-            .map(TagBuilder::build)
-            .toList();
-
-        List<Mention> mentions = request.mentions()
-            .stream()
-            .map(MentionBuilder::build)
-            .toList();
+        List<Tag> tags = buildTags(request.tags());
+        List<Mention> mentions = buildMentions(request.mentions());
 
         return Publication.createNew(userId, description, tags, pictureUrl, mentions, creationDate);
+    }
+
+    public static void update(Publication publication, PublicationRequest request) {
+        Description description = new Description(request.description());
+        List<Tag> tags = buildTags(request.tags());
+        List<Mention> mentions = buildMentions(request.mentions());
+
+        publication.setDescription(description);
+        publication.setTags(tags);
+        publication.setMentions(mentions);
+    }
+
+    private static List<Tag> buildTags(List<TagRequest> tags) {
+        return tags.stream()
+            .map(TagBuilder::build)
+            .toList();
+    }
+
+    private static List<Mention> buildMentions(List<MentionRequest> mentions) {
+        return mentions.stream()
+            .map(MentionBuilder::build)
+            .toList();
     }
 }
 
