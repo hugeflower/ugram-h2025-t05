@@ -1,6 +1,6 @@
-package com.app.ugram.api.photo;
+package com.app.ugram.api.picture;
 
-import com.app.ugram.domain.photo.PictureFile;
+import com.app.ugram.domain.picture.PictureFile;
 
 import java.util.UUID;
 
