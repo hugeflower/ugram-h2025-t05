@@ -1,7 +1,7 @@
 package com.app.ugram.api.photo;
 
 import com.app.ugram.domain.photo.PictureFile;
-import com.app.ugram.service.PhotoService;
+import com.app.ugram.service.PictureService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.PostMapping;
@@ -11,24 +11,24 @@ import org.springframework.web.bind.annotation.RestController;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
-import java.net.URI;
 import java.util.UUID;
 
 @RestController
-@RequestMapping("/photos")
-public class PhotoResource {
-    private final PhotoService service;
+@RequestMapping("/pictures")
+public class PictureResource {
+    private final PictureService service;
 
     @Autowired
-    public PhotoResource(PhotoService service) { this.service = service;
+    public PictureResource(PictureService service) {
+        this.service = service;
     }
 
     @PostMapping()
-    public ResponseEntity<String> uploadPhoto(@RequestParam("file") MultipartFile file) throws IOException {
+    public ResponseEntity<String> uploadProfilePicture(@RequestParam("file") MultipartFile file) throws IOException {
 
-        PictureFile picture = PictureBuilder.build(file.getBytes(), UUID.randomUUID());
-        String string = service.uploadPicture(picture);
-        //Url pictureUrl = service.uploadPicture(picture);
+        PictureFile picture = PictureBuilder.build(file.getBytes(), UUID.randomUUID(), file.getOriginalFilename());
+        String string = service.uploadProfilePicture(picture);
+        // Url pictureUrl = service.uploadPicture(picture);
 
         return ResponseEntity.ok(string);
     }
