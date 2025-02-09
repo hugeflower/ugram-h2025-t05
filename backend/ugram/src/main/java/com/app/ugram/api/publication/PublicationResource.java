@@ -24,8 +24,7 @@ public class PublicationResource {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<PublicationResponse> getPublicationById(
-        @PathVariable UUID id) {
+    public ResponseEntity<PublicationResponse> getPublicationById(@PathVariable UUID id) {
         Publication publication = service.getPublicationById(id);
         PublicationResponse response = PublicationMapper.from(publication);
 
@@ -33,11 +32,18 @@ public class PublicationResource {
     }
 
     @PostMapping()
-    public ResponseEntity<String> create(@RequestBody PublicationRequest request) {
+    public ResponseEntity<String> createPublication(@RequestBody PublicationRequest request) {
         Publication publication = PublicationBuilder.build(request);
         service.create(publication);
         URI location = URI.create(String.format("/publications/%s", publication.getId().toString()));
 
         return ResponseEntity.created(location).build();
+    }
+
+    @DeleteMapping("/{id}")
+    public ResponseEntity<Void> deletePublicationById(@PathVariable UUID id) {
+        service.deletePublicationById(id);
+
+        return ResponseEntity.noContent().build();
     }
 }

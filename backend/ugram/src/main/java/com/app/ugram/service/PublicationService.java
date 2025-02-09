@@ -3,6 +3,7 @@ package com.app.ugram.service;
 import com.app.ugram.domain.publication.Publication;
 import com.app.ugram.domain.publication.PublicationRepository;
 
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
@@ -17,11 +18,18 @@ public class PublicationService {
         this.publicationRepository = publicationRepository;
     }
 
+    @Transactional
     public void create(Publication publication) {
         publicationRepository.create(publication);
     }
 
+    @Transactional
     public Publication getPublicationById(UUID id) {
         return publicationRepository.findById(id);
+    }
+
+    @Transactional
+    public void deletePublicationById(UUID id) {
+        publicationRepository.deleteById(id);
     }
 }
