@@ -1,0 +1,6 @@
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import "tailwindcss";
+
+.tagStyle{
+    @apply bg-gradient-to-t from-violet-500 to-blue-800 text-amber-50 font-normal rounded-full pl-2 pr-2 mr-1 text-xs;
+}
