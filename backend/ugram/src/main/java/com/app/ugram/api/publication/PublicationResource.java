@@ -44,7 +44,7 @@ public class PublicationResource {
     @PutMapping("/{id}")
     public ResponseEntity<String> updatePublication(@PathVariable UUID id, @RequestBody PublicationRequest request) {
         Publication publication = service.getPublicationById(id);
-        PublicationBuilder.update(publication, request);
+        PublicationBuilder.updateFields(publication, request);
 
         service.updatePublication(publication);
         URI location = URI.create(String.format("/publications/%s", publication.getId().toString()));

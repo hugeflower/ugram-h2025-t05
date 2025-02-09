@@ -26,7 +26,7 @@ public class PublicationBuilder {
         return Publication.createNew(userId, description, tags, pictureUrl, mentions, creationDate);
     }
 
-    public static void update(Publication publication, PublicationRequest request) {
+    public static void updateFields(Publication publication, PublicationRequest request) {
         Description description = new Description(request.description());
         List<Tag> tags = buildTags(request.tags());
         List<Mention> mentions = buildMentions(request.mentions());
