@@ -32,7 +32,8 @@ public class UserResource {
     }
 
     @GetMapping("/{id}")
-    public ResponseEntity<UserResponse> getUserById(UUID id) {
+    public ResponseEntity<UserResponse> getUserById(
+        @PathVariable UUID id) {
         UserResponse response = UserMapper.from(service.getUserById(id));
 
         return ResponseEntity.ok().body(response);

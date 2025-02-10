@@ -1,20 +1,21 @@
 package com.app.ugram.infrastructure.tag;
 
-import jakarta.persistence.Entity;
-import jakarta.persistence.Id;
-import jakarta.persistence.Table;
+import com.app.ugram.infrastructure.publication.PublicationModel;
+import jakarta.persistence.*;
 
 @Entity
 @Table(name = "tag")
 public class TagModel {
     @Id
     private String id;
-    private String publicationId;
     private String name;
 
-    public TagModel(String id, String publicationId, String name) {
+    @ManyToOne(fetch = FetchType.LAZY)
+    @JoinColumn(name = "publication_id")
+    private PublicationModel publication;
+
+    public TagModel(String id, String name) {
         this.id = id;
-        this.publicationId = publicationId;
         this.name = name;
     }
 
@@ -25,11 +26,15 @@ public class TagModel {
         return id;
     }
 
-    public String getPublicationId() {
-        return publicationId;
-    }
-
     public String getName() {
         return name;
+    }
+
+    public PublicationModel getPublication() {
+        return publication;
+    }
+
+    public void setPublication(PublicationModel publication) {
+        this.publication = publication;
     }
 }
