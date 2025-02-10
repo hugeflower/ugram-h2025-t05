@@ -6,26 +6,26 @@ import java.time.ZoneId;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 
-public class GMTDate {
+public class UTCDateTime {
     private static final int ZERO = 0;
-    private static final ZoneId GMT_TIME_ZONE = ZoneId.of("GMT");
+    private static final ZoneId UTC_TIME_ZONE = ZoneId.of("UTC");
 
     private final ZonedDateTime zonedDateTime;
 
-    public GMTDate(Instant instant) {
-        this.zonedDateTime = ZonedDateTime.ofInstant(instant, GMT_TIME_ZONE);
+    public UTCDateTime(Instant instant) {
+        this.zonedDateTime = ZonedDateTime.ofInstant(instant, UTC_TIME_ZONE);
     }
 
-    public GMTDate(ZonedDateTime zonedDateTime) {
+    public UTCDateTime(ZonedDateTime zonedDateTime) {
         this.zonedDateTime = zonedDateTime;
     }
 
-    public GMTDate(LocalDate localDate) {
-        this.zonedDateTime = localDate.atStartOfDay(GMT_TIME_ZONE);
+    public UTCDateTime(LocalDate localDate) {
+        this.zonedDateTime = localDate.atStartOfDay(UTC_TIME_ZONE);
     }
 
-    public GMTDate(int year, int month, int day) {
-        this.zonedDateTime = ZonedDateTime.of(year, month, day, ZERO, ZERO, ZERO, ZERO, GMT_TIME_ZONE);
+    public UTCDateTime(int year, int month, int day) {
+        this.zonedDateTime = ZonedDateTime.of(year, month, day, ZERO, ZERO, ZERO, ZERO, UTC_TIME_ZONE);
     }
 
     public LocalDate toLocalDate() {
@@ -34,30 +34,30 @@ public class GMTDate {
 
     @Override
     public String toString() {
-        return zonedDateTime.toString();
+        return zonedDateTime.toString().replace("[UTC]", "");
     }
 
     public String toString(DateTimeFormatter formatter) {
-        return this.zonedDateTime.format(formatter);
+        return zonedDateTime.format(formatter).replace("[UTC]", "");
     }
 
-    public Boolean isAfter(GMTDate other) {
+    public Boolean isAfter(UTCDateTime other) {
         return zonedDateTime.isAfter(other.zonedDateTime);
     }
 
-    public Boolean isBefore(GMTDate other) {
+    public Boolean isBefore(UTCDateTime other) {
         return zonedDateTime.isBefore(other.zonedDateTime);
     }
 
-    public GMTDate plusDays(int days) {
-        return new GMTDate(zonedDateTime.plusDays(days));
+    public UTCDateTime plusDays(int days) {
+        return new UTCDateTime(zonedDateTime.plusDays(days));
     }
 
-    public GMTDate minusDays(int days) {
-        return new GMTDate(zonedDateTime.minusDays(days));
+    public UTCDateTime minusDays(int days) {
+        return new UTCDateTime(zonedDateTime.minusDays(days));
     }
 
-    public Boolean isBetweenInclusive(GMTDate start, GMTDate end) {
+    public Boolean isBetweenInclusive(UTCDateTime start, UTCDateTime end) {
         return !(isAfter(end) || isBefore(start));
     }
 
@@ -74,7 +74,7 @@ public class GMTDate {
         if (obj == null || getClass() != obj.getClass()) {
             return false;
         }
-        GMTDate other = (GMTDate) obj;
+        UTCDateTime other = (UTCDateTime) obj;
         return zonedDateTime.equals(other.zonedDateTime);
     }
 }

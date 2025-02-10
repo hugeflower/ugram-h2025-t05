@@ -9,24 +9,21 @@ import jakarta.persistence.Table;
 public class UserModel {
     @Id
     private String id;
-    private String name;
+    private String userName;
     private String email;
     private String lastName;
     private String firstName;
     private String phoneNumber;
     private String registrationDate;
-    private String profilePictureUrl;
 
-    public UserModel(String id, String userName, String email, String lastName, String firstName, String phoneNumber, String registrationDate,
-                     String profilePictureUrl) {
+    public UserModel(String id, String userName, String email, String lastName, String firstName, String phoneNumber, String registrationDate) {
         this.id = id;
-        this.name = userName;
+        this.userName = userName;
         this.email = email;
         this.lastName = lastName;
         this.firstName = firstName;
         this.phoneNumber = phoneNumber;
         this.registrationDate = registrationDate;
-        this.profilePictureUrl = profilePictureUrl;
     }
 
     public UserModel() {
@@ -36,8 +33,8 @@ public class UserModel {
         return id;
     }
 
-    public String getName() {
-        return name;
+    public String getUserName() {
+        return userName;
     }
 
     public String getEmail() {
@@ -58,9 +55,5 @@ public class UserModel {
 
     public String getRegistrationDate() {
         return registrationDate;
-    }
-
-    public String getProfilePictureUrl() {
-        return profilePictureUrl;
     }
 }
