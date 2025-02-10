@@ -2,9 +2,7 @@ package com.app.ugram.infrastructure.publication;
 
 import com.app.ugram.domain.publication.Publication;
 import com.app.ugram.domain.publication.PublicationRepository;
-import com.app.ugram.infrastructure.mention.PostgresMentionClient;
 import com.app.ugram.infrastructure.publication.exceptions.PublicationNotFoundException;
-import com.app.ugram.infrastructure.tag.PostgresTagClient;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
@@ -13,15 +11,10 @@ import java.util.UUID;
 @Component
 public class PostgresPublicationRepository implements PublicationRepository {
     private final PostgresPublicationClient client;
-    private final PostgresTagClient tagClient;
-    private final PostgresMentionClient mentionClient;
 
     @Autowired
-    public PostgresPublicationRepository(PostgresPublicationClient postgresPublicationClient, PostgresTagClient tagClient,
-                                         PostgresMentionClient mentionClient) {
+    public PostgresPublicationRepository(PostgresPublicationClient postgresPublicationClient) {
         this.client = postgresPublicationClient;
-        this.tagClient = tagClient;
-        this.mentionClient = mentionClient;
     }
 
     @Override
@@ -47,5 +40,11 @@ public class PostgresPublicationRepository implements PublicationRepository {
     public void update(Publication publication) {
         PublicationModel model = PublicationModelMapper.from(publication);
         client.save(model);
+    }
+    public void deleteById(UUID id) {
+        if (client.findById(id.toString()).isEmpty()) {
+            throw new PublicationNotFoundException("Publication not found for id: " + id);
+        }
+        client.deleteById(id.toString());
     }
 }

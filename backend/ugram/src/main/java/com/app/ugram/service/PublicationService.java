@@ -18,16 +18,22 @@ public class PublicationService {
         this.publicationRepository = publicationRepository;
     }
 
+    @Transactional
     public void create(Publication publication) {
         publicationRepository.create(publication);
     }
 
+    @Transactional
     public Publication getPublicationById(UUID id) {
         return publicationRepository.findById(id);
     }
 
     @Transactional
+
     public void updatePublication(Publication publication) {
         publicationRepository.update(publication);
+    }
+    public void deletePublicationById(UUID id) {
+        publicationRepository.deleteById(id);
     }
 }
