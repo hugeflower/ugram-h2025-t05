@@ -6,6 +6,7 @@ import com.app.ugram.infrastructure.publication.exceptions.PublicationNotFoundEx
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.UUID;
 
 @Component
@@ -37,10 +38,22 @@ public class PostgresPublicationRepository implements PublicationRepository {
     }
 
     @Override
+    public List<Publication> findByUserId(UUID userId) {
+        List<PublicationModel> models = client.findByUserId(userId.toString());
+
+        if (models.isEmpty()) {
+            throw new PublicationNotFoundException("Publications not found for user: " + userId);
+        }
+
+        return PublicationModelMapper.from(models);
+    }
+
+    @Override
     public void update(Publication publication) {
         PublicationModel model = PublicationModelMapper.from(publication);
         client.save(model);
     }
+
     public void deleteById(UUID id) {
         if (client.findById(id.toString()).isEmpty()) {
             throw new PublicationNotFoundException("Publication not found for id: " + id);

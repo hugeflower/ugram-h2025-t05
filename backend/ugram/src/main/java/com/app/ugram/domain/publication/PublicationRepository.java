@@ -1,5 +1,6 @@
 package com.app.ugram.domain.publication;
 
+import java.util.List;
 import java.util.UUID;
 
 public interface PublicationRepository {
@@ -10,4 +11,6 @@ public interface PublicationRepository {
     void update(Publication publication);
 
     void deleteById(UUID id);
+
+    List<Publication> findByUserId(UUID userId);
 }

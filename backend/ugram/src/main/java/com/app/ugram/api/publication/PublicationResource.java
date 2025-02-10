@@ -11,6 +11,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -27,6 +28,14 @@ public class PublicationResource {
     public ResponseEntity<PublicationResponse> getPublicationById(@PathVariable UUID id) {
         Publication publication = service.getPublicationById(id);
         PublicationResponse response = PublicationMapper.from(publication);
+
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/user/{id}")
+    public ResponseEntity<List<PublicationResponse>> getPublicationsByUserId(@PathVariable UUID id) {
+        List<Publication> publications = service.getPublicationsByUserId(id);
+        List<PublicationResponse> response = PublicationMapper.from(publications);
 
         return ResponseEntity.ok(response);
     }
