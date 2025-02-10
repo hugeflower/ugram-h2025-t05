@@ -28,7 +28,7 @@ public class PostgresUserRepository implements UserRepository {
     @Override
     public User findById(UUID id) {
         Optional<UserModel> model = client.findById(id.toString());
-        return  model.map(UserModelMapper::from)
+        return model.map(UserModelMapper::from)
             .orElseThrow(() -> new ResourceNotFoundException("User not found")); //Todo: how do we want do deal with errors?
     }
 

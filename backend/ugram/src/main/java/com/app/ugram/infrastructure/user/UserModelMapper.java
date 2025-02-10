@@ -6,11 +6,9 @@ import com.app.ugram.domain.user.UserName;
 import com.app.ugram.domain.utils.Email;
 import com.app.ugram.domain.utils.PhoneNumber;
 
-import java.time.Instant;
 import java.time.ZonedDateTime;
 import java.time.format.DateTimeFormatter;
 import java.util.List;
-import java.util.Optional;
 import java.util.UUID;
 
 public class UserModelMapper {
