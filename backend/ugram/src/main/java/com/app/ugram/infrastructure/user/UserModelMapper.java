@@ -39,8 +39,7 @@ public class UserModelMapper {
             userModel.getRegistrationDate(),
             DateTimeFormatter.ISO_ZONED_DATE_TIME
         );  // todo : extract to factory
-        Instant instant = zdt.toInstant();
-        GMTDate registrationDate = new GMTDate(instant);
+        UTCDateTime registrationDate = new UTCDateTime(zdt);
 
         return User.createWithId(
             id,
