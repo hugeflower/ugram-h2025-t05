@@ -16,7 +16,7 @@ public class User {
     private final String firstName;
     private final PhoneNumber phoneNumber;
     private final UTCDateTime registrationDate;
-    private final Url profilePictureUrl;
+    private Url profilePictureUrl;
 
     private User(UUID id, UserName userName, Email email, String lastName, String firstName, PhoneNumber phoneNumber, UTCDateTime registrationDate,
                  Url profilePictureUrl) {
@@ -86,7 +86,7 @@ public class User {
     }
 
     public void setProfilePictureUrl(Url profilePictureUrl) {
-
+        this.profilePictureUrl = profilePictureUrl;
     }
 
     public Url getProfilePictureUrl() {
