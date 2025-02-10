@@ -1,5 +1,5 @@
-import {MentionSchema} from "@/api/schemas/publications/mentionSchema.ts";
-import {TagSchema} from "@/api/schemas/publications/tagSchema.ts";
+import { MentionSchema } from "@/api/schemas/publications/mentionSchema.ts";
+import { TagSchema } from "@/api/schemas/publications/tagSchema.ts";
 
 export type PublicationSchema = {
   id: string;
