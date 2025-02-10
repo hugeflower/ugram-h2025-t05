@@ -40,7 +40,6 @@ public class PublicationResource {
         return ResponseEntity.created(location).build();
     }
 
-
     @PutMapping("/{id}")
     public ResponseEntity<String> updatePublication(@PathVariable UUID id, @RequestBody PublicationRequest request) {
         Publication publication = service.getPublicationById(id);
