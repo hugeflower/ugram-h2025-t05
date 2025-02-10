@@ -6,4 +6,6 @@ public interface PublicationRepository {
     void create(Publication publication);
 
     Publication findById(UUID id);
+
+    void deleteById(UUID id);
 }

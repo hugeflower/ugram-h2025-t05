@@ -35,4 +35,12 @@ public class PostgresPublicationRepository implements PublicationRepository {
 
         return PublicationModelMapper.from(model);
     }
+
+    @Override
+    public void deleteById(UUID id) {
+        if (client.findById(id.toString()).isEmpty()) {
+            throw new PublicationNotFoundException("Publication not found for id: " + id);
+        }
+        client.deleteById(id.toString());
+    }
 }
