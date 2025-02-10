@@ -2,6 +2,7 @@ package com.app.ugram.service;
 
 import com.app.ugram.domain.picture.PictureUploadClient;
 import com.app.ugram.domain.picture.PictureData;
+import com.app.ugram.domain.user.User;
 import com.app.ugram.domain.user.UserRepository;
 import com.app.ugram.domain.utils.Url;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,9 +21,9 @@ public class PictureService {
 
     public Url uploadProfilePicture(PictureData picture) {
         Url profilePictureUrl = pictureUploadClient.uploadProfilePicture(picture);
-        // User user = repository.findById(picture.getUserId());
-        // user.updateProfilePictureUrl(profilePictureUrl);
-        // repository.save(user);
+        User user = repository.findById(picture.getUserId());
+        user.setProfilePictureUrl(profilePictureUrl);
+        repository.update(user);
         return profilePictureUrl;
     }
 }

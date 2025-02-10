@@ -3,6 +3,7 @@ package com.app.ugram.domain.user;
 import com.app.ugram.domain.time.UTCDateTime;
 import com.app.ugram.domain.utils.Email;
 import com.app.ugram.domain.utils.PhoneNumber;
+import com.app.ugram.domain.utils.Url;
 
 import java.time.Instant;
 import java.util.UUID;
@@ -15,8 +16,10 @@ public class User {
     private final String firstName;
     private final PhoneNumber phoneNumber;
     private final UTCDateTime registrationDate;
+    private final Url profilePictureUrl;
 
-    private User(UUID id, UserName userName, Email email, String lastName, String firstName, PhoneNumber phoneNumber, UTCDateTime registrationDate) {
+    private User(UUID id, UserName userName, Email email, String lastName, String firstName, PhoneNumber phoneNumber, UTCDateTime registrationDate,
+                 Url profilePictureUrl) {
         this.id = id;
         this.userName = userName;
         this.email = email;
@@ -24,17 +27,18 @@ public class User {
         this.firstName = firstName;
         this.phoneNumber = phoneNumber;
         this.registrationDate = registrationDate;
+        this.profilePictureUrl = profilePictureUrl;
     }
 
     public static User createNew(UserName userName, Email email, String lastName, String firstName, PhoneNumber phoneNumber) {
         UUID id = UUID.randomUUID();
         UTCDateTime registrationDate = new UTCDateTime(Instant.now());
-        return new User(id, userName, email, lastName, firstName, phoneNumber, registrationDate);
+        return new User(id, userName, email, lastName, firstName, phoneNumber, registrationDate, null);
     }
 
     public static User createWithId(UUID id, UserName userName, Email email, String lastName, String firstName, PhoneNumber phoneNumber,
-                                    UTCDateTime registrationDate) {
-        return new User(id, userName, email, lastName, firstName, phoneNumber, registrationDate);
+                                    UTCDateTime registrationDate, Url profilePictureUrl) {
+        return new User(id, userName, email, lastName, firstName, phoneNumber, registrationDate, profilePictureUrl);
     }
 
     @Override
@@ -79,5 +83,13 @@ public class User {
 
     public UTCDateTime getRegistrationDate() {
         return registrationDate;
+    }
+
+    public void setProfilePictureUrl(Url profilePictureUrl) {
+
+    }
+
+    public Url getProfilePictureUrl() {
+        return profilePictureUrl;
     }
 }

@@ -19,4 +19,8 @@ public class PictureData {
     public String getUserIdString() {
         return userId.toString();
     }
+
+    public UUID getUserId() {
+        return userId;
+    }
 }

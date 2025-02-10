@@ -15,8 +15,10 @@ public class UserModel {
     private String firstName;
     private String phoneNumber;
     private String registrationDate;
+    private String profilePictureUrl;
 
-    public UserModel(String id, String userName, String email, String lastName, String firstName, String phoneNumber, String registrationDate) {
+    public UserModel(String id, String userName, String email, String lastName, String firstName, String phoneNumber, String registrationDate,
+                     String profilePictureUrl) {
         this.id = id;
         this.userName = userName;
         this.email = email;
@@ -24,6 +26,7 @@ public class UserModel {
         this.firstName = firstName;
         this.phoneNumber = phoneNumber;
         this.registrationDate = registrationDate;
+        this.profilePictureUrl = profilePictureUrl;
     }
 
     public UserModel() {
@@ -55,5 +58,9 @@ public class UserModel {
 
     public String getRegistrationDate() {
         return registrationDate;
+    }
+
+    public String getProfilePictureUrl() {
+        return profilePictureUrl;
     }
 }
