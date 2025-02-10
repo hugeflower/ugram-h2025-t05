@@ -15,7 +15,9 @@ function Username(props: Props) {
     <>
       <span
         onClick={redirectToProfile}
-        className={"font-sans text-xs cursor-pointer"}
+        className={
+            `font-sans text-xs cursor-pointer text-${props.color ? props.color : "amber-50"}`
+        }
       >
         {props.userName}
       </span>
