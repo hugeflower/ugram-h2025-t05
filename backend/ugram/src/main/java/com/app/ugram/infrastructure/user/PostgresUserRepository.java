@@ -4,7 +4,6 @@ import com.app.ugram.api.error.ResourceNotFoundException;
 import com.app.ugram.domain.user.User;
 import com.app.ugram.domain.user.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
-import org.springframework.data.crossstore.ChangeSetPersister;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
