@@ -1,5 +1,5 @@
 package com.app.ugram.api.picture.request;
 
-public record ProfilePictureRequest (
+public record ProfilePictureRequest(
     String userId
-) {}
+) { }

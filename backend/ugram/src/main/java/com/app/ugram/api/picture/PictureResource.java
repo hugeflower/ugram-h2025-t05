@@ -22,7 +22,8 @@ public class PictureResource {
     }
 
     @PostMapping()
-    public ResponseEntity<String> uploadProfilePicture(@RequestPart(value = "file") MultipartFile file, @RequestPart ProfilePictureRequest request) throws IOException {
+    public ResponseEntity<String> uploadProfilePicture(@RequestPart(value = "file") MultipartFile file,
+                                                       @RequestPart ProfilePictureRequest request) throws IOException {
 
         PictureData picture = PictureBuilder.build(file.getBytes(), request.userId());
         Url profilePictureUrl = service.uploadProfilePicture(picture);
