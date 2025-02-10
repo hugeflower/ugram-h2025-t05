@@ -7,5 +7,7 @@ public interface PublicationRepository {
 
     Publication findById(UUID id);
 
+    void update(Publication publication);
+
     void deleteById(UUID id);
 }

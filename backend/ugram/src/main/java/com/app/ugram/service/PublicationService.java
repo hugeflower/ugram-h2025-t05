@@ -29,6 +29,10 @@ public class PublicationService {
     }
 
     @Transactional
+
+    public void updatePublication(Publication publication) {
+        publicationRepository.update(publication);
+    }
     public void deletePublicationById(UUID id) {
         publicationRepository.deleteById(id);
     }
