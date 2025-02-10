@@ -26,14 +26,14 @@ public class User {
         this.registrationDate = registrationDate;
     }
 
-    public static User create(UserName userName, Email email, String lastName, String firstName, PhoneNumber phoneNumber) {
+    public static User createNew(UserName userName, Email email, String lastName, String firstName, PhoneNumber phoneNumber) {
         UUID id = UUID.randomUUID();
         UTCDateTime registrationDate = new UTCDateTime(Instant.now());
         return new User(id, userName, email, lastName, firstName, phoneNumber, registrationDate);
     }
 
-    public static User rebuild(UUID id, UserName userName, Email email, String lastName, String firstName, PhoneNumber phoneNumber,
-                               UTCDateTime registrationDate) {
+    public static User createWithId(UUID id, UserName userName, Email email, String lastName, String firstName, PhoneNumber phoneNumber,
+                                    UTCDateTime registrationDate) {
         return new User(id, userName, email, lastName, firstName, phoneNumber, registrationDate);
     }
 

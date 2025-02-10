@@ -3,23 +3,21 @@ package com.app.ugram.domain.tag;
 import java.util.UUID;
 
 public class Tag {
-    private UUID id;
-    private String name;
-    private UUID publicationId;
+    private final UUID id;
+    private final String name;
 
-    private Tag(UUID id, String name, UUID publicationId) {
+    private Tag(UUID id, String name) {
         this.id = id;
         this.name = name;
-        this.publicationId = publicationId;
     }
 
-    public static Tag create(String name, UUID publicationId) {
+    public static Tag createNew(String name) {
         UUID id = UUID.randomUUID();
-        return new Tag(id, name, publicationId);
+        return new Tag(id, name);
     }
 
-    public static Tag rebuild(UUID id, String name, UUID publicationId) {
-        return new Tag(id, name, publicationId);
+    public static Tag createWithId(UUID id, String name) {
+        return new Tag(id, name);
     }
 
     public UUID getId() {
@@ -30,7 +28,4 @@ public class Tag {
         return name;
     }
 
-    public UUID getPublicationId() {
-        return publicationId;
-    }
 }

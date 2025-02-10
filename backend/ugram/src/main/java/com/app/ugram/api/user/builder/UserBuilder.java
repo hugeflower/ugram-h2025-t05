@@ -12,7 +12,7 @@ public class UserBuilder {
         Email email = new Email(request.email());
         PhoneNumber phoneNumber = new PhoneNumber(request.phoneNumber());
 
-        return User.create(
+        return User.createNew(
             userName,
             email,
             request.lastName(),
