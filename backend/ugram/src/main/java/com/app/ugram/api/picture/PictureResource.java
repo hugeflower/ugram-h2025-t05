@@ -1,6 +1,7 @@
 package com.app.ugram.api.picture;
 
-import com.app.ugram.domain.picture.PictureFile;
+import com.app.ugram.api.picture.request.ProfilePictureRequest;
+import com.app.ugram.domain.picture.PictureData;
 import com.app.ugram.domain.utils.Url;
 import com.app.ugram.service.PictureService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -21,9 +22,9 @@ public class PictureResource {
     }
 
     @PostMapping()
-    public ResponseEntity<String> uploadProfilePicture(@RequestParam("file") MultipartFile file, @RequestParam("userId") String requestId) throws IOException {
+    public ResponseEntity<String> uploadProfilePicture(@RequestPart(value = "file") MultipartFile file, @RequestPart ProfilePictureRequest request) throws IOException {
 
-        PictureFile picture = PictureBuilder.build(file.getBytes(), requestId, file.getOriginalFilename());
+        PictureData picture = PictureBuilder.build(file.getBytes(), request.userId());
         Url profilePictureUrl = service.uploadProfilePicture(picture);
 
         return ResponseEntity.ok(profilePictureUrl.getValue());
