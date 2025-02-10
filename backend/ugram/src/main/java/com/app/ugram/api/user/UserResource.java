@@ -5,6 +5,8 @@ import com.app.ugram.api.user.request.UserRequest;
 import com.app.ugram.api.user.response.UserResponse;
 import com.app.ugram.domain.user.User;
 import com.app.ugram.service.UserService;
+import org.slf4j.Logger;
+import org.slf4j.LoggerFactory;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -16,6 +18,7 @@ import java.util.UUID;
 @RestController
 @RequestMapping("/users")
 public class UserResource {
+    private static final Logger logger = LoggerFactory.getLogger(UserResource.class);
     private final UserService service;
 
     @Autowired

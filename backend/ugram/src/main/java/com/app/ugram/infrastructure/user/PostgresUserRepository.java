@@ -1,8 +1,10 @@
 package com.app.ugram.infrastructure.user;
 
+import com.app.ugram.api.error.ResourceNotFoundException;
 import com.app.ugram.domain.user.User;
 import com.app.ugram.domain.user.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.crossstore.ChangeSetPersister;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -21,15 +23,14 @@ public class PostgresUserRepository implements UserRepository {
     @Override
     public List<User> findAll() {
         List<UserModel> models = client.findAll();
-        // todo : map to domain object
-        return null;
+        return UserModelMapper.from(models);
     }
 
     @Override
     public User findById(UUID id) {
         Optional<UserModel> model = client.findById(id.toString());
-        // todo : map to domain object
-        return null;
+        return  model.map(UserModelMapper::from)
+            .orElseThrow(() -> new ResourceNotFoundException("User not found")); //Todo: how do we want do deal with errors?
     }
 
     @Override

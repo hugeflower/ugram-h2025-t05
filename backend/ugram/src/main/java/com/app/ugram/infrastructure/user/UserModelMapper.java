@@ -6,6 +6,10 @@ import com.app.ugram.domain.utils.Email;
 import com.app.ugram.domain.utils.PhoneNumber;
 
 import java.time.Instant;
+import java.time.ZonedDateTime;
+import java.time.format.DateTimeFormatter;
+import java.util.List;
+import java.util.Optional;
 import java.util.UUID;
 
 public class UserModelMapper {
@@ -22,11 +26,19 @@ public class UserModelMapper {
         );
     }
 
+    public static List<User> from(List<UserModel> models) {
+        return models.stream().map(UserModelMapper::from).toList();
+    }
+
     public static User from(UserModel userModel) {
         UUID id = UUID.fromString(userModel.getId());
         Email email = new Email(userModel.getEmail());
         PhoneNumber phoneNumber = new PhoneNumber(userModel.getPhoneNumber());
-        Instant instant = Instant.parse(userModel.getRegistrationDate()); // todo : extract to factory
+        ZonedDateTime zdt = ZonedDateTime.parse(
+            userModel.getRegistrationDate(),
+            DateTimeFormatter.ISO_ZONED_DATE_TIME
+        );  // todo : extract to factory
+        Instant instant = zdt.toInstant();
         GMTDate registrationDate = new GMTDate(instant);
 
         return User.rebuild(
