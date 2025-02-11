@@ -58,4 +58,8 @@ public class PublicationModelMapper {
             creationDate
         );
     }
+
+    public static List<Publication> from(List<PublicationModel> models) {
+        return models.stream().map(PublicationModelMapper::from).toList();
+    }
 }
