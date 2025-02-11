@@ -12,5 +12,5 @@ public interface PublicationRepository {
 
     void deleteById(UUID id);
 
-    List<Publication> findByUserId(UUID userId);
+    List<Publication> findByUserId(UUID id, int page, int limit);
 }

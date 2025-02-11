@@ -32,9 +32,13 @@ public class PublicationResource {
         return ResponseEntity.ok(response);
     }
 
-    @GetMapping("/user/{id}")
-    public ResponseEntity<List<PublicationResponse>> getPublicationsByUserId(@PathVariable UUID id) {
-        List<Publication> publications = service.getPublicationsByUserId(id);
+    @GetMapping("/user/{userId}")
+    public ResponseEntity<List<PublicationResponse>> getPublicationsByUserId(
+        @PathVariable UUID userId,
+        @RequestParam(value = "page", defaultValue = "0") int page,
+        @RequestParam(value = "limit", defaultValue = "20") int limit
+    ) {
+        List<Publication> publications = service.getPublicationsByUserId(userId, page, limit);
         List<PublicationResponse> response = PublicationMapper.from(publications);
 
         return ResponseEntity.ok(response);
@@ -50,14 +54,12 @@ public class PublicationResource {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<String> updatePublication(@PathVariable UUID id, @RequestBody PublicationRequest request) {
+    public ResponseEntity<Void> updatePublication(@PathVariable UUID id, @RequestBody PublicationRequest request) {
         Publication publication = service.getPublicationById(id);
         PublicationBuilder.updateFields(publication, request);
-
         service.updatePublication(publication);
-        URI location = URI.create(String.format("/publications/%s", publication.getId().toString()));
 
-        return ResponseEntity.created(location).build();
+        return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("/{id}")
