@@ -9,6 +9,7 @@ import org.springframework.stereotype.Component;
 import java.io.File;
 import java.io.FileOutputStream;
 import java.io.IOException;
+import java.util.UUID;
 
 @Component
 public class InMemoryPictureUploadClient implements PictureUploadClient {
@@ -23,29 +24,41 @@ public class InMemoryPictureUploadClient implements PictureUploadClient {
 
     @Override
     public Url uploadPublicationPicture(PublicationPictureData pictureData) {
-        return uploadPicture(pictureData, pictureData.getPublicationIdString());
+        return uploadPicture(pictureData, pictureData.getPublicationId().toString());
     }
 
     private Url uploadPicture(PictureData pictureData, String fileName) {
         try {
-            File picturesUploadFolder = new File(UPLOAD_PATH);
-            if (!picturesUploadFolder.exists()) {
-                picturesUploadFolder.mkdirs();
-            }
-
-            File userUploadFolder = new File(picturesUploadFolder, pictureData.getUserId().toString());
-            if (!userUploadFolder.exists()) {
-                picturesUploadFolder.mkdirs();
-            }
-
-            File fileToSave = new File(userUploadFolder, fileName);
-            try (FileOutputStream fos = new FileOutputStream(fileToSave)) {
-                fos.write(pictureData.getData());
-            }
+            File picturesUploadFolder = getUploadFolder();
+            File userUploadFolder = getUserFolder(pictureData.getUserId(), picturesUploadFolder);
+            writePictureInMemory(pictureData, fileName, userUploadFolder);
 
             return new Url("pictures/" + pictureData.getUserId().toString() + fileName);
         } catch (IOException e) {
             return null;
         }
+    }
+
+    private static void writePictureInMemory(PictureData pictureData, String fileName, File userUploadFolder) throws IOException {
+        File fileToSave = new File(userUploadFolder, fileName);
+        try (FileOutputStream fos = new FileOutputStream(fileToSave)) {
+            fos.write(pictureData.getData());
+        }
+    }
+
+    private static File getUserFolder(UUID userId, File picturesUploadFolder) {
+        File userUploadFolder = new File(picturesUploadFolder, userId.toString());
+        if (!userUploadFolder.exists()) {
+            picturesUploadFolder.mkdirs();
+        }
+        return userUploadFolder;
+    }
+
+    private File getUploadFolder() {
+        File picturesUploadFolder = new File(UPLOAD_PATH);
+        if (!picturesUploadFolder.exists()) {
+            picturesUploadFolder.mkdirs();
+        }
+        return picturesUploadFolder;
     }
 }

@@ -10,7 +10,7 @@ public class PublicationPictureData extends PictureData {
         this.publicationId = publicationId;
     }
 
-    public String getPublicationIdString() {
-        return publicationId.toString();
+    public UUID getPublicationId() {
+        return publicationId;
     }
 }
