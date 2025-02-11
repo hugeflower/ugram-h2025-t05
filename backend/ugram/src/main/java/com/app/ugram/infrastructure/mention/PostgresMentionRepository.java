@@ -6,6 +6,7 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 
 import java.util.List;
+import java.util.UUID;
 
 @Repository
 public class PostgresMentionRepository implements MentionRepository {
@@ -20,5 +21,11 @@ public class PostgresMentionRepository implements MentionRepository {
     public void createMany(List<Mention> mentions) {
         List<MentionModel> models = mentions.stream().map(MentionModelMapper::from).toList();
         client.saveAll(models);
+    }
+
+    @Override
+    public List<Mention> findByPublicationId(UUID id) {
+        List<MentionModel> models = client.findByPublicationId(id.toString());
+        return models.stream().map(MentionModelMapper::from).toList();
     }
 }

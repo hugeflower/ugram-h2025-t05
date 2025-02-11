@@ -1,7 +1,7 @@
 package com.app.ugram.domain.user;
 
 public class UserName {
-    private String username;
+    private final String username;
 
     public UserName(String username) {
         this.username = username;

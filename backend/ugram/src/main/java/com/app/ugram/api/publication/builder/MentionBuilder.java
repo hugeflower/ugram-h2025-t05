@@ -10,8 +10,7 @@ public class MentionBuilder {
     public static Mention build(MentionRequest request) {
         UUID mentionedUserId = UUID.fromString(request.mentionedUserId());
         UserName username = new UserName(request.username());
-        UUID publicationId = UUID.fromString(request.publicationId());
 
-        return Mention.create(mentionedUserId, username, publicationId);
+        return Mention.createNew(mentionedUserId, username);
     }
 }

@@ -34,11 +34,11 @@ public class UTCDateTime {
 
     @Override
     public String toString() {
-        return zonedDateTime.toString();
+        return zonedDateTime.toString().replace("[UTC]", "");
     }
 
     public String toString(DateTimeFormatter formatter) {
-        return this.zonedDateTime.format(formatter);
+        return zonedDateTime.format(formatter).replace("[UTC]", "");
     }
 
     public Boolean isAfter(UTCDateTime other) {

@@ -2,11 +2,12 @@ package com.app.ugram.infrastructure.user;
 
 import com.app.ugram.domain.time.UTCDateTime;
 import com.app.ugram.domain.user.User;
+import com.app.ugram.domain.user.UserName;
 import com.app.ugram.domain.utils.Email;
 import com.app.ugram.domain.utils.PhoneNumber;
-import com.app.ugram.domain.user.UserName;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.UUID;
 
 public class UserModelMapper {
@@ -22,6 +23,10 @@ public class UserModelMapper {
         );
     }
 
+    public static List<User> from(List<UserModel> models) {
+        return models.stream().map(UserModelMapper::from).toList();
+    }
+
     public static User from(UserModel userModel) {
         UUID id = UUID.fromString(userModel.getId());
         UserName userName = new UserName(userModel.getUserName());
@@ -30,7 +35,7 @@ public class UserModelMapper {
         Instant instant = Instant.parse(userModel.getRegistrationDate()); // todo : extract to factory
         UTCDateTime registrationDate = new UTCDateTime(instant);
 
-        return User.rebuild(
+        return User.createWithId(
             id,
             userName,
             email,
