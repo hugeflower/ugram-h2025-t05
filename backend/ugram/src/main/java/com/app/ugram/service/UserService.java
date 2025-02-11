@@ -29,7 +29,7 @@ public class UserService {
         userRepository.create(user);
     }
 
-    public void update(User user) {
+    public void updateFields(User user) {
         userRepository.update(user);
     }
 }
