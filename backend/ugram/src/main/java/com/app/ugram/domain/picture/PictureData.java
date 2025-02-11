@@ -16,10 +16,6 @@ public class PictureData {
         return data;
     }
 
-    public String getUserIdString() {
-        return userId.toString();
-    }
-
     public UUID getUserId() {
         return userId;
     }

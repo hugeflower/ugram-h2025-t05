@@ -33,7 +33,7 @@ public class InMemoryPictureUploadClient implements PictureUploadClient {
                 picturesUploadFolder.mkdirs();
             }
 
-            File userUploadFolder = new File(picturesUploadFolder, pictureData.getUserIdString());
+            File userUploadFolder = new File(picturesUploadFolder, pictureData.getUserId().toString());
             if (!userUploadFolder.exists()) {
                 picturesUploadFolder.mkdirs();
             }
@@ -43,7 +43,7 @@ public class InMemoryPictureUploadClient implements PictureUploadClient {
                 fos.write(pictureData.getData());
             }
 
-            return new Url("pictures/" + pictureData.getUserIdString() + fileName);
+            return new Url("pictures/" + pictureData.getUserId().toString() + fileName);
         } catch (IOException e) {
             return null;
         }
