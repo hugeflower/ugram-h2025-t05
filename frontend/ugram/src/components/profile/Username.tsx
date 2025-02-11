@@ -7,7 +7,6 @@ interface Props {
 function Username(props: Props) {
   function redirectToProfile() {
     //utilise le router avec le userId pour rediriger vers le profil de l'utilisateur
-    console.log("clique sur le username");
     return;
   }
 

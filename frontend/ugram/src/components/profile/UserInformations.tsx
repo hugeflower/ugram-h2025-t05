@@ -14,10 +14,10 @@ function UserInformations(props: Props) {
     <>
       <ul>
         <li>
-          <div className={"userInformation"}>
+          <span className={"userInformation"}>
             <AtSymbolIcon className="userInformationIcons" />
             {props.user.email}
-          </div>
+          </span>
         </li>
         <li>
           <span className={"userInformation"}>
