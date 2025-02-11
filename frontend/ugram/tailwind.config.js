@@ -1,4 +1,4 @@
-import withMT from "@material-tailwind/react/utils/withMT/index.js";
+import withMT from "@material-tailwind/react/utils/withMT";
 
 withMT({
   content: [
@@ -7,7 +7,14 @@ withMT({
     ".node_modules/@material-tailwind/react/theme/components/**/*.{ts,tsx}",
   ],
   theme: {
-    extend: {},
+    fontFamily: {
+      sans: ["consolas", "sans-serif"],
+    },
+    extend: {
+      colors: {
+        udark: "#09090b",
+      },
+    },
   },
   plugins: [],
 });

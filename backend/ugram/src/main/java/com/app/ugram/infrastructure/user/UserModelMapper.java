@@ -7,6 +7,7 @@ import com.app.ugram.domain.utils.Email;
 import com.app.ugram.domain.utils.PhoneNumber;
 
 import java.time.Instant;
+import java.util.List;
 import java.util.UUID;
 
 public class UserModelMapper {
@@ -20,6 +21,10 @@ public class UserModelMapper {
             user.getPhoneNumber().toString(),
             user.getRegistrationDate().toString()
         );
+    }
+
+    public static List<User> from(List<UserModel> models) {
+        return models.stream().map(UserModelMapper::from).toList();
     }
 
     public static User from(UserModel userModel) {
