@@ -5,7 +5,7 @@ import {
   SpeedDialContent,
 } from "@material-tailwind/react";
 import {
-  PlusIcon,
+  Bars3Icon,
   HomeIcon,
   UserCircleIcon,
   AdjustmentsHorizontalIcon,
@@ -26,7 +26,7 @@ function Menu({ className }: Props) {
             size="lg"
             className="rounded-full bg-linear-to-r/srgb from-violet-600 to-blue-900"
           >
-            <PlusIcon className="h-7 w-7 transition-transform group-hover:rotate-45" />
+            <Bars3Icon className="h-7 w-7 transition-transform group-hover:rotate-90" />
           </IconButton>
         </SpeedDialHandler>
 
