@@ -3,6 +3,7 @@ package com.app.ugram.infrastructure.user;
 import jakarta.persistence.Entity;
 import jakarta.persistence.Id;
 import jakarta.persistence.Table;
+import org.springframework.lang.Nullable;
 
 @Entity
 @Table(name = "user")
@@ -15,6 +16,7 @@ public class UserModel {
     private String firstName;
     private String phoneNumber;
     private String registrationDate;
+    @Nullable
     private String profilePictureUrl;
 
     public UserModel(String id, String userName, String email, String lastName, String firstName, String phoneNumber, String registrationDate,

@@ -4,6 +4,8 @@ import com.app.ugram.api.error.ResourceNotFoundException;
 import com.app.ugram.domain.user.User;
 import com.app.ugram.domain.user.UserRepository;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -20,8 +22,10 @@ public class PostgresUserRepository implements UserRepository {
     }
 
     @Override
-    public List<User> findAll() {
-        List<UserModel> models = client.findAll();
+    public List<User> findAll(int page, int limit) {
+        Pageable pageable = PageRequest.of(page, limit);
+        List<UserModel> models = client.findAll(pageable).getContent();
+
         return UserModelMapper.from(models);
     }
 

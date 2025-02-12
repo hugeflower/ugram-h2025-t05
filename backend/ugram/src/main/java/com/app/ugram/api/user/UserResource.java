@@ -15,6 +15,7 @@ import java.net.URI;
 import java.util.List;
 import java.util.UUID;
 
+@CrossOrigin(origins = "http://localhost:5173/", maxAge = 3600)
 @RestController
 @RequestMapping("/users")
 public class UserResource {
@@ -26,8 +27,11 @@ public class UserResource {
     }
 
     @GetMapping
-    public ResponseEntity<List<UserResponse>> getAllUsers() {
-        List<UserResponse> response = UserMapper.from(service.getAllUsers());
+    public ResponseEntity<List<UserResponse>> getAllUsers(
+        @RequestParam(value = "page", defaultValue = "0") int page,
+        @RequestParam(value = "limit", defaultValue = "10") int limit) {
+        List<User> users = service.getAllUsers(page, limit);
+        List<UserResponse> response = UserMapper.from(users);
 
         return ResponseEntity.ok().body(response);
     }

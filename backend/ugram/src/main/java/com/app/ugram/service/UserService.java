@@ -17,8 +17,8 @@ public class UserService {
         this.userRepository = userRepository;
     }
 
-    public List<User> getAllUsers() {
-        return userRepository.findAll();
+    public List<User> getAllUsers(int page, int limit) {
+        return userRepository.findAll(page, limit);
     }
 
     public User getUserById(UUID id) {
