@@ -54,8 +54,8 @@ public class UserResource {
         @RequestBody UpdateUserRequest request,
         @PathVariable UUID id) {
         User user = service.getUserById(id);
-        UserBuilder.update(user, request);
-        service.updateFields(user);
+        UserBuilder.updateFields(user, request);
+        service.updateUser(user);
 
         return ResponseEntity.noContent().build();
     }

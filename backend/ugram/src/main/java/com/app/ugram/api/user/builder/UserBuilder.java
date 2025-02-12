@@ -22,7 +22,7 @@ public class UserBuilder {
         );
     }
 
-    public static void update(User user, UpdateUserRequest request) {
+    public static void updateFields(User user, UpdateUserRequest request) {
         Email email = new Email(request.email());
         PhoneNumber phoneNumber = new PhoneNumber(request.phoneNumber());
 
