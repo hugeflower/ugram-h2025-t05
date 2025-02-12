@@ -1,0 +1,19 @@
+@import url('https://fonts.googleapis.com/css2?family=Pacifico&family=Roboto:ital,wght@0,100..900;1,100..900&display=swap');
+@import "tailwindcss";
+
+
+.nameStyle {
+    @apply text-amber-50 font-[Roboto] font-bold text-2xl;
+}
+
+.userInformationIcons{
+    @apply h-7 w-7 stroke-violet-500 mr-4 mr-2;
+}
+
+.userInformation{
+    @apply text-sm text-amber-50 font-[Roboto] font-normal flex items-center mt-2.5;
+}
+
+.headerSection{
+    @apply bg-gradient-to-t from-[#09090b] to-blue-800;
+}

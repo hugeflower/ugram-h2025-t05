@@ -7,7 +7,14 @@ import java.util.List;
 
 public class UserMapper {
     public static UserResponse from(User user) {
-        return new UserResponse(user.getId(), user.getFirstName(), user.getEmail().toString());
+        return new UserResponse(
+            user.getId(),
+            user.getUserName().toString(),
+            user.getFirstName(),
+            user.getLastName(),
+            user.getEmail().toString(),
+            user.getPhoneNumber().toString(),
+            user.getRegistrationDate().toString());
     }
 
     public static List<UserResponse> from(List<User> users) {

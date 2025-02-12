@@ -2,7 +2,6 @@ package com.app.ugram.infrastructure.tag;
 
 import com.app.ugram.domain.tag.Tag;
 import com.app.ugram.domain.tag.TagRepository;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 

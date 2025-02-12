@@ -10,23 +10,21 @@ import com.app.ugram.domain.tag.Tag;
 import com.app.ugram.domain.time.UTCDateTime;
 import com.app.ugram.domain.utils.Url;
 
-import java.io.IOException;
 import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
 public class PublicationBuilder {
-
-    public static Publication build(PublicationRequest request) throws IOException {
-        UUID publicationId = UUID.randomUUID();
-        UUID userId = UUID.randomUUID(); // todo: get from authentication when it is implemented
+    public static Publication build(PublicationRequest request) {
+//        UUID userId = UUID.randomUUID(); // todo: get from authentication when it is implemented
+        UUID userId = UUID.fromString("00000000-0000-0000-0000-000000000000"); // for testing purposes
         Url pictureUrl = new Url(""); // todo add picture url from aws s3 after upload
         Description description = new Description(request.description());
         UTCDateTime creationDate = new UTCDateTime(Instant.now());
         List<Tag> tags = buildTags(request.tags());
         List<Mention> mentions = buildMentions(request.mentions());
 
-        return Publication.createWithId(publicationId ,userId, description, tags, pictureUrl, mentions, creationDate);
+        return Publication.createNew(userId, description, tags, pictureUrl, mentions, creationDate);
     }
 
     public static void updateFields(Publication publication, PublicationRequest request) {

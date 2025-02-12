@@ -1,5 +1,6 @@
 package com.app.ugram.api.user.builder;
 
+import com.app.ugram.api.user.request.UpdateUserRequest;
 import com.app.ugram.api.user.request.UserRequest;
 import com.app.ugram.domain.user.User;
 import com.app.ugram.domain.user.UserName;
@@ -19,5 +20,15 @@ public class UserBuilder {
             request.firstName(),
             phoneNumber
         );
+    }
+
+    public static void updateFields(User user, UpdateUserRequest request) {
+        Email email = new Email(request.email());
+        PhoneNumber phoneNumber = new PhoneNumber(request.phoneNumber());
+
+        user.setEmail(email);
+        user.setPhoneNumber(phoneNumber);
+        user.setLastName(request.lastName());
+        user.setFirstName(request.firstName());
     }
 }

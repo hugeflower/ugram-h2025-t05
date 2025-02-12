@@ -13,6 +13,7 @@ import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
 import java.net.URI;
+import java.util.List;
 import java.util.UUID;
 
 @RestController
@@ -33,6 +34,29 @@ public class PublicationResource {
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping("/{userId}")
+    public ResponseEntity<List<PublicationResponse>> getPublicationsByUserId(
+        @PathVariable UUID userId,
+        @RequestParam(value = "page", defaultValue = "0") int page,
+        @RequestParam(value = "limit", defaultValue = "20") int limit
+    ) {
+        List<Publication> publications = service.getPublicationsByUserId(userId, page, limit);
+        List<PublicationResponse> response = PublicationMapper.from(publications);
+
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/feed")
+    public ResponseEntity<List<PublicationResponse>> getPublicationFeed(
+        @RequestParam(value = "page", defaultValue = "0") int page,
+        @RequestParam(value = "limit", defaultValue = "20") int limit
+    ) {
+        List<Publication> publications = service.getPublicationFeed(page, limit);
+        List<PublicationResponse> response = PublicationMapper.from(publications);
+
+        return ResponseEntity.ok(response);
+    }
+
     @PostMapping()
     public ResponseEntity<String> createPublication(@RequestPart(value = "publicationPicture") MultipartFile publicationPicture,
                                                     @RequestPart PublicationRequest request) throws IOException {
@@ -44,14 +68,12 @@ public class PublicationResource {
     }
 
     @PutMapping("/{id}")
-    public ResponseEntity<String> updatePublication(@PathVariable UUID id, @RequestBody PublicationRequest request) {
+    public ResponseEntity<Void> updatePublication(@PathVariable UUID id, @RequestBody PublicationRequest request) {
         Publication publication = service.getPublicationById(id);
         PublicationBuilder.updateFields(publication, request);
-
         service.updatePublication(publication);
-        URI location = URI.create(String.format("/publications/%s", publication.getId().toString()));
 
-        return ResponseEntity.created(location).build();
+        return ResponseEntity.noContent().build();
     }
 
     @DeleteMapping("/{id}")

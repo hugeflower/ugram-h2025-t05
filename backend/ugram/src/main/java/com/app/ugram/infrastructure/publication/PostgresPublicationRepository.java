@@ -4,8 +4,12 @@ import com.app.ugram.domain.publication.Publication;
 import com.app.ugram.domain.publication.PublicationRepository;
 import com.app.ugram.infrastructure.publication.exceptions.PublicationNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.data.domain.PageRequest;
+import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Sort;
 import org.springframework.stereotype.Component;
 
+import java.util.List;
 import java.util.UUID;
 
 @Component
@@ -41,10 +45,35 @@ public class PostgresPublicationRepository implements PublicationRepository {
         PublicationModel model = PublicationModelMapper.from(publication);
         client.save(model);
     }
+
     public void deleteById(UUID id) {
         if (client.findById(id.toString()).isEmpty()) {
             throw new PublicationNotFoundException("Publication not found for id: " + id);
         }
         client.deleteById(id.toString());
+    }
+
+    @Override
+    public List<Publication> findByUserId(UUID userId, int page, int limit) {
+        Pageable pageable = PageRequest.of(page, limit, Sort.by("creationDate").descending());
+        List<PublicationModel> models = client.findByUserId(userId.toString(), pageable);
+
+        if (models.isEmpty()) {
+            throw new PublicationNotFoundException("Publications not found for user: " + userId);
+        }
+
+        return PublicationModelMapper.from(models);
+    }
+
+    @Override
+    public List<Publication> findLatest(int page, int limit) {
+        Pageable pageable = PageRequest.of(page, limit, Sort.by("creationDate").descending());
+        List<PublicationModel> models = client.findAll(pageable).getContent();
+
+        if (models.isEmpty()) {
+            throw new PublicationNotFoundException("Publications not found");
+        }
+
+        return PublicationModelMapper.from(models);
     }
 }

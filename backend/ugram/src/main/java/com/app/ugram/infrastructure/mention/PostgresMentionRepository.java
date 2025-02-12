@@ -2,7 +2,6 @@ package com.app.ugram.infrastructure.mention;
 
 import com.app.ugram.domain.mention.Mention;
 import com.app.ugram.domain.mention.MentionRepository;
-
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Repository;
 

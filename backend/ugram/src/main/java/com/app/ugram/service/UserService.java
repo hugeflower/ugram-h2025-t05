@@ -28,4 +28,8 @@ public class UserService {
     public void create(User user) {
         userRepository.create(user);
     }
+
+    public void updateUser(User user) {
+        userRepository.update(user);
+    }
 }
