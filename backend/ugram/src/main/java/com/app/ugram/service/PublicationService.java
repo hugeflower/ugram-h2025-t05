@@ -6,6 +6,7 @@ import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 
+import java.util.List;
 import java.util.UUID;
 
 @Service
@@ -35,5 +36,13 @@ public class PublicationService {
 
     public void deletePublicationById(UUID id) {
         publicationRepository.deleteById(id);
+    }
+
+    public List<Publication> getPublicationsByUserId(UUID userId, int page, int limit) {
+        return publicationRepository.findByUserId(userId, page, limit);
+    }
+
+    public List<Publication> getPublicationFeed(int page, int limit) {
+        return publicationRepository.findLatest(page, limit);
     }
 }
