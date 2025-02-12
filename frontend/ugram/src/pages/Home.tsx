@@ -1,4 +1,4 @@
-import { useGetUsers } from "@/hooks/users/UserGetUsers.tsx";
+import { useGetUsers } from "@/hooks/users/UseGetUsers.tsx";
 function Home() {
   const { data } = useGetUsers(0, 2);
   console.log(data); // exemple d'utilisation
