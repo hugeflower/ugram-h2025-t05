@@ -4,9 +4,11 @@ import java.util.UUID;
 
 public record UserResponse(
     UUID id,
+    String userName,
     String firstName,
     String lastName,
     String email,
-    String phoneNumber
+    String phoneNumber,
+    String registrationDate
 ) {
 }
