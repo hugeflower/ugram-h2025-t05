@@ -32,13 +32,24 @@ public class PublicationResource {
         return ResponseEntity.ok(response);
     }
 
-    @GetMapping("/user/{userId}")
+    @GetMapping("/{userId}")
     public ResponseEntity<List<PublicationResponse>> getPublicationsByUserId(
         @PathVariable UUID userId,
         @RequestParam(value = "page", defaultValue = "0") int page,
         @RequestParam(value = "limit", defaultValue = "20") int limit
     ) {
         List<Publication> publications = service.getPublicationsByUserId(userId, page, limit);
+        List<PublicationResponse> response = PublicationMapper.from(publications);
+
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/feed")
+    public ResponseEntity<List<PublicationResponse>> getPublicationFeed(
+        @RequestParam(value = "page", defaultValue = "0") int page,
+        @RequestParam(value = "limit", defaultValue = "20") int limit
+    ) {
+        List<Publication> publications = service.getPublicationFeed(page, limit);
         List<PublicationResponse> response = PublicationMapper.from(publications);
 
         return ResponseEntity.ok(response);
