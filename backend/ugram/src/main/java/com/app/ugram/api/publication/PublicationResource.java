@@ -9,7 +9,9 @@ import com.app.ugram.service.PublicationService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 
+import java.io.IOException;
 import java.net.URI;
 import java.util.List;
 import java.util.UUID;
@@ -56,9 +58,10 @@ public class PublicationResource {
     }
 
     @PostMapping()
-    public ResponseEntity<String> createPublication(@RequestBody PublicationRequest request) {
+    public ResponseEntity<String> createPublication(@RequestPart(value = "publicationPicture") MultipartFile publicationPicture,
+                                                    @RequestPart PublicationRequest request) throws IOException {
         Publication publication = PublicationBuilder.build(request);
-        service.create(publication);
+        service.create(publication, publicationPicture);
         URI location = URI.create(String.format("/publications/%s", publication.getId().toString()));
 
         return ResponseEntity.created(location).build();

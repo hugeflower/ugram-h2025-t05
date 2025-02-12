@@ -5,6 +5,7 @@ import com.app.ugram.domain.user.User;
 import com.app.ugram.domain.user.UserName;
 import com.app.ugram.domain.utils.Email;
 import com.app.ugram.domain.utils.PhoneNumber;
+import com.app.ugram.domain.utils.Url;
 
 import java.time.Instant;
 import java.util.List;
@@ -19,7 +20,8 @@ public class UserModelMapper {
             user.getLastName(),
             user.getFirstName(),
             user.getPhoneNumber().toString(),
-            user.getRegistrationDate().toString()
+            user.getRegistrationDate().toString(),
+            user.getProfilePictureUrl().toString()
         );
     }
 
@@ -34,6 +36,7 @@ public class UserModelMapper {
         PhoneNumber phoneNumber = new PhoneNumber(userModel.getPhoneNumber());
         Instant instant = Instant.parse(userModel.getRegistrationDate()); // todo : extract to factory
         UTCDateTime registrationDate = new UTCDateTime(instant);
+        Url profilePictureUrl = new Url(userModel.getProfilePictureUrl());
 
         return User.createWithId(
             id,
@@ -42,7 +45,8 @@ public class UserModelMapper {
             userModel.getLastName(),
             userModel.getFirstName(),
             phoneNumber,
-            registrationDate
+            registrationDate,
+            profilePictureUrl
         );
     }
 }

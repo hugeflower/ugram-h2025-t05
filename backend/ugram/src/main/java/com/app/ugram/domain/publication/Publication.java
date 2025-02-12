@@ -11,7 +11,7 @@ import java.util.UUID;
 public class Publication {
     private final UUID id;
     private final UUID userId;
-    private final Url pictureUrl;
+    private Url pictureUrl;
     private final UTCDateTime creationDate;
     private Description description;
     private List<Tag> tags;
@@ -76,5 +76,9 @@ public class Publication {
 
     public UTCDateTime getCreationDate() {
         return creationDate;
+    }
+
+    public void setPictureUrl(Url pictureUrl) {
+        this.pictureUrl = pictureUrl;
     }
 }
