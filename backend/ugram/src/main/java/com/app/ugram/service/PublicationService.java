@@ -4,6 +4,7 @@ import com.app.ugram.domain.picture.PictureUploadClient;
 import com.app.ugram.domain.picture.PublicationPictureData;
 import com.app.ugram.domain.publication.Publication;
 import com.app.ugram.domain.publication.PublicationRepository;
+import com.app.ugram.domain.utils.Url;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
@@ -27,7 +28,8 @@ public class PublicationService {
     @Transactional
     public void create(Publication publication, MultipartFile publicationPicture) throws IOException {
         PublicationPictureData pictureData = new PublicationPictureData(publicationPicture.getBytes(), publication.getId(), publication.getUserId());
-        pictureUploadClient.uploadPublicationPicture(pictureData);
+        Url publicationPictureUrl = pictureUploadClient.uploadPublicationPicture(pictureData);
+        publication.setPictureUrl(publicationPictureUrl);
         publicationRepository.create(publication);
     }
 
