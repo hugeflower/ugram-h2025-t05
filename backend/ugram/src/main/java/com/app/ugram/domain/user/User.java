@@ -10,10 +10,10 @@ import java.util.UUID;
 public class User {
     private final UUID id;
     private final UserName userName;
-    private final Email email;
-    private final String lastName;
-    private final String firstName;
-    private final PhoneNumber phoneNumber;
+    private Email email;
+    private String lastName;
+    private String firstName;
+    private PhoneNumber phoneNumber;
     private final UTCDateTime registrationDate;
 
     private User(UUID id, UserName userName, Email email, String lastName, String firstName, PhoneNumber phoneNumber, UTCDateTime registrationDate) {
@@ -79,5 +79,19 @@ public class User {
 
     public UTCDateTime getRegistrationDate() {
         return registrationDate;
+    }
+
+    public void setEmail(Email email) {
+        this.email = email;
+    }
+
+    public void setLastName(String lastName) {
+        this.lastName = lastName;
+    }
+    public void setFirstName(String firstName) {
+        this.firstName = firstName;
+    }
+    public void setPhoneNumber(PhoneNumber phoneNumber) {
+        this.phoneNumber = phoneNumber;
     }
 }

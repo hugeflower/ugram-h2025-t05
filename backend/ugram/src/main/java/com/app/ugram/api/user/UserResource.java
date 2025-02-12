@@ -2,6 +2,7 @@ package com.app.ugram.api.user;
 
 import com.app.ugram.api.user.builder.UserBuilder;
 import com.app.ugram.api.user.mapper.UserMapper;
+import com.app.ugram.api.user.request.UpdateUserRequest;
 import com.app.ugram.api.user.request.UserRequest;
 import com.app.ugram.api.user.response.UserResponse;
 import com.app.ugram.domain.user.User;
@@ -46,5 +47,16 @@ public class UserResource {
         URI location = URI.create(String.format("/users/%s", user.getId().toString()));
 
         return ResponseEntity.created(location).build();
+    }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<Void> update(
+        @RequestBody UpdateUserRequest request,
+        @PathVariable UUID id) {
+        User user = service.getUserById(id);
+        UserBuilder.updateFields(user, request);
+        service.updateUser(user);
+
+        return ResponseEntity.noContent().build();
     }
 }
