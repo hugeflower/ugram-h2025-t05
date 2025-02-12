@@ -9,6 +9,7 @@ import com.app.ugram.domain.user.User;
 import com.app.ugram.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
+import org.springframework.lang.Nullable;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
@@ -28,8 +29,8 @@ public class UserResource {
 
     @GetMapping
     public ResponseEntity<List<UserResponse>> getAllUsers(
-        @RequestParam(value = "page", defaultValue = "0") int page,
-        @RequestParam(value = "limit", defaultValue = "10") int limit) {
+        @Nullable @RequestParam(value = "page", defaultValue = "0") int page,
+        @Nullable @RequestParam(value = "limit", defaultValue = "10") int limit) {
         List<User> users = service.getAllUsers(page, limit);
         List<UserResponse> response = UserMapper.from(users);
 
