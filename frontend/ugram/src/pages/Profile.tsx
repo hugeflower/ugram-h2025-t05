@@ -43,6 +43,7 @@ function Profile() {
     firstName: "Carson",
     phoneNumber: "1234567890",
     registrationDate: "08-02-2024",
+    profilePictureUrl: undefined,
   };
 
   const mentionTest1: MentionSchema = {

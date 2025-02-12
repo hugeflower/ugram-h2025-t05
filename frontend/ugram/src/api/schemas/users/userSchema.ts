@@ -6,5 +6,5 @@ export type UserSchema = {
   firstName: string;
   phoneNumber: string;
   registrationDate: string;
-  profilePictureUrl: string;
+  profilePictureUrl?: string;
 };
