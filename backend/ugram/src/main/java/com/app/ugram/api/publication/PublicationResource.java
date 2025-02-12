@@ -32,7 +32,7 @@ public class PublicationResource {
         return ResponseEntity.ok(response);
     }
 
-    @GetMapping("/user/{userId}")
+    @GetMapping("/{userId}")
     public ResponseEntity<List<PublicationResponse>> getPublicationsByUserId(
         @PathVariable UUID userId,
         @RequestParam(value = "page", defaultValue = "0") int page,
