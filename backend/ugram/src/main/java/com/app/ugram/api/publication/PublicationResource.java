@@ -4,7 +4,6 @@ import com.app.ugram.api.publication.builder.PublicationBuilder;
 import com.app.ugram.api.publication.mapper.PublicationMapper;
 import com.app.ugram.api.publication.request.PublicationRequest;
 import com.app.ugram.api.publication.response.PublicationResponse;
-import com.app.ugram.domain.picture.PictureUploadClient;
 import com.app.ugram.domain.publication.Publication;
 import com.app.ugram.service.PublicationService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -20,12 +19,10 @@ import java.util.UUID;
 @RequestMapping("/publications")
 public class PublicationResource {
     private final PublicationService service;
-    private final PictureUploadClient pictureUploadClient;
 
     @Autowired
-    public PublicationResource(PublicationService service, PictureUploadClient pictureUploadClient) {
+    public PublicationResource(PublicationService service) {
         this.service = service;
-        this.pictureUploadClient = pictureUploadClient;
     }
 
     @GetMapping("/{id}")
@@ -39,8 +36,8 @@ public class PublicationResource {
     @PostMapping()
     public ResponseEntity<String> createPublication(@RequestPart(value = "publicationPicture") MultipartFile publicationPicture,
                                                     @RequestPart PublicationRequest request) throws IOException {
-        Publication publication = PublicationBuilder.build(request, publicationPicture);
-        service.create(publication);
+        Publication publication = PublicationBuilder.build(request);
+        service.create(publication, publicationPicture);
         URI location = URI.create(String.format("/publications/%s", publication.getId().toString()));
 
         return ResponseEntity.created(location).build();

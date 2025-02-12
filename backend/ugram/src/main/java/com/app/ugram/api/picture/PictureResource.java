@@ -10,6 +10,8 @@ import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.net.URI;
+import java.net.URISyntaxException;
 
 @RestController
 @RequestMapping("/pictures")
@@ -23,11 +25,12 @@ public class PictureResource {
 
     @PostMapping()
     public ResponseEntity<String> uploadProfilePicture(@RequestPart(value = "file") MultipartFile file,
-                                                       @RequestPart ProfilePictureRequest request) throws IOException {
+                                                       @RequestPart ProfilePictureRequest request) throws IOException, URISyntaxException {
 
         PictureData picture = PictureBuilder.build(file, request.userId());
         Url profilePictureUrl = service.uploadProfilePicture(picture);
+        URI profilePictureURI = URI.create(profilePictureUrl.toString());
 
-        return ResponseEntity.ok(profilePictureUrl.getValue());
+        return ResponseEntity.created(profilePictureURI).build();
     }
 }
