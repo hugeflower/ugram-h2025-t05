@@ -64,15 +64,7 @@ function Profile() {
     <>
       <div className={"mainContainer"}>
         <ProfileHeader user={user} />
-        <ProfileTabMenu
-          user={user}
-          publications={[
-            publicationTest,
-            publicationTest,
-            publicationTest,
-            publicationTest,
-          ]}
-        />
+        <ProfileTabMenu user={user} publications={[publicationTest, publicationTest, publicationTest, publicationTest]} />
       </div>
     </>
   );

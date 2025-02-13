@@ -2,13 +2,11 @@ import { MentionSchema } from "@/api/schemas/publications/mentionSchema.ts";
 import { PublicationMention } from "@/components/publication/PublicationMention.tsx";
 
 interface Props {
-  mentions: Array<MentionSchema>;
+  mentions: MentionSchema[];
 }
 
 function PublicationMentions(props: Props) {
-  return [...props.mentions].map((_mention: MentionSchema, i: number) => (
-    <PublicationMention key={i} mention={_mention} />
-  ));
+  return props.mentions.map((item: MentionSchema, i: number) => <PublicationMention key={i} mention={item} />);
 }
 
 export { PublicationMentions };

@@ -11,23 +11,13 @@ function Publication(props: Props) {
   return (
     <>
       <div>
-        <img
-          src={props.publication.pictureUrl}
-          alt={props.publication.description}
-          className={"rounded-3xl"}
-        />
+        <img src={props.publication.pictureUrl} alt={props.publication.description} className={"rounded-3xl"} />
       </div>
-      <div
-        className={
-          "flex justify-between text-amber-50 font-[Roboto] font-normal text-xs p-1"
-        }
-      >
+      <div className={"flex justify-between text-amber-50 font-[Roboto] font-normal text-xs p-1"}>
         <span>Carson Sinclair</span>
         <span>{props.publication.creationDate}</span>
       </div>
-      <div className={"pl-1 text-amber-50 font-[Roboto] font-normal text-md "}>
-        {props.publication.description}
-      </div>
+      <div className={"pl-1 text-amber-50 font-[Roboto] font-normal text-md "}>{props.publication.description}</div>
       <div className={"pl-1"}>
         <PublicationMentions mentions={props.publication.mentions} />
       </div>
