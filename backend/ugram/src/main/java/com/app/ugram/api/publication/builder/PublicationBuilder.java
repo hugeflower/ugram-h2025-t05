@@ -18,7 +18,8 @@ public class PublicationBuilder {
     public static Publication build(PublicationRequest request) {
 //        UUID userId = UUID.randomUUID(); // todo: get from authentication when it is implemented
         UUID userId = UUID.fromString("00000000-0000-0000-0000-000000000000"); // for testing purposes
-        Url pictureUrl = new Url(""); // todo add picture url from aws s3 after upload
+        Url pictureUrl = new Url(
+            "https://surl.li/slxjpn"); // todo add picture url from aws s3 after upload
         Description description = new Description(request.description());
         UTCDateTime creationDate = new UTCDateTime(Instant.now());
         List<Tag> tags = buildTags(request.tags());
