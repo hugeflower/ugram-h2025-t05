@@ -29,14 +29,19 @@ public class InMemoryPictureUploadClient implements PictureUploadClient {
 
     private Url uploadPicture(PictureData pictureData, String fileName) {
         try {
+            String formattedFilename = formatFileName(fileName);
             File picturesUploadFolder = getUploadFolder();
             File userUploadFolder = getUserFolder(pictureData.getUserId(), picturesUploadFolder);
-            writePictureInMemory(pictureData, fileName, userUploadFolder);
+            writePictureInMemory(pictureData, formattedFilename, userUploadFolder);
 
-            return new Url("pictures/" + pictureData.getUserId().toString() + fileName);
+            return new Url("pictures/" + pictureData.getUserId().toString() + "/" + formattedFilename);
         } catch (IOException e) {
             return null;
         }
+    }
+
+    private static String formatFileName(String fileName) {
+        return fileName + ".jpg";
     }
 
     private static void writePictureInMemory(PictureData pictureData, String fileName, File userUploadFolder) throws IOException {
@@ -49,7 +54,7 @@ public class InMemoryPictureUploadClient implements PictureUploadClient {
     private static File getUserFolder(UUID userId, File picturesUploadFolder) {
         File userUploadFolder = new File(picturesUploadFolder, userId.toString());
         if (!userUploadFolder.exists()) {
-            picturesUploadFolder.mkdirs();
+            userUploadFolder.mkdir();
         }
         return userUploadFolder;
     }
@@ -57,7 +62,7 @@ public class InMemoryPictureUploadClient implements PictureUploadClient {
     private File getUploadFolder() {
         File picturesUploadFolder = new File(UPLOAD_PATH);
         if (!picturesUploadFolder.exists()) {
-            picturesUploadFolder.mkdirs();
+            picturesUploadFolder.mkdir();
         }
         return picturesUploadFolder;
     }

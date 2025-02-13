@@ -2,17 +2,19 @@ import { PublicationMentions } from "@/components/publication/PublicationMention
 import { PublicationTags } from "@/components/publication/PublicationTags.tsx";
 import "@/assets/styles/publication.css";
 import { PublicationSchema } from "@/api/schemas/publications/publicationSchema.ts";
+import { useGetPicture } from "@/hooks/picture/UseGetPicture.tsx";
 
 interface Props {
   publication: PublicationSchema;
 }
 
 function Publication(props: Props) {
+  const { data: imageUrl } = useGetPicture(props.publication.pictureUrl);
   return (
     <>
       <div>
         <img
-          src={props.publication.pictureUrl}
+          src={imageUrl}
           alt={props.publication.description}
           className={"rounded-3xl"}
         />

@@ -1,5 +1,6 @@
 import { useGetPublications } from "@/hooks/publications/UseGetPublications.tsx";
 import { PublicationsGallery } from "@/components/publication/PublicationsGallery.tsx";
+import { PublicationCreationModal } from "@/components/publication/PublicationCreationModal.tsx";
 
 function Home() {
   const { data } = useGetPublications();
@@ -12,6 +13,7 @@ function Home() {
         }
       >
         HEADER TEST
+        <PublicationCreationModal />
       </div>
       <PublicationsGallery publications={data ?? []} />
     </div>

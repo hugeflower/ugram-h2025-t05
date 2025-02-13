@@ -6,10 +6,11 @@ async function postUser(
   publication: PublicationSchema,
   picture: File,
 ): Promise<void> {
+  console.log(picture);
   const formDataPublication = new FormData();
   formDataPublication.append("publicationPicture", picture);
   formDataPublication.append(
-    "PublicationRequest",
+    "request",
     new Blob([JSON.stringify(publication)], {
       type: "application/json",
     }),

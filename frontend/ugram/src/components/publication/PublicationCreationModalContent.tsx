@@ -12,7 +12,11 @@ import { useState } from "react";
 import { usePostPublication } from "@/hooks/publications/UsePostPublication.tsx";
 import { PublicationSchema } from "@/api/schemas/publications/publicationSchema.ts";
 
-function PublicationCreationModalContent() {
+interface Props {
+  closeModal: () => void;
+}
+
+function PublicationCreationModalContent(props: Props) {
   const [picture, setPicture] = useState<File | null>(null);
   const [description, setDescription] = useState("");
   const [currentTag, setCurrentTag] = useState<string>("");
@@ -20,7 +24,7 @@ function PublicationCreationModalContent() {
   const [currentMention, setCurrentMention] = useState("");
   const [mentionList, setMentionList] = useState<MentionSchema[]>([]);
 
-  const postPublication = usePostPublication();
+  const { mutate, isError } = usePostPublication();
 
   const createPublication = () => {
     if (!picture) {
@@ -36,20 +40,14 @@ function PublicationCreationModalContent() {
       tags: tagList,
       userId: "",
     };
-    postPublication.mutate({ publication: newPublication, picture: picture });
+    mutate({ publication: newPublication, picture: picture });
+    if (!isError) {
+      props.closeModal();
+    }
   };
 
-  const changePicture = ({ target }) => {
-    setPicture(target);
-  };
-  const changeDescription = ({ target }) => {
-    setDescription(target.value);
-  };
-  const changeTag = ({ target }) => {
-    setCurrentTag(target.value);
-  };
-  const changeMention = ({ target }) => {
-    setCurrentMention(target.value);
+  const changePicture = (event) => {
+    setPicture(event.target.files[0]);
   };
 
   const storeTag = () => {
@@ -60,7 +58,7 @@ function PublicationCreationModalContent() {
   const storeMention = () => {
     const newMention: MentionSchema = {
       id: "",
-      mentionedUserId: "",
+      mentionedUserId: crypto.randomUUID(),
       username: currentMention,
     };
     setMentionList([...mentionList, newMention]);
@@ -77,7 +75,7 @@ function PublicationCreationModalContent() {
           <Textarea
             label={"Description"}
             value={description}
-            onChange={changeDescription}
+            onChange={(e) => setDescription(e.target.value)}
             className="pr-20"
           />
         </div>
@@ -85,7 +83,7 @@ function PublicationCreationModalContent() {
           <Input
             label={"Hashtags"}
             value={currentTag}
-            onChange={changeTag}
+            onChange={(e) => setCurrentTag(e.target.value)}
             className="pr-20"
             containerProps={{
               className: "min-w-0",
@@ -110,7 +108,7 @@ function PublicationCreationModalContent() {
           <Input
             label={"Mentions"}
             value={currentMention}
-            onChange={changeMention}
+            onChange={(e) => setCurrentMention(e.target.value)}
             className="pr-20"
             containerProps={{ className: "min-w-0" }}
           />
