@@ -1,0 +1,38 @@
+import { host, publications } from "@/api/endpoints.ts";
+import { useMutation } from "@tanstack/react-query";
+import { PublicationSchema } from "@/api/schemas/publications/publicationSchema.ts";
+
+async function postUser(
+  publication: PublicationSchema,
+  picture: File,
+): Promise<void> {
+  const formDataPublication = new FormData();
+  formDataPublication.append("publicationPicture", picture);
+  formDataPublication.append(
+    "PublicationRequest",
+    new Blob([JSON.stringify(publication)], {
+      type: "application/json",
+    }),
+  );
+  const response = await fetch(`${host}/${publications}`, {
+    method: "POST",
+    body: formDataPublication,
+  });
+  if (!response.ok) {
+    throw new Error("An error occured while creating this publication");
+  }
+}
+
+function usePostPublication() {
+  return useMutation({
+    mutationFn: ({
+      publication,
+      picture,
+    }: {
+      publication: PublicationSchema;
+      picture: File;
+    }) => postUser(publication, picture),
+  });
+}
+
+export { usePostPublication };
