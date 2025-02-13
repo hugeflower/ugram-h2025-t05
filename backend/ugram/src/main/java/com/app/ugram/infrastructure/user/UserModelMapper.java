@@ -13,6 +13,10 @@ import java.util.UUID;
 
 public class UserModelMapper {
     public static UserModel from(User user) {
+        String profilePictureUrl = user.getProfilePictureUrl() == null
+            ? null
+            : user.getProfilePictureUrl().toString();
+
         return new UserModel(
             user.getId().toString(),
             user.getUserName().toString(),
@@ -21,7 +25,7 @@ public class UserModelMapper {
             user.getFirstName(),
             user.getPhoneNumber().toString(),
             user.getRegistrationDate().toString(),
-            user.getProfilePictureUrl().toString()
+            profilePictureUrl
         );
     }
 
