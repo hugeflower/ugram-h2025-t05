@@ -11,7 +11,7 @@ function PublicationMention(props: Props) {
       <span className={"font-sans font-medium mr-2 h-fit"}>
         <Username
           userName={props.mention.username}
-          userId={props.mention.mentionnedUserId}
+          userId={props.mention.mentionedUserId}
           color={"blue-900"}
         />
       </span>

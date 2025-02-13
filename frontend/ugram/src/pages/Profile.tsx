@@ -25,13 +25,13 @@ function Profile() {
   const mentionTest1: MentionSchema = {
     id: "123",
     username: "@carsonCoolKid95",
-    mentionnedUserId: "123",
+    mentionedUserId: "123",
   };
 
   const mentionTest2: MentionSchema = {
     id: "124",
     username: "@ananaBakerKid95",
-    mentionnedUserId: "124",
+    mentionedUserId: "124",
   };
 
   const tagTest1: TagSchema = {

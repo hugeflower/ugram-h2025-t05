@@ -46,10 +46,6 @@ function PublicationCreationModalContent(props: Props) {
     }
   };
 
-  const changePicture = (event) => {
-    setPicture(event.target.files[0]);
-  };
-
   const storeTag = () => {
     const newTag: TagSchema = { id: "", name: currentTag };
     setTagList([...tagList, newTag]);
@@ -69,7 +65,10 @@ function PublicationCreationModalContent(props: Props) {
     <>
       <DialogBody>
         <div className="relative flex m-6">
-          <Input type={"file"} onChange={changePicture}></Input>
+          <Input
+            type={"file"}
+            onChange={(e) => setPicture(e.target.files && e.target.files[0])}
+          ></Input>
         </div>
         <div className="relative flex m-6">
           <Textarea
