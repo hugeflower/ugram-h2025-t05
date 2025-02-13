@@ -4,7 +4,7 @@ import java.util.List;
 import java.util.UUID;
 
 public interface UserRepository {
-    List<User> findAll();
+    List<User> findAll(int page, int limit);
 
     User findById(UUID id);
 

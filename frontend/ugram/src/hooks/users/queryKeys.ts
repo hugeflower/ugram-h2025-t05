@@ -1,3 +1,4 @@
 const getUserQueryKey = "getUser";
+const getUsersQueryKey = "getUsers";
 
-export { getUserQueryKey };
+export { getUserQueryKey, getUsersQueryKey };
