@@ -25,4 +25,5 @@ export default [
     },
   },
   eslintPluginPrettierRecommended,
+  { ignores: ["node_modules", "dist", "build"] },
 ];
