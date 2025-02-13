@@ -6,12 +6,16 @@ interface Props {
 }
 
 function PublicationsGallery(props: Props) {
-  return [...props.publications].map(
-    (_publication: PublicationSchema, i: number) => (
-      <div className={"max-w-128"} key={i}>
-        <Publication publication={_publication} />
-      </div>
-    ),
+  return (
+    <div
+      className={"flex flex-col lg:flex-row gap-8 items-center lg:flex-wrap"}
+    >
+      {props.publications.map((item: PublicationSchema, i: number) => (
+        <div className={"max-w-128"} key={i}>
+          <Publication publication={item} />
+        </div>
+      ))}
+    </div>
   );
 }
 

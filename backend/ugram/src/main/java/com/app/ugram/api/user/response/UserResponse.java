@@ -9,6 +9,7 @@ public record UserResponse(
     String lastName,
     String email,
     String phoneNumber,
-    String registrationDate
+    String registrationDate,
+    String profilePictureUrl
 ) {
 }
