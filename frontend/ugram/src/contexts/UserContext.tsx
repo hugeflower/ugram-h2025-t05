@@ -7,20 +7,10 @@ interface UserContextType {
 
 const UserContext = createContext<UserContextType | undefined>(undefined);
 
-const UserProvider = ({
-  children,
-  defaultUserId,
-}: {
-  children: ReactNode;
-  defaultUserId?: string;
-}) => {
+const UserProvider = ({ children, defaultUserId }: { children: ReactNode; defaultUserId?: string }) => {
   const [userId, setUserId] = useState<string | null>(defaultUserId ?? null);
 
-  return (
-    <UserContext.Provider value={{ userId, setUserId }}>
-      {children}
-    </UserContext.Provider>
-  );
+  return <UserContext.Provider value={{ userId, setUserId }}>{children}</UserContext.Provider>;
 };
 
 function useUser() {
