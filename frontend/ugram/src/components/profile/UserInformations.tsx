@@ -1,8 +1,4 @@
-import {
-  AtSymbolIcon,
-  CalendarIcon,
-  PhoneIcon,
-} from "@heroicons/react/24/outline";
+import { AtSymbolIcon, CalendarIcon, PhoneIcon } from "@heroicons/react/24/outline";
 import { UserSchema } from "@/api/schemas/users/userSchema.ts";
 
 interface Props {

@@ -1,15 +1,5 @@
-import {
-  IconButton,
-  SpeedDial,
-  SpeedDialHandler,
-  SpeedDialContent,
-} from "@material-tailwind/react";
-import {
-  Bars3Icon,
-  HomeIcon,
-  UserCircleIcon,
-  AdjustmentsHorizontalIcon,
-} from "@heroicons/react/24/outline";
+import { IconButton, SpeedDial, SpeedDialHandler, SpeedDialContent } from "@material-tailwind/react";
+import { Bars3Icon, HomeIcon, UserCircleIcon, AdjustmentsHorizontalIcon } from "@heroicons/react/24/outline";
 import { NavIcon } from "@/router/NavIcon.tsx";
 import { routes } from "@/router/routes.ts";
 import { UserGroupIcon } from "@heroicons/react/16/solid";
@@ -23,10 +13,7 @@ function Menu({ className }: Props) {
     <div className={className}>
       <SpeedDial>
         <SpeedDialHandler>
-          <IconButton
-            size="lg"
-            className="rounded-full bg-linear-to-r/srgb from-violet-600 to-blue-900"
-          >
+          <IconButton size="lg" className="rounded-full bg-linear-to-r/srgb from-violet-600 to-blue-900">
             <Bars3Icon className="h-7 w-7 transition-transform group-hover:rotate-90" />
           </IconButton>
         </SpeedDialHandler>
