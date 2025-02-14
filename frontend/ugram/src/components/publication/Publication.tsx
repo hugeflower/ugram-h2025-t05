@@ -9,11 +9,11 @@ interface Props {
 }
 
 function Publication(props: Props) {
-  const { data: imageUrl } = useGetPicture(props.publication.pictureUrl);
+  const { data: pictureData } = useGetPicture(props.publication.pictureUrl);
   return (
     <>
       <div>
-        <img src={props.publication.pictureUrl} alt={props.publication.description} className={"rounded-3xl"} />
+        <img src={pictureData} alt={props.publication.description} className={"rounded-3xl"} />
       </div>
       <div className={"flex justify-between text-amber-50 font-[Roboto] font-normal text-xs p-1"}>
         <span>Carson Sinclair</span>

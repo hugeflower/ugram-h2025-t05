@@ -1,22 +1,12 @@
-import {
-  Button,
-  Chip,
-  DialogBody,
-  DialogFooter,
-  Input,
-  Textarea,
-} from "@material-tailwind/react";
+import { Button, Chip, DialogBody, DialogFooter, Input, Textarea } from "@material-tailwind/react";
 import { TagSchema } from "@/api/schemas/publications/tagSchema.ts";
 import { MentionSchema } from "@/api/schemas/publications/mentionSchema.ts";
 import { useState } from "react";
 import { usePostPublication } from "@/hooks/publications/UsePostPublication.tsx";
 import { PublicationSchema } from "@/api/schemas/publications/publicationSchema.ts";
+import { useNavigate } from "react-router";
 
-interface Props {
-  closeModal: () => void;
-}
-
-function PublicationCreationModalContent(props: Props) {
+function PublicationCreationModalContent() {
   const [picture, setPicture] = useState<File | null>(null);
   const [description, setDescription] = useState("");
   const [currentTag, setCurrentTag] = useState<string>("");
@@ -25,6 +15,7 @@ function PublicationCreationModalContent(props: Props) {
   const [mentionList, setMentionList] = useState<MentionSchema[]>([]);
 
   const { mutate, isError } = usePostPublication();
+  const navigate = useNavigate();
 
   const createPublication = () => {
     if (!picture) {
@@ -42,41 +33,37 @@ function PublicationCreationModalContent(props: Props) {
     };
     mutate({ publication: newPublication, picture: picture });
     if (!isError) {
-      props.closeModal();
+      navigate("/Profile");
     }
   };
 
   const storeTag = () => {
-    const newTag: TagSchema = { id: "", name: currentTag };
-    setTagList([...tagList, newTag]);
-    setCurrentTag("");
+    if (currentTag !== "") {
+      const newTag: TagSchema = { id: "", name: currentTag };
+      setTagList([...tagList, newTag]);
+      setCurrentTag("");
+    }
   };
   const storeMention = () => {
-    const newMention: MentionSchema = {
-      id: "",
-      mentionedUserId: crypto.randomUUID(),
-      username: currentMention,
-    };
-    setMentionList([...mentionList, newMention]);
-    setCurrentMention("");
+    if (currentMention !== "") {
+      const newMention: MentionSchema = {
+        id: "",
+        mentionedUserId: crypto.randomUUID(),
+        username: currentMention,
+      };
+      setMentionList([...mentionList, newMention]);
+      setCurrentMention("");
+    }
   };
 
   return (
     <>
       <DialogBody>
         <div className="relative flex m-6">
-          <Input
-            type={"file"}
-            onChange={(e) => setPicture(e.target.files && e.target.files[0])}
-          ></Input>
+          <Input type={"file"} onChange={(e) => setPicture(e.target.files && e.target.files[0])}></Input>
         </div>
         <div className="relative flex m-6">
-          <Textarea
-            label={"Description"}
-            value={description}
-            onChange={(e) => setDescription(e.target.value)}
-            className="pr-20"
-          />
+          <Textarea label={"Description"} value={description} onChange={(e) => setDescription(e.target.value)} className="pr-20" />
         </div>
         <div className="relative flex m-6">
           <Input
@@ -88,13 +75,7 @@ function PublicationCreationModalContent(props: Props) {
               className: "min-w-0",
             }}
           />
-          <Button
-            size="sm"
-            color="black"
-            disabled={!currentTag}
-            className="!absolute right-1 top-1 rounded"
-            onClick={storeTag}
-          >
+          <Button size="sm" color="black" disabled={!currentTag} className="!absolute right-1 top-1 rounded" onClick={storeTag}>
             Add
           </Button>
         </div>
@@ -111,23 +92,13 @@ function PublicationCreationModalContent(props: Props) {
             className="pr-20"
             containerProps={{ className: "min-w-0" }}
           />
-          <Button
-            size="sm"
-            color="black"
-            disabled={!currentMention}
-            className="!absolute right-1 top-1 rounded"
-            onClick={storeMention}
-          >
+          <Button size="sm" color="black" disabled={!currentMention} className="!absolute right-1 top-1 rounded" onClick={storeMention}>
             Add
           </Button>
         </div>
         <div className="relative flex m-6 gap-2">
           {mentionList.map((mention: MentionSchema) => (
-            <Chip
-              key={mention.id}
-              value={mention.username}
-              className="rounded-full"
-            />
+            <Chip key={mention.id} value={mention.username} className="rounded-full" />
           ))}
         </div>
       </DialogBody>
