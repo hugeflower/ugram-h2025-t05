@@ -35,9 +35,9 @@ public class PublicationResource {
         return ResponseEntity.ok(response);
     }
 
-    @GetMapping("/{userId}")
+    @GetMapping()
     public ResponseEntity<List<PublicationResponse>> getPublicationsByUserId(
-        @PathVariable UUID userId,
+        @RequestParam(value = "userId") UUID userId,
         @RequestParam(value = "page", defaultValue = "0") int page,
         @RequestParam(value = "limit", defaultValue = "20") int limit
     ) {
