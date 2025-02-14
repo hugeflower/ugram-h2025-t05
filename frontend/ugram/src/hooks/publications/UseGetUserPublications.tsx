@@ -5,13 +5,11 @@ import { PublicationSchema } from "@/api/schemas/publications/publicationSchema.
 
 async function fetchUserPublications(
   userId: string,
-  page?: number,
-  limit?: number,
+  page: number = 0,
+  limit: number = 20,
 ): Promise<PublicationSchema[]> {
-  const defaultPage = 0;
-  const defaultLimit = 20;
   const response = await fetch(
-    `${host}/${publications}?userId=${userId}&page=${page ?? defaultPage}&limit=${limit ?? defaultLimit}`,
+    `${host}/${publications}?userId=${userId}&page=${page}&limit=${limit}`,
   );
   if (!response.ok) {
     throw new Error("An error occurred while fetching user's publications");
