@@ -6,7 +6,7 @@ export type PublicationSchema = {
   userId: string;
   description: string;
   pictureUrl: string;
-  tags: Array<TagSchema>;
-  mentions: Array<MentionSchema>;
+  tags: TagSchema[];
+  mentions: MentionSchema[];
   creationDate: string;
 };
