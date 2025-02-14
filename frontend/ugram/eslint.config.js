@@ -21,7 +21,8 @@ export default [
   {
     rules: {
       "react/react-in-jsx-scope": "off",
-      "prettier/prettier": ["error", { endOfLine: "auto" }],
+      "prettier/prettier": ["error", { printWidth: 160 }, { endOfLine: "auto" }],
+      "max-len": ["error", { code: 160 }],
     },
   },
   eslintPluginPrettierRecommended,

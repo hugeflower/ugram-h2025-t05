@@ -1,10 +1,4 @@
-import {
-  Tab,
-  TabPanel,
-  Tabs,
-  TabsBody,
-  TabsHeader,
-} from "@material-tailwind/react";
+import { Tab, TabPanel, Tabs, TabsBody, TabsHeader } from "@material-tailwind/react";
 import { UserInformations } from "@/components/profile/UserInformations.tsx";
 import { PublicationsGallery } from "@/components/publication/PublicationsGallery.tsx";
 import { useState } from "react";
@@ -34,8 +28,7 @@ function ProfileTabMenu(props: Props) {
         <TabsHeader
           className="rounded-none p-0 font-sans"
           indicatorProps={{
-            className:
-              "bg-transparent border-b-3 border-violet-600 shadow-none rounded-none",
+            className: "bg-transparent border-b-3 border-violet-600 shadow-none rounded-none",
           }}
         >
           {labels.map(({ label, value }) => (
@@ -43,11 +36,7 @@ function ProfileTabMenu(props: Props) {
               key={value}
               value={value}
               onClick={() => setActiveTab(value)}
-              className={
-                activeTab === value
-                  ? "text-amber-50 font-semibold"
-                  : "text-gray-600 font-semibold"
-              }
+              className={activeTab === value ? "text-amber-50 font-semibold" : "text-gray-600 font-semibold"}
             >
               {label}
             </Tab>
@@ -62,9 +51,7 @@ function ProfileTabMenu(props: Props) {
                 </div>
               ) : (
                 <div className={"mt-4"}>
-                  <PublicationsGallery
-                    publications={props.publications ?? []}
-                  />
+                  <PublicationsGallery publications={props.publications ?? []} />
                 </div>
               )}
             </TabPanel>
