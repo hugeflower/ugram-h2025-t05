@@ -57,6 +57,9 @@ public class PostgresPublicationRepository implements PublicationRepository {
     public List<Publication> findByUserId(UUID userId, int page, int limit) {
         Pageable pageable = PageRequest.of(page, limit, Sort.by("creationDate").descending());
         List<PublicationModel> models = client.findByUserId(userId.toString(), pageable);
+        if (models.isEmpty()) {
+            return List.of();
+        }
 
         return PublicationModelMapper.from(models);
     }
@@ -65,6 +68,9 @@ public class PostgresPublicationRepository implements PublicationRepository {
     public List<Publication> findLatest(int page, int limit) {
         Pageable pageable = PageRequest.of(page, limit, Sort.by("creationDate").descending());
         List<PublicationModel> models = client.findAll(pageable).getContent();
+        if (models.isEmpty()) {
+            return List.of();
+        }
 
         return PublicationModelMapper.from(models);
     }

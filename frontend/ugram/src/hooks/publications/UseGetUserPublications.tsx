@@ -3,16 +3,10 @@ import { getUserPublicationsQueryKey } from "@/hooks/publications/queryKeys.ts";
 import { host, publications } from "@/api/endpoints.ts";
 import { PublicationSchema } from "@/api/schemas/publications/publicationSchema.ts";
 
-async function fetchUserPublications(
-  userId: string,
-  page?: number,
-  limit?: number,
-): Promise<PublicationSchema[]> {
+async function fetchUserPublications(userId: string, page?: number, limit?: number): Promise<PublicationSchema[]> {
   const defaultPage = 0;
   const defaultLimit = 20;
-  const response = await fetch(
-    `${host}/${publications}?userId=${userId}&page=${page ?? defaultPage}&limit=${limit ?? defaultLimit}`,
-  );
+  const response = await fetch(`${host}/${publications}?userId=${userId}&page=${page ?? defaultPage}&limit=${limit ?? defaultLimit}`);
   if (!response.ok) {
     throw new Error("An error occurred while fetching user's publications");
   }
