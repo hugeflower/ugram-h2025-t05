@@ -16,10 +16,10 @@ import java.util.UUID;
 
 public class PublicationBuilder {
     public static Publication build(PublicationRequest request) {
-//      UUID userId = UUID.randomUUID(); // todo: get from authentication when it is implemented
-        UUID userId = UUID.fromString("3fa85f64-5717-4562-b3fc-2c963f66afa6"); // for testing purposes
+//        UUID userId = UUID.randomUUID(); // todo: get from authentication when it is implemented
+        UUID userId = UUID.fromString("e2894a7a-a125-4826-8902-0b3557c3326f"); // nyxthara
         Url pictureUrl = new Url(
-            "https://surl.li/slxjpn"); // todo add picture url from aws s3 after upload
+            "https://surl.li/slxjpn"); // todo : refactor apres la pr de hugo pour la gestion des images
         Description description = new Description(request.description());
         UTCDateTime creationDate = new UTCDateTime(Instant.now());
         List<Tag> tags = buildTags(request.tags());
