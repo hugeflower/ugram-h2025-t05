@@ -1,3 +1,4 @@
 const getPublicationsQueryKey = "getPublications";
+const getUserPublicationsQueryKey = "getUserPublications";
 
-export { getPublicationsQueryKey };
+export { getPublicationsQueryKey, getUserPublicationsQueryKey };
