@@ -18,7 +18,7 @@ function UModalOpener(props: Props) {
       <IconButton className="rounded-full bg-linear-to-r/srgb from-violet-600 to-blue-900" onClick={switchModal}>
         <PlusIcon className="h-7 w-7 transition-transform group-hover:rotate-45" />
       </IconButton>
-      <Dialog size="sm" handler={switchModal} open={isModalOpen} className="bg-transparent">
+      <Dialog size="sm" handler={switchModal} open={isModalOpen}>
         <Card className="mx-auto w-full">
           <CardBody className="flex flex-col gap-4">
             <UModalHeader closeModal={switchModal} title="Create new publication" />
