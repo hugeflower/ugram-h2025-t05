@@ -16,7 +16,7 @@ function Username(props: Props) {
         onClick={redirectToProfile}
         className={`font-sans text-xs cursor-pointer text-${props.color ? props.color : "amber-50"}`}
       >
-        {props.userName}
+        @{props.userName}
       </span>
     </>
   );
