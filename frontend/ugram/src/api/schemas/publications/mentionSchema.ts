@@ -1,5 +1,5 @@
 export type MentionSchema = {
   id: string;
-  mentionnedUserId: string;
+  mentionedUserId: string;
   username: string;
 };
