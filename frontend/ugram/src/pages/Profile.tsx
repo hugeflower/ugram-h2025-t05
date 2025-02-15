@@ -6,11 +6,12 @@ import { useGetUserPublications } from "@/hooks/publications/UseGetUserPublicati
 import { useUser } from "@/contexts/UserContext.tsx";
 import { useInView } from "react-intersection-observer";
 import { LegacyRef, useEffect } from "react";
+// import { useUpdateUser } from "@/hooks/users/UseUpdateUser.tsx";
+// import { UpdateUserSchema } from "@/api/schemas/users/userSchema.ts";
 
 function Profile() {
-  const { data: user, isLoading: isLoadingUser } = useGetUser(
-    useUser().userId ?? "", //À changer pour les tests
-  );
+  // const mutation = useUpdateUser();
+  const { data: user, isLoading: isLoadingUser } = useGetUser(useUser().userId ?? "");
   const { data: publications, fetchNextPage, hasNextPage, isLoading: isLoadingPublications } = useGetUserPublications(useUser().userId ?? "", 0, 2);
 
   const { ref, inView } = useInView({
@@ -22,6 +23,14 @@ function Profile() {
       fetchNextPage();
     }
   }, [inView, hasNextPage, fetchNextPage]);
+
+  // exemple pour modifier les informations de l'utilisateur lorsque le form est submit
+  // function handleUpdateUser(formData: UpdateUserSchema) {
+  //   mutation.mutate({
+  //     userId: useUser().userId ?? "",
+  //     body: formData,
+  //   });
+  // }
 
   return (
     user &&
