@@ -8,9 +8,7 @@ import { useInView } from "react-intersection-observer";
 import { LegacyRef, useEffect } from "react";
 
 function Profile() {
-  const { data: user, isLoading: isLoadingUser } = useGetUser(
-    useUser().userId ?? "", //À changer pour les tests
-  );
+  const { data: user, isLoading: isLoadingUser } = useGetUser(useUser().userId ?? "");
   const { data: publications, fetchNextPage, hasNextPage, isLoading: isLoadingPublications } = useGetUserPublications(useUser().userId ?? "", 0, 2);
 
   const { ref, inView } = useInView({

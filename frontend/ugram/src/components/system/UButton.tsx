@@ -1,8 +1,9 @@
 import { Button } from "@material-tailwind/react";
+import { FormEvent } from "react";
 interface Props {
   text: string;
   size?: "sm" | "md" | "lg";
-  onClick?: () => void;
+  onClick?: (() => void) | ((event: FormEvent) => void);
   className?: string;
   disabled?: boolean;
 }
