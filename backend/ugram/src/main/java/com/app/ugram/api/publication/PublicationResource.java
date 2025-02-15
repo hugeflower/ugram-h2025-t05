@@ -16,7 +16,6 @@ import java.net.URI;
 import java.util.List;
 import java.util.UUID;
 
-@CrossOrigin(origins = "http://localhost:5173/", maxAge = 3600)
 @RestController
 @RequestMapping("/publications")
 public class PublicationResource {
@@ -59,7 +58,7 @@ public class PublicationResource {
     }
 
     @PostMapping()
-    public ResponseEntity<String> createPublication(@RequestPart(value = "publicationPicture") MultipartFile publicationPicture,
+    public ResponseEntity<String> createPublication(@RequestPart(name = "publicationPicture") MultipartFile publicationPicture,
                                                     @RequestPart PublicationRequest request) throws IOException {
         Publication publication = PublicationBuilder.build(request);
         service.create(publication, publicationPicture);
