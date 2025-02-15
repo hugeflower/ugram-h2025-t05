@@ -1,3 +1,3 @@
-const getPicturesQueryKey = "getPictures";
+const getPictureQueryKey = "getPicture";
 
-export { getPicturesQueryKey };
+export { getPictureQueryKey };

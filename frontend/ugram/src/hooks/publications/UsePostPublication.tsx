@@ -2,8 +2,7 @@ import { host, publications } from "@/api/endpoints.ts";
 import { useMutation } from "@tanstack/react-query";
 import { PublicationSchema } from "@/api/schemas/publications/publicationSchema.ts";
 
-async function postUser(publication: PublicationSchema, picture: File): Promise<void> {
-  console.log(picture);
+async function CreatePublication(publication: PublicationSchema, picture: File): Promise<void> {
   const formDataPublication = new FormData();
   formDataPublication.append("publicationPicture", picture);
   formDataPublication.append(
@@ -23,7 +22,7 @@ async function postUser(publication: PublicationSchema, picture: File): Promise<
 
 function usePostPublication() {
   return useMutation({
-    mutationFn: ({ publication, picture }: { publication: PublicationSchema; picture: File }) => postUser(publication, picture),
+    mutationFn: ({ publication, picture }: { publication: PublicationSchema; picture: File }) => CreatePublication(publication, picture),
   });
 }
 

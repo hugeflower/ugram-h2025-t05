@@ -1,6 +1,6 @@
 import { host } from "@/api/endpoints.ts";
 import { useQuery } from "@tanstack/react-query";
-import { getPicturesQueryKey } from "@/hooks/picture/queryKeys.ts";
+import { getPictureQueryKey } from "@/hooks/picture/queryKeys.ts";
 
 async function fetchPicture(pictureUrl: string) {
   const response = await fetch(`${host}/${pictureUrl}`);
@@ -17,7 +17,7 @@ async function fetchPicture(pictureUrl: string) {
 
 function useGetPicture(pictureUrl: string) {
   return useQuery({
-    queryKey: [getPicturesQueryKey, pictureUrl],
+    queryKey: [getPictureQueryKey, pictureUrl],
     queryFn: () => fetchPicture(pictureUrl),
   });
 }
