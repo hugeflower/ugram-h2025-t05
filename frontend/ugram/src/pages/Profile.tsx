@@ -6,8 +6,6 @@ import { useGetUserPublications } from "@/hooks/publications/UseGetUserPublicati
 import { useUser } from "@/contexts/UserContext.tsx";
 import { useInView } from "react-intersection-observer";
 import { LegacyRef, useEffect } from "react";
-import { UpdateUserForm } from "@/components/profile/UpdateUserForm.tsx";
-import { UpdateUserInput } from "@/api/schemas/users/userSchema.ts";
 
 function Profile() {
   const { data: user, isLoading: isLoadingUser } = useGetUser(useUser().userId ?? "");
@@ -23,23 +21,11 @@ function Profile() {
     }
   }, [inView, hasNextPage, fetchNextPage]);
 
-  function defaultValues() {
-    return user
-      ? {
-          firstName: user.firstName,
-          lastName: user.lastName,
-          email: user.email,
-          phoneNumber: user.phoneNumber,
-        }
-      : ({} as UpdateUserInput);
-  }
-
   return (
     user &&
     !isLoadingUser &&
     !isLoadingPublications && (
       <>
-        <UpdateUserForm defaultValues={defaultValues()} />
         <div className={"mainContainer"}>
           <ProfileHeader user={user} />
           <ProfileTabMenu user={user} publications={publications?.pages.flatMap((page) => page.data) ?? []} />
