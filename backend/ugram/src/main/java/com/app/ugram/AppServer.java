@@ -45,7 +45,7 @@ public class AppServer {
             "Nyxthara",
             new PhoneNumber("666-666-6666"),
             new UTCDateTime(Instant.now()),
-            new Url("ugram/src/main/resources/static/pictures/e2894a7a-a125-4826-8902-0b3557c3326f/profilePicture.jpg")
+            new Url("pictures/e2894a7a-a125-4826-8902-0b3557c3326f/profilePicture.jpg")
         );
 
         User user2 = User.createWithId(
@@ -56,7 +56,7 @@ public class AppServer {
             "Carl",
             new PhoneNumber("555-555-5555"),
             new UTCDateTime(Instant.now()),
-            new Url("ugram/src/main/resources/static/pictures/44902741-915a-4af0-a0e0-ffdd9b41a572/profilePicture.jpg")
+            new Url("pictures/44902741-915a-4af0-a0e0-ffdd9b41a572/profilePicture.jpg")
         );
 
         userRepository.create(user1);
@@ -74,7 +74,7 @@ public class AppServer {
             userId,
             new Description("Look at this cute creature !"),
             List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")),
-            new Url("ugram/src/main/resources/static/pictures/" + userId + "/" + publicationId1 + ".jpg"),
+            new Url("pictures/" + userId + "/" + publicationId1 + ".jpg"),
             List.of(Mention.createNew(mentionUserId, mentionUserName)),
             new UTCDateTime(Instant.now())
         );
@@ -85,7 +85,7 @@ public class AppServer {
             userId,
             new Description("Look at this cute creature !"),
             List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")),
-            new Url("ugram/src/main/resources/static/pictures/" + userId + "/" + publicationId2 + ".jpg"),
+            new Url("pictures/" + userId + "/" + publicationId2 + ".jpg"),
             List.of(Mention.createNew(mentionUserId, mentionUserName)),
             new UTCDateTime(Instant.now())
         );
@@ -96,7 +96,7 @@ public class AppServer {
             userId,
             new Description("Look at this cute creature !"),
             List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")),
-            new Url("ugram/src/main/resources/static/pictures/" + userId + "/" + publicationId3 + ".jpg"),
+            new Url("pictures/" + userId + "/" + publicationId3 + ".jpg"),
             List.of(Mention.createNew(mentionUserId, mentionUserName)),
             new UTCDateTime(Instant.now())
         );
@@ -107,7 +107,7 @@ public class AppServer {
             userId,
             new Description("Look at this cute creature !"),
             List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")),
-            new Url("ugram/src/main/resources/static/pictures/" + userId + "/" + publicationId4 + ".jpg"),
+            new Url("pictures/" + userId + "/" + publicationId4 + ".jpg"),
             List.of(Mention.createNew(mentionUserId, mentionUserName)),
             new UTCDateTime(Instant.now())
         );
@@ -129,7 +129,7 @@ public class AppServer {
             userId,
             new Description("Look at this cute creature !"),
             List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")),
-            new Url("ugram/src/main/resources/static/pictures/" + userId + "/" + publicationId1 + ".jpg"),
+            new Url("pictures/" + userId + "/" + publicationId1 + ".jpg"),
             List.of(Mention.createNew(mentionUserId, mentionUserName)),
             new UTCDateTime(Instant.now())
         );
@@ -140,7 +140,7 @@ public class AppServer {
             userId,
             new Description("Look at this cute creature !"),
             List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")),
-            new Url("ugram/src/main/resources/static/pictures/" + userId + "/" + publicationId2 + ".jpg"),
+            new Url("pictures/" + userId + "/" + publicationId2 + ".jpg"),
             List.of(Mention.createNew(mentionUserId, mentionUserName)),
             new UTCDateTime(Instant.now())
         );
@@ -151,7 +151,7 @@ public class AppServer {
             userId,
             new Description("Look at this cute creature !"),
             List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")),
-            new Url("ugram/src/main/resources/static/pictures/" + userId + "/" + publicationId3 + ".jpg"),
+            new Url("pictures/" + userId + "/" + publicationId3 + ".jpg"),
             List.of(Mention.createNew(mentionUserId, mentionUserName)),
             new UTCDateTime(Instant.now())
         );
@@ -162,7 +162,7 @@ public class AppServer {
             userId,
             new Description("Look at this cute creature !"),
             List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")),
-            new Url("ugram/src/main/resources/static/pictures/" + userId + "/" + publicationId4 + ".jpg"),
+            new Url("pictures/" + userId + "/" + publicationId4 + ".jpg"),
             List.of(Mention.createNew(mentionUserId, mentionUserName)),
             new UTCDateTime(Instant.now())
         );
