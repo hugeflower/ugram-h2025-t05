@@ -22,5 +22,5 @@ const UpdateUserSchema = z.object({
 
 type UpdateUserInput = z.infer<typeof UpdateUserSchema>;
 
-export type { UpdateUserInput };
-export { UserSchema, UpdateUserSchema };
+export type { UserSchema, UpdateUserInput };
+export { UpdateUserSchema };
