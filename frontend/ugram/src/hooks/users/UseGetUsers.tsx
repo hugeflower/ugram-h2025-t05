@@ -3,7 +3,7 @@ import { host, users } from "@/api/endpoints.ts";
 import { useQuery } from "@tanstack/react-query";
 import { getUsersQueryKey } from "@/hooks/users/queryKeys.ts";
 
-async function fetchUsers(page?: number, limit?: number): Promise<Array<UserSchema>> {
+async function fetchUsers(page?: number, limit?: number): Promise<UserSchema[]> {
   const defaultPage = 0;
   const defaultLimit = 20;
   const response = await fetch(`${host}/${users}?page=${page ?? defaultPage}&limit=${limit ?? defaultLimit}`);
