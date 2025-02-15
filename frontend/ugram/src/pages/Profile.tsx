@@ -6,11 +6,10 @@ import { useGetUserPublications } from "@/hooks/publications/UseGetUserPublicati
 import { useUser } from "@/contexts/UserContext.tsx";
 import { useInView } from "react-intersection-observer";
 import { LegacyRef, useEffect } from "react";
-// import { useUpdateUser } from "@/hooks/users/UseUpdateUser.tsx";
-// import { UpdateUserSchema } from "@/api/schemas/users/userSchema.ts";
+import { UpdateUserForm } from "@/components/profile/UpdateUserForm.tsx";
+import { UpdateUserInput } from "@/api/schemas/users/userSchema.ts";
 
 function Profile() {
-  // const mutation = useUpdateUser();
   const { data: user, isLoading: isLoadingUser } = useGetUser(useUser().userId ?? "");
   const { data: publications, fetchNextPage, hasNextPage, isLoading: isLoadingPublications } = useGetUserPublications(useUser().userId ?? "", 0, 2);
 
@@ -24,19 +23,23 @@ function Profile() {
     }
   }, [inView, hasNextPage, fetchNextPage]);
 
-  // exemple pour modifier les informations de l'utilisateur lorsque le form est submit
-  // function handleUpdateUser(formData: UpdateUserSchema) {
-  //   mutation.mutate({
-  //     userId: useUser().userId ?? "",
-  //     body: formData,
-  //   });
-  // }
+  function defaultValues() {
+    return user
+      ? {
+          firstName: user.firstName,
+          lastName: user.lastName,
+          email: user.email,
+          phoneNumber: user.phoneNumber,
+        }
+      : ({} as UpdateUserInput);
+  }
 
   return (
     user &&
     !isLoadingUser &&
     !isLoadingPublications && (
       <>
+        <UpdateUserForm defaultValues={defaultValues()} />
         <div className={"mainContainer"}>
           <ProfileHeader user={user} />
           <ProfileTabMenu user={user} publications={publications?.pages.flatMap((page) => page.data) ?? []} />
