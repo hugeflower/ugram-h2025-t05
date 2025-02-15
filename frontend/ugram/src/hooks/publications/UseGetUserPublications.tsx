@@ -21,7 +21,7 @@ async function fetchUserPublications(userId: string, pageParam: number, limit: n
 
 function useGetUserPublications(userId: string, page: number = 0, limit: number = 20) {
   return useInfiniteQuery({
-    queryKey: [getUserPublicationsQueryKey, page],
+    queryKey: [getUserPublicationsQueryKey, page, userId],
     queryFn: ({ pageParam = page }) => fetchUserPublications(userId, pageParam, limit),
     initialPageParam: 0,
     getNextPageParam: (lastPage) => lastPage.nextPage,

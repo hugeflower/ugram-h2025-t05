@@ -11,7 +11,7 @@ function Username(props: Props) {
 
   return (
     <>
-      <span onClick={() => navigate(`/profile/?id=${props.userId}`)} className={`font-sans text-xs cursor-pointer text-${props.color ? props.color : "amber-50"}`}>
+      <span onClick={() => navigate(`/profile?id=${props.userId}`)} className={`font-sans text-xs cursor-pointer text-${props.color ? props.color : "amber-50"}`}>
         @{props.userName}
       </span>
     </>

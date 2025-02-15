@@ -10,10 +10,10 @@ import { useSearchParams } from "react-router";
 
 function Profile() {
   const [searchParams] = useSearchParams();
-  const id = searchParams.get("id");
-  const profileId: string | null = id === null ? useUser().userId : id;
+  const { userId } = useUser();
+  const profileId = searchParams.get("id") ?? userId
   const { data: user, isLoading: isLoadingUser } = useGetUser(profileId ?? "");
-  const { data: publications, fetchNextPage, hasNextPage, isLoading: isLoadingPublications } = useGetUserPublications(useUser().userId ?? "", 0, 2);
+  const { data: publications, fetchNextPage, hasNextPage, isLoading: isLoadingPublications } = useGetUserPublications(profileId ?? "", 0, 2);
 
   const { ref, inView } = useInView({
     rootMargin: "20px",
