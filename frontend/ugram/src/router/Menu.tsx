@@ -19,26 +19,10 @@ function Menu({ className }: Props) {
         </SpeedDialHandler>
 
         <SpeedDialContent>
-          <NavIcon
-            name={routes.home.name}
-            route={routes.home.path}
-            icon={<HomeIcon />}
-          />
-          <NavIcon
-            name={routes.users.name}
-            route={routes.users.path}
-            icon={<UserGroupIcon />}
-          />
-          <NavIcon
-            name={routes.settings.name}
-            route={routes.settings.path}
-            icon={<AdjustmentsHorizontalIcon />}
-          />
-          <NavIcon
-            name={routes.profile.name}
-            route={routes.profile.path}
-            icon={<UserCircleIcon />}
-          />
+          <NavIcon name={routes.home.name} route={routes.home.path} icon={<HomeIcon />} />
+          <NavIcon name={routes.users.name} route={routes.users.path} icon={<UserGroupIcon />} />
+          <NavIcon name={routes.settings.name} route={routes.settings.path} icon={<AdjustmentsHorizontalIcon />} />
+          <NavIcon name={routes.profile.name} route={routes.profile.path} icon={<UserCircleIcon />} />
         </SpeedDialContent>
       </SpeedDial>
     </div>

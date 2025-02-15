@@ -13,9 +13,7 @@ function Users() {
         <div className={"flex flex-col items-center pt-20"}>
           <span>
             <UserGroupIcon color="white" title={"User list"} />
-            <h1 className={"pb-36 font-sans font-black text-5xl text-amber-50"}>
-              User list
-            </h1>
+            <h1 className={"pb-36 font-sans font-black text-5xl text-amber-50"}>User list</h1>
           </span>
           <UserSearchBar />
           <UsersList users={users} />

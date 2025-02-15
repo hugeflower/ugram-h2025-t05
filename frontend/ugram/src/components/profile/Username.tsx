@@ -1,3 +1,5 @@
+import { useNavigate } from "react-router";
+
 interface Props {
   userName: string;
   userId: string;
@@ -5,17 +7,11 @@ interface Props {
 }
 
 function Username(props: Props) {
-  function redirectToProfile() {
-    //utilise le router avec le userId pour rediriger vers le profil de l'utilisateur
-    return;
-  }
+  const navigate = useNavigate();
 
   return (
     <>
-      <span
-        onClick={redirectToProfile}
-        className={`font-sans text-xs cursor-pointer text-${props.color ? props.color : "amber-50"}`}
-      >
+      <span onClick={() => navigate(`/profile/?id=${props.userId}`)} className={`font-sans text-xs cursor-pointer text-${props.color ? props.color : "amber-50"}`}>
         @{props.userName}
       </span>
     </>

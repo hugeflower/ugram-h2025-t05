@@ -6,11 +6,13 @@ import { useGetUserPublications } from "@/hooks/publications/UseGetUserPublicati
 import { useUser } from "@/contexts/UserContext.tsx";
 import { useInView } from "react-intersection-observer";
 import { LegacyRef, useEffect } from "react";
+import { useSearchParams } from "react-router";
 
 function Profile() {
-  const { data: user, isLoading: isLoadingUser } = useGetUser(
-    useUser().userId ?? "", //À changer pour les tests
-  );
+  const [searchParams] = useSearchParams();
+  const id = searchParams.get("id");
+  const profileId: string | null = id === null ? useUser().userId : id;
+  const { data: user, isLoading: isLoadingUser } = useGetUser(profileId ?? "");
   const { data: publications, fetchNextPage, hasNextPage, isLoading: isLoadingPublications } = useGetUserPublications(useUser().userId ?? "", 0, 2);
 
   const { ref, inView } = useInView({

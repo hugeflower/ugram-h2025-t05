@@ -4,7 +4,7 @@ import { Navigation } from "@/router/Navigation.tsx";
 import { routes } from "@/router/routes.ts";
 import { Settings } from "@/pages/Settings.tsx";
 import { Profile } from "@/pages/Profile.tsx";
-import {Users} from "@/pages/Users.tsx";
+import { Users } from "@/pages/Users.tsx";
 
 function Router() {
   return (

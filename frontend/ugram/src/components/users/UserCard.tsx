@@ -1,9 +1,4 @@
-import {
-  Card,
-  ListItem,
-  ListItemPrefix,
-  Typography,
-} from "@material-tailwind/react";
+import { Card, ListItem, ListItemPrefix, Typography } from "@material-tailwind/react";
 import { UserSchema } from "@/api/schemas/users/userSchema.ts";
 import { Username } from "@/components/profile/Username.tsx";
 import { UAvatar } from "@/components/profile/UAvatar.tsx";
@@ -24,11 +19,7 @@ function UserCard(props: Props) {
             <Typography variant="h6" color="blue-gray">
               {props.user.firstName} {props.user.lastName}
             </Typography>
-            <Username
-              userId={props.user.id}
-              userName={props.user.userName}
-              color={"blue-900"}
-            />
+            <Username userId={props.user.id} userName={props.user.userName} color={"blue-900"} />
           </div>
         </ListItem>
       </Card>
