@@ -1,7 +1,6 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { host, publications } from "@/api/endpoints.ts";
-import {deletePublicationQueryKey, getPublicationsQueryKey} from "@/hooks/publications/queryKeys.ts";
-import {useGetPublications} from "@/hooks/publications/UseGetPublications.tsx";
+import { getPublicationsQueryKey } from "@/hooks/publications/queryKeys.ts";
 
 function useDeletePublication() {
   const queryClient = useQueryClient();
