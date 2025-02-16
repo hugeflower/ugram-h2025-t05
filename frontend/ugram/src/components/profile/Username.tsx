@@ -3,7 +3,7 @@ import { useNavigate } from "react-router";
 interface Props {
   userName: string;
   userId: string;
-  color?: "blue-900" | "amber-50";
+  color?: string;
 }
 
 function Username(props: Props) {

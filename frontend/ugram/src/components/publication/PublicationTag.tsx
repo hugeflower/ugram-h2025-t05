@@ -7,7 +7,7 @@ interface Props {
 function PublicationTag(props: Props) {
   return (
     <>
-      <span className={"tagStyle"}>{props.tag.name}</span>
+      <span className={"tagStyle"}>#{props.tag.name}</span>
     </>
   );
 }
