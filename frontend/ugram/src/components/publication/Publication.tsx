@@ -6,6 +6,7 @@ import { useGetPicture } from "@/hooks/picture/UseGetPicture.tsx";
 import { PublicationOptionsMenu } from "@/components/publication/PublicationOptionsMenu.tsx";
 import { Dialog, DialogBody } from "@material-tailwind/react";
 import { useState } from "react";
+import {useUser} from "@/contexts/UserContext.tsx";
 
 interface Props {
   publication: PublicationSchema;
@@ -26,9 +27,9 @@ function Publication(props: Props) {
         </DialogBody>
       </Dialog>
       <div>
-        <div className={"p-1"}>
+        <div className={"p-1 h-10"}>
           <div className="float-end">
-            <PublicationOptionsMenu publication={props.publication} />
+            {props.publication.userId === useUser().userId && (<PublicationOptionsMenu publication={props.publication} />)}
           </div>
         </div>
         <div onClick={handleOpen} className={"aspect-square"}>
