@@ -19,6 +19,7 @@ function useGetPicture(pictureUrl: string) {
   return useQuery({
     queryKey: [getPictureQueryKey, pictureUrl],
     queryFn: () => fetchPicture(pictureUrl),
+    enabled: !!pictureUrl,
   });
 }
 

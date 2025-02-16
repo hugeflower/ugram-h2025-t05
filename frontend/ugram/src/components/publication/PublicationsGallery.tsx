@@ -7,9 +7,9 @@ interface Props {
 
 function PublicationsGallery(props: Props) {
   return (
-    <div className={"flex flex-col lg:flex-row gap-8 items-center lg:flex-wrap"}>
+    <div className={"flex flex-col lg:flex-row gap-8 justify-center items-center lg:flex-wrap"}>
       {props.publications.map((item: PublicationSchema, i: number) => (
-        <div className={"max-w-128"} key={i}>
+        <div className={"max-w-128 ml-4 mr-4 lg:ml-0 lg:mr:0"} key={i}>
           <Publication publication={item} />
         </div>
       ))}
