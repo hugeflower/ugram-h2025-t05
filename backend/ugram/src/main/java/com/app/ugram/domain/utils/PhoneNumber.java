@@ -4,7 +4,12 @@ public class PhoneNumber {
     private final String phoneNumber;
 
     public PhoneNumber(String phoneNumber) {
-        this.phoneNumber = phoneNumber;
+        String cleanedPhoneNumber = phoneNumber.replaceAll("\\D", "");
+        if (phoneNumber.replaceAll("\\D", "").length() != 10) {
+            throw new IllegalArgumentException("Phone number must contains 10 digits");
+        }
+
+        this.phoneNumber = cleanedPhoneNumber;
     }
 
     public String toString() {

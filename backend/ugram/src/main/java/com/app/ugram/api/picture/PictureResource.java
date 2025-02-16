@@ -2,6 +2,7 @@ package com.app.ugram.api.picture;
 
 import com.app.ugram.api.picture.request.ProfilePictureRequest;
 import com.app.ugram.domain.picture.PictureData;
+import com.app.ugram.domain.exceptions.picture.PictureNotFoundException;
 import com.app.ugram.domain.utils.Url;
 import com.app.ugram.service.PictureService;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -22,7 +23,7 @@ import java.nio.file.Paths;
 @RestController
 @RequestMapping("/pictures")
 public class PictureResource {
-    private static final String UPLOAD_DIR = "src/main/resources/static/pictures";
+    private static final String UPLOAD_DIR = "ugram/src/main/resources/static/pictures";
     private final PictureService service;
 
     @Autowired
@@ -47,7 +48,7 @@ public class PictureResource {
         Resource resource = new UrlResource(((Path) filePath).toUri());
 
         if (!resource.exists()) {
-            return ResponseEntity.notFound().build();
+            throw new PictureNotFoundException();
         }
 
         return ResponseEntity.ok()
