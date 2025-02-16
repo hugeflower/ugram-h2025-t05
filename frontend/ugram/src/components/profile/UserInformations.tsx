@@ -43,7 +43,7 @@ function UserInformations({ user }: Props) {
         <li>
           <span className={"userInformation"}>
             <CalendarIcon className="userInformationIcons" />
-            {user.registrationDate}
+            {user.registrationDate.split("T")[0]}
           </span>
         </li>
       </ul>
