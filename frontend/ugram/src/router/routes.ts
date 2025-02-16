@@ -7,10 +7,6 @@ const routes = {
     path: "/profile",
     name: "Profile",
   },
-  settings: {
-    path: "/settings",
-    name: "Settings",
-  },
   users: {
     path: "/users",
     name: "Users",
