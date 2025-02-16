@@ -1,6 +1,7 @@
 package com.app.ugram.infrastructure.user;
 
 import com.app.ugram.domain.time.UTCDateTime;
+import com.app.ugram.domain.user.Name;
 import com.app.ugram.domain.user.User;
 import com.app.ugram.domain.user.UserName;
 import com.app.ugram.domain.utils.Email;
@@ -21,8 +22,8 @@ public class UserModelMapper {
             user.getId().toString(),
             user.getUserName().toString(),
             user.getEmail().toString(),
-            user.getLastName(),
-            user.getFirstName(),
+            user.getLastName().toString(),
+            user.getFirstName().toString(),
             user.getPhoneNumber().toString(),
             user.getRegistrationDate().toString(),
             profilePictureUrl
@@ -37,6 +38,8 @@ public class UserModelMapper {
         UUID id = UUID.fromString(userModel.getId());
         UserName userName = new UserName(userModel.getUserName());
         Email email = new Email(userModel.getEmail());
+        Name lastName = new Name(userModel.getLastName());
+        Name firstName = new Name(userModel.getFirstName());
         PhoneNumber phoneNumber = new PhoneNumber(userModel.getPhoneNumber());
         Instant instant = Instant.parse(userModel.getRegistrationDate()); // todo : extract to factory
         UTCDateTime registrationDate = new UTCDateTime(instant);
@@ -46,8 +49,8 @@ public class UserModelMapper {
             id,
             userName,
             email,
-            userModel.getLastName(),
-            userModel.getFirstName(),
+            lastName,
+            firstName,
             phoneNumber,
             registrationDate,
             profilePictureUrl
