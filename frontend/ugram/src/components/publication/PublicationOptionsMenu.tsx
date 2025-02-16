@@ -1,11 +1,9 @@
 import { IconButton, Menu, MenuHandler, MenuItem, MenuList, Typography } from "@material-tailwind/react";
-import { ThreeDotsIcon } from "@/components/system/Icons/ThreeDotsIcon.tsx";
-import { PencilIcon } from "@/components/system/Icons/PencilIcon.tsx";
-import { TrashIcon } from "@/components/system/Icons/TrashIcon.tsx";
 import { UModal } from "@/components/system/modal/UModal.tsx";
 import { PublicationDeleteConfirmation } from "@/components/publication/PublicationDeleteConfirmation.tsx";
 import { PublicationSchema } from "@/api/schemas/publications/publicationSchema.ts";
 import { UpdatePublicationForm } from "@/components/publication/UpdatePublicationForm.tsx";
+import { EllipsisHorizontalIcon, PencilIcon, TrashIcon} from "@heroicons/react/16/solid";
 
 interface Props {
   publication: PublicationSchema;
@@ -17,7 +15,7 @@ function PublicationOptionsMenu(props: Props) {
       <Menu>
         <MenuHandler className="rounded-full bg-transparent">
           <IconButton>
-            <ThreeDotsIcon color="white" />
+            <EllipsisHorizontalIcon className="size-6" />
           </IconButton>
         </MenuHandler>
         <MenuList className="bg-black">
@@ -25,7 +23,7 @@ function PublicationOptionsMenu(props: Props) {
             icon={
               <MenuItem className="text-amber-50 flex justify-between">
                 <Typography>Edit</Typography>
-                <PencilIcon />
+                <PencilIcon className="size-6" />
               </MenuItem>
             }
             title="Update your publication"
@@ -36,7 +34,7 @@ function PublicationOptionsMenu(props: Props) {
             icon={
               <MenuItem className="text-amber-50 flex justify-between">
                 <Typography>Delete</Typography>
-                <TrashIcon />
+                <TrashIcon className="size-6" />
               </MenuItem>
             }
             title="Are you sure you want to delete this publication?"
