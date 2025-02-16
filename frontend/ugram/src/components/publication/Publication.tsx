@@ -19,7 +19,7 @@ function Publication(props: Props) {
 
   return (
     <>
-      <Dialog open={open} handler={handleOpen} >
+      <Dialog open={open} handler={handleOpen}>
         <DialogBody>
           <div>
             <img src={pictureData} alt={props.publication.description} className={"rounded-3xl w-full h-auto lg:max-h-screen object-cover"} />
