@@ -13,9 +13,10 @@ function Publication(props: Props) {
   const { data: pictureData } = useGetPicture(props.publication.pictureUrl);
   return (
     <>
-      <div className={"pl-1 mb-1 mt-1 flex justify-between"}>
-        <PublicationMentions mentions={props.publication.mentions} />
-        <PublicationOptionsMenu />
+      <div className={"p-1"}>
+        <div className="float-end">
+          <PublicationOptionsMenu publication={props.publication} />
+        </div>
       </div>
       <div>
         <img src={pictureData} alt={props.publication.description} className={"rounded-3xl"} />
@@ -25,6 +26,7 @@ function Publication(props: Props) {
         <span>{props.publication.creationDate}</span>
       </div>
       <div className={"pl-1 text-amber-50 font-[Roboto] font-normal text-md "}>{props.publication.description}</div>
+      <PublicationMentions mentions={props.publication.mentions} />
       <div className={"pl-1"}>
         <PublicationTags tags={props.publication.tags} />
       </div>
