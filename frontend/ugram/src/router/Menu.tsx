@@ -2,6 +2,7 @@ import { IconButton, SpeedDial, SpeedDialHandler, SpeedDialContent } from "@mate
 import { Bars3Icon, HomeIcon, UserCircleIcon, AdjustmentsHorizontalIcon } from "@heroicons/react/24/outline";
 import { NavIcon } from "@/router/NavIcon.tsx";
 import { routes } from "@/router/routes.ts";
+import { UserGroupIcon } from "@heroicons/react/16/solid";
 
 interface Props {
   className: string;
@@ -19,6 +20,7 @@ function Menu({ className }: Props) {
 
         <SpeedDialContent>
           <NavIcon name={routes.home.name} route={routes.home.path} icon={<HomeIcon />} />
+          <NavIcon name={routes.users.name} route={routes.users.path} icon={<UserGroupIcon />} />
           <NavIcon name={routes.settings.name} route={routes.settings.path} icon={<AdjustmentsHorizontalIcon />} />
           <NavIcon name={routes.profile.name} route={routes.profile.path} icon={<UserCircleIcon />} />
         </SpeedDialContent>

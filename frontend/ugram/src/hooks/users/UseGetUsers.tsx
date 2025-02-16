@@ -1,26 +1,32 @@
 import { UserSchema } from "@/api/schemas/users/userSchema.ts";
 import { host, users } from "@/api/endpoints.ts";
-import { useQuery } from "@tanstack/react-query";
+import { useInfiniteQuery } from "@tanstack/react-query";
 import { getUsersQueryKey } from "@/hooks/users/queryKeys.ts";
 
-async function fetchUsers(page?: number, limit?: number): Promise<UserSchema[]> {
+async function fetchUsers(pageParam: number, limit: number): Promise<{ data: UserSchema[]; nextPage: number | null }> {
   const defaultPage = 0;
   const defaultLimit = 20;
-  const response = await fetch(`${host}/${users}?page=${page ?? defaultPage}&limit=${limit ?? defaultLimit}`);
+  const response = await fetch(`${host}/${users}?page=${pageParam ?? defaultPage}&limit=${limit ?? defaultLimit}`);
   if (!response.ok) {
     throw new Error("An error occurred while fetching users");
   }
   try {
-    return await response.json();
+    const data = await response.json();
+    return {
+      data,
+      nextPage: data.length < limit ? null : pageParam + 1, // If we get less than `limit`, there are no more pages
+    };
   } catch {
     throw new Error("Failed to parse users data");
   }
 }
 
-function useGetUsers(page?: number, limit?: number) {
-  return useQuery({
+function useGetUsers(page: number, limit: number) {
+  return useInfiniteQuery({
     queryKey: [getUsersQueryKey, page, limit],
-    queryFn: () => fetchUsers(page, limit),
+    queryFn: ({ pageParam = page }) => fetchUsers(pageParam, limit),
+    initialPageParam: 0,
+    getNextPageParam: (lastPage) => lastPage.nextPage,
   });
 }
 

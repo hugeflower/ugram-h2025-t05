@@ -8,12 +8,13 @@ interface Props {
 }
 
 function UAvatar(props: Props) {
-  const pictureData = props.user.profilePictureUrl && useGetPicture(props.user.profilePictureUrl).data;
+  const { data } = useGetPicture(props.user.profilePictureUrl ?? "");
+  const pictureData = props.user.profilePictureUrl ? data : undefined;
 
   return (
     <>
       <Avatar
-        src={pictureData}
+        src={pictureData ? pictureData : "https://docs.material-tailwind.com/img/face-2.jpg"}
         alt="https://docs.material-tailwind.com/img/face-2.jpg"
         size={props.size ? props.size : "xxl"}
         variant="rounded"
