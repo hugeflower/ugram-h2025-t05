@@ -3,7 +3,7 @@ import { UModal } from "@/components/system/modal/UModal.tsx";
 import { PublicationDeleteConfirmation } from "@/components/publication/PublicationDeleteConfirmation.tsx";
 import { PublicationSchema } from "@/api/schemas/publications/publicationSchema.ts";
 import { UpdatePublicationForm } from "@/components/publication/UpdatePublicationForm.tsx";
-import { EllipsisHorizontalIcon, PencilIcon, TrashIcon} from "@heroicons/react/16/solid";
+import { EllipsisHorizontalIcon, PencilIcon, TrashIcon } from "@heroicons/react/16/solid";
 
 interface Props {
   publication: PublicationSchema;
