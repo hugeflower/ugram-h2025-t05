@@ -17,6 +17,8 @@ services:
   backend:
     build:
       context: ./backend/ugram
+    environment:
+      DATABASE_URL: "jdbc:postgresql://postgres:5432/ugram-dev"
     ports:
       - 8181:8181
     networks:
