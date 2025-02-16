@@ -6,7 +6,7 @@ import { LegacyRef, useEffect } from "react";
 
 function Users() {
   //const { data: users, isLoading } = useGetUsers();
-  const { data: users, fetchNextPage, hasNextPage, isLoading: isLoadingUsers } = useGetUsers(0, 2);
+  const { data: users, fetchNextPage, hasNextPage, isLoading: isLoadingUsers } = useGetUsers(0, 6);
 
   const { ref, inView } = useInView({
     rootMargin: "20px",

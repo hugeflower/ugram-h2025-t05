@@ -12,12 +12,12 @@ function Publication(props: Props) {
   const { data: pictureData } = useGetPicture(props.publication.pictureUrl);
   return (
     <>
-      <div>
+      <div className={"aspect-square"}>
         <img src={pictureData} alt={props.publication.description} className={"rounded-3xl"} />
       </div>
       <div className={"flex justify-between text-amber-50 font-[Roboto] font-normal text-xs p-1"}>
         <span>Carson Sinclair</span>
-        <span>{props.publication.creationDate}</span>
+        <span>{props.publication.creationDate.split("T")[0]}</span>
       </div>
       <div className={"pl-1 text-amber-50 font-[Roboto] font-normal text-md "}>{props.publication.description}</div>
       <div className={"pl-1"}>
