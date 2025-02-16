@@ -14,7 +14,7 @@ import java.util.UUID;
 @Component
 public class InMemoryPictureUploadClient implements PictureUploadClient {
 
-    private static final String UPLOAD_PATH = "ugram/src/main/resources/static/pictures";
+    private static final String UPLOAD_PATH = "src/main/resources/static/pictures";
     private static final String PROFILE_PICTURE_NAME = "profilePicture";
 
     @Override
@@ -54,7 +54,7 @@ public class InMemoryPictureUploadClient implements PictureUploadClient {
     private static File getUserFolder(UUID userId, File picturesUploadFolder) {
         File userUploadFolder = new File(picturesUploadFolder, userId.toString());
         if (!userUploadFolder.exists()) {
-            userUploadFolder.mkdir();
+            userUploadFolder.mkdirs();
         }
         return userUploadFolder;
     }
@@ -62,7 +62,7 @@ public class InMemoryPictureUploadClient implements PictureUploadClient {
     private File getUploadFolder() {
         File picturesUploadFolder = new File(UPLOAD_PATH);
         if (!picturesUploadFolder.exists()) {
-            picturesUploadFolder.mkdir();
+            picturesUploadFolder.mkdirs();
         }
         return picturesUploadFolder;
     }
