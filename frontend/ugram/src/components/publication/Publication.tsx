@@ -26,7 +26,9 @@ function Publication(props: Props) {
         <span>{props.publication.creationDate}</span>
       </div>
       <div className={"pl-1 text-amber-50 font-[Roboto] font-normal text-md "}>{props.publication.description}</div>
-      <PublicationMentions mentions={props.publication.mentions} />
+      <div className={"pl-1"}>
+        <PublicationMentions mentions={props.publication.mentions} />
+      </div>
       <div className={"pl-1"}>
         <PublicationTags tags={props.publication.tags} />
       </div>

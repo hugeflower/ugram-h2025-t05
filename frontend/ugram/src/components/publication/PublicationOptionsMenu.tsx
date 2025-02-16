@@ -28,6 +28,7 @@ function PublicationOptionsMenu(props: Props) {
                 <PencilIcon />
               </MenuItem>
             }
+            title="Update your publication"
           >
             <UpdatePublicationForm publication={props.publication} />
           </UModal>
