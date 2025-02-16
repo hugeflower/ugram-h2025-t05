@@ -4,6 +4,8 @@ import "@/assets/styles/publication.css";
 import { PublicationSchema } from "@/api/schemas/publications/publicationSchema.ts";
 import { useGetPicture } from "@/hooks/picture/UseGetPicture.tsx";
 import { PublicationOptionsMenu } from "@/components/publication/PublicationOptionsMenu.tsx";
+import { Dialog, DialogBody } from "@material-tailwind/react";
+import { useState } from "react";
 
 interface Props {
   publication: PublicationSchema;
@@ -11,15 +13,25 @@ interface Props {
 
 function Publication(props: Props) {
   const { data: pictureData } = useGetPicture(props.publication.pictureUrl);
+  const [open, setOpen] = useState(false);
+  const handleOpen = () => setOpen(!open);
+
   return (
     <>
+      <Dialog open={open} handler={handleOpen}>
+        <DialogBody>
+          <div>
+            <img src={pictureData} alt={props.publication.description} className={"rounded-3xl"} />
+          </div>
+        </DialogBody>
+      </Dialog>
       <div className={"aspect-square"}>
         <div className={"p-1"}>
           <div className="float-end">
             <PublicationOptionsMenu publication={props.publication} />
           </div>
         </div>
-        <div>
+        <div onClick={handleOpen}>
           <img src={pictureData} alt={props.publication.description} className={"rounded-3xl"} />
         </div>
         <div className={"flex justify-between text-amber-50 font-[Roboto] font-normal text-xs p-1"}>
