@@ -27,6 +27,8 @@ services:
   frontend:
     build:
       context: ./frontend/ugram
+    env_file:
+      - ./frontend/ugram/.env.docker
     ports:
       - 3000:3000
     networks:
