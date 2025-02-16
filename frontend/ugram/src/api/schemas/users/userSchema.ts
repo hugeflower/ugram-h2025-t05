@@ -14,7 +14,7 @@ type UserSchema = {
 const UpdateUserSchema = z.object({
   firstName: z.string().min(1, "First name is required"),
   lastName: z.string().min(1, "Last name is required"),
-  email: z.string().email("Invalid email address").refine((value) => {return /^[a-z0-9]+\.[a-z0-9]+$/.test(value)},
+  email: z.string().email("Invalid email address"),
   phoneNumber: z.string().refine((value) => {
     return value.replace(/\D/g, "").length === 10;
   }, "Phone number must be at least 10 digits"),
