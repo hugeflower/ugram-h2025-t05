@@ -19,8 +19,9 @@ services:
       context: ./backend/ugram
     environment:
       DATABASE_LOCAL_URL: "jdbc:postgresql://postgres:5432/ugram-dev"
-      DATABASE__LOCAL_USER: "user"
-      DATABASE_LOCAL_PASSWORD: "password"
+      DATABASE_LOCAL_USER: user
+      DATABASE_LOCAL_PASSWORD: password
+      POSTGRES_DB: ugram-dev
 
     ports:
       - 8181:8181
