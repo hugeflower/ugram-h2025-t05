@@ -2,7 +2,7 @@ import { Card, ListItem, ListItemPrefix, Typography } from "@material-tailwind/r
 import { UserSchema } from "@/api/schemas/users/userSchema.ts";
 import { Username } from "@/components/profile/Username.tsx";
 import { UAvatar } from "@/components/profile/UAvatar.tsx";
-import {useNavigate} from "react-router";
+import { useNavigate } from "react-router";
 
 interface Props {
   user: UserSchema;

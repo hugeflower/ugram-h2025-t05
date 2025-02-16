@@ -1,6 +1,6 @@
 import { UserSchema } from "@/api/schemas/users/userSchema.ts";
 import { host, users } from "@/api/endpoints.ts";
-import {useInfiniteQuery } from "@tanstack/react-query";
+import { useInfiniteQuery } from "@tanstack/react-query";
 import { getUsersQueryKey } from "@/hooks/users/queryKeys.ts";
 
 async function fetchUsers(pageParam: number, limit: number): Promise<{ data: UserSchema[]; nextPage: number | null }> {

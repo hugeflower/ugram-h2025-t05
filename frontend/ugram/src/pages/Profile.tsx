@@ -11,7 +11,7 @@ import { useSearchParams } from "react-router";
 function Profile() {
   const [searchParams] = useSearchParams();
   const { userId } = useUser();
-  const profileId = searchParams.get("id") ?? userId
+  const profileId = searchParams.get("id") ?? userId;
   const { data: user, isLoading: isLoadingUser } = useGetUser(profileId ?? "");
   const { data: publications, fetchNextPage, hasNextPage, isLoading: isLoadingPublications } = useGetUserPublications(profileId ?? "", 0, 2);
 

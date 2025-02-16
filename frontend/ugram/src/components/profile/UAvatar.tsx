@@ -8,8 +8,8 @@ interface Props {
 }
 
 function UAvatar(props: Props) {
-    const { data } = useGetPicture(props.user.profilePictureUrl ?? "");
-    const pictureData = props.user.profilePictureUrl ? data : undefined;
+  const { data } = useGetPicture(props.user.profilePictureUrl ?? "");
+  const pictureData = props.user.profilePictureUrl ? data : undefined;
 
   return (
     <>
