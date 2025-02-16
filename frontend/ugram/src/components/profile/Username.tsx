@@ -1,5 +1,3 @@
-import { useNavigate } from "react-router";
-
 interface Props {
   userName: string;
   userId: string;
@@ -7,13 +5,10 @@ interface Props {
 }
 
 function Username(props: Props) {
-  const navigate = useNavigate();
-
   return (
     <>
       <span
-        onClick={() => navigate(`/profile?id=${props.userId}`)}
-        className={`font-sans text-xs cursor-pointer text-${props.color ? props.color : "amber-50"}`}
+        className={`font-sans text-xs text-${props.color ? props.color : "amber-50"}`}
       >
         @{props.userName}
       </span>

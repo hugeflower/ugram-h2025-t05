@@ -25,14 +25,14 @@ function Publication(props: Props) {
           </div>
         </DialogBody>
       </Dialog>
-      <div className={"aspect-square"}>
+      <div>
         <div className={"p-1"}>
           <div className="float-end">
             <PublicationOptionsMenu publication={props.publication} />
           </div>
         </div>
-        <div onClick={handleOpen}>
-          <img src={pictureData} alt={props.publication.description} className={"rounded-3xl"} />
+        <div onClick={handleOpen} className={"aspect-square"}>
+          <img src={pictureData} alt={props.publication.description} className={"rounded-3xl w-full h-full object-cover"} />
         </div>
         <div className={"flex justify-between text-amber-50 font-[Roboto] font-normal text-xs p-1"}>
           <span>Carson Sinclair</span>
