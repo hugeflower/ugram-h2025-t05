@@ -17,8 +17,10 @@ function Home() {
 
   return (
     !isLoading && (
-      <div className={"mainContainer"}>
-        <div className={"border-2 border-solid border-amber-600 w-full text-amber-600 p-30"}>HEADER TEST</div>
+      <div className={"mainContainer pt-20"}>
+          <span className={"flex flex-col items-center"}>
+            <h1 className={"pb-36 font-sans font-black text-5xl text-amber-50 drop-shadow"}>User list</h1>
+          </span>
         <PublicationsGallery publications={data?.pages.flatMap((page) => page.data) ?? []} />
         {!isLoading && <div ref={ref as LegacyRef<HTMLDivElement>} className="h-10 bg-transparent" />}
       </div>

@@ -1,6 +1,5 @@
 import { useGetUsers } from "@/hooks/users/UseGetUsers.tsx";
 import { UsersList } from "@/components/users/UsersList.tsx";
-import { UserGroupIcon } from "@heroicons/react/16/solid";
 import { UserSearchBar } from "@/components/users/UserSearchBar.tsx";
 import { useInView } from "react-intersection-observer";
 import { LegacyRef, useEffect } from "react";
@@ -24,9 +23,8 @@ function Users() {
     !isLoadingUsers && (
       <>
         <div className={"flex flex-col items-center pt-20"}>
-          <span>
-            <UserGroupIcon color="white" title={"User list"} />
-            <h1 className={"pb-36 font-sans font-black text-5xl text-amber-50"}>User list</h1>
+          <span className={"flex flex-col items-center"}>
+            <h1 className={"pb-36 font-sans font-black text-5xl text-amber-50 drop-shadow"}>Users list</h1>
           </span>
           <UserSearchBar />
           <UsersList users={users?.pages.flatMap((page) => page.data) ?? []} />
