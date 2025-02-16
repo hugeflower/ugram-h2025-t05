@@ -18,7 +18,10 @@ services:
     build:
       context: ./backend/ugram
     environment:
-      DATABASE_URL: "jdbc:postgresql://postgres:5432/ugram-dev"
+      DATABASE_LOCAL_URL: "jdbc:postgresql://postgres:5432/ugram-dev"
+      DATABASE__LOCAL_USER: "user"
+      DATABASE_LOCAL_PASSWORD: "password"
+
     ports:
       - 8181:8181
     networks:
