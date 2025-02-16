@@ -2,6 +2,7 @@ import { AtSymbolIcon, CalendarIcon, PencilSquareIcon, PhoneIcon } from "@heroic
 import { UpdateUserInput, UserSchema } from "@/api/schemas/users/userSchema.ts";
 import { UModal } from "@/components/system/modal/UModal.tsx";
 import { UpdateUserForm } from "@/components/profile/UpdateUserForm.tsx";
+import { useUser } from "@/contexts/UserContext.tsx";
 
 interface Props {
   user: UserSchema;
@@ -21,9 +22,11 @@ function UserInformations({ user }: Props) {
 
   return (
     <div className={"flex-col"}>
-      <UModal icon={<PencilSquareIcon className="userInformationIcons cursor-pointer" />} title={"Profile information"}>
-        <UpdateUserForm defaultValues={defaultValues()} />
-      </UModal>
+      {user.id === useUser().userId && (
+        <UModal icon={<PencilSquareIcon className="userInformationIcons cursor-pointer" />} title={"Profile information"}>
+          <UpdateUserForm defaultValues={defaultValues()} />
+        </UModal>
+      )}
       <ul>
         <li>
           <span className={"userInformation"}>

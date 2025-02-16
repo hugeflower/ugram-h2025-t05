@@ -7,7 +7,7 @@ import { PublicationCreationForm } from "@/components/publication/PublicationCre
 function Navigation({ children }: { children: React.ReactElement }) {
   return (
     <div className={"navigation-layout h-screen w-screen navigation-bg"}>
-      <div className={"pt-6 pl-6"}>
+      <div className={"pt-6 pl-6 lg:pt-8 lg:pl-8"}>
         <Logo />
       </div>
       <div> {children} </div>
