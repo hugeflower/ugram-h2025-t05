@@ -17,25 +17,6 @@ public class InMemoryPictureUploadClient implements PictureUploadClient {
     private static final String UPLOAD_PATH = "src/main/resources/static/pictures";
     private static final String PROFILE_PICTURE_NAME = "profilePicture";
 
-    private static String formatFileName(String fileName) {
-        return fileName + ".jpg";
-    }
-
-    private static void writePictureInMemory(PictureData pictureData, String fileName, File userUploadFolder) throws IOException {
-        File fileToSave = new File(userUploadFolder, fileName);
-        try (FileOutputStream fos = new FileOutputStream(fileToSave)) {
-            fos.write(pictureData.getData());
-        }
-    }
-
-    private static File getUserFolder(UUID userId, File picturesUploadFolder) {
-        File userUploadFolder = new File(picturesUploadFolder, userId.toString());
-        if (!userUploadFolder.exists()) {
-            userUploadFolder.mkdirs();
-        }
-        return userUploadFolder;
-    }
-
     @Override
     public Url uploadProfilePicture(PictureData pictureData) {
         return uploadPicture(pictureData, PROFILE_PICTURE_NAME);
@@ -57,6 +38,25 @@ public class InMemoryPictureUploadClient implements PictureUploadClient {
         } catch (IOException e) {
             return null;
         }
+    }
+
+    private static String formatFileName(String fileName) {
+        return fileName + ".jpg";
+    }
+
+    private static void writePictureInMemory(PictureData pictureData, String fileName, File userUploadFolder) throws IOException {
+        File fileToSave = new File(userUploadFolder, fileName);
+        try (FileOutputStream fos = new FileOutputStream(fileToSave)) {
+            fos.write(pictureData.getData());
+        }
+    }
+
+    private static File getUserFolder(UUID userId, File picturesUploadFolder) {
+        File userUploadFolder = new File(picturesUploadFolder, userId.toString());
+        if (!userUploadFolder.exists()) {
+            userUploadFolder.mkdirs();
+        }
+        return userUploadFolder;
     }
 
     private File getUploadFolder() {

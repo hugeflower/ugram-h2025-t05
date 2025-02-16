@@ -4,9 +4,9 @@ import { MentionSchema } from "@/api/schemas/publications/mentionSchema.ts";
 import { useEffect, useState } from "react";
 import { usePostPublication } from "@/hooks/publications/UsePostPublication.tsx";
 import { PublicationSchema } from "@/api/schemas/publications/publicationSchema.ts";
-import { useNavigate } from "react-router";
 import { UPictureDropZone } from "@/components/system/UPictureDropZone.tsx";
 import { UButton } from "@/components/system/UButton.tsx";
+import { useModal } from "@/contexts/ModalContext.tsx";
 
 function PublicationCreationForm() {
   const [picture, setPicture] = useState<File | null>(null);
@@ -18,7 +18,7 @@ function PublicationCreationForm() {
   const [mentionList, setMentionList] = useState<MentionSchema[]>([]);
 
   const { mutate, isError } = usePostPublication();
-  const navigate = useNavigate();
+  const { closeModal } = useModal();
 
   useEffect(() => {
     if (!picture) return;
@@ -45,7 +45,7 @@ function PublicationCreationForm() {
     };
     mutate({ publication: newPublication, picture: picture });
     if (!isError) {
-      navigate("/Profile");
+      closeModal();
     }
   };
 
