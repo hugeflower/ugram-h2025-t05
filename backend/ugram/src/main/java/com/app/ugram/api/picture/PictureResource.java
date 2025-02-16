@@ -51,7 +51,7 @@ public class PictureResource {
         }
 
         return ResponseEntity.ok()
-            .contentType(MediaType.IMAGE_JPEG) // Adjust for other file types
+            .contentType(MediaType.IMAGE_JPEG)
             .body(resource);
     }
 }
