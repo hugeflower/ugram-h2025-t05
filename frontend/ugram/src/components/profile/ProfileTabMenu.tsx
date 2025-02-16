@@ -44,7 +44,7 @@ function ProfileTabMenu(props: Props) {
         </TabsHeader>
         <TabsBody>
           {labels.map(({ value }) => (
-            <TabPanel key={value} value={value}>
+            <TabPanel key={value} value={value} className="p-0">
               {value === "informations" ? (
                 <div className={"pt-4 pl-4"}>
                   <UserInformations user={props.user} />
