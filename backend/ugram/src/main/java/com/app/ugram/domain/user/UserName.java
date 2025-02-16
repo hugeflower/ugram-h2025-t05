@@ -9,7 +9,7 @@ public class UserName {
 
     public UserName(String username) {
         if (!isValidUsername(username)) {
-            throw new IllegalArgumentException("Invalid username format : abc.def (max length 100)");
+            throw new IllegalArgumentException("Invalid username format (abc.def | max length 30)");
         }
         this.username = username;
     }
@@ -19,6 +19,6 @@ public class UserName {
     }
 
     private boolean isValidUsername(String username) {
-        return USERNAME_PATTERN.matcher(username).matches() && username.length() <= 100 && username.length() >= 3;
+        return USERNAME_PATTERN.matcher(username).matches() && !username.isEmpty() && username.length() <= 30;
     }
 }

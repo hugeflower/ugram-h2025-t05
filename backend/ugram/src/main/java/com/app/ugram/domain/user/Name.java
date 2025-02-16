@@ -4,8 +4,8 @@ public class Name {
     private final String name;
 
     public Name(String name) {
-        if (name.length() > 50 || name.length() < 3) {
-            throw new IllegalArgumentException("Invalid name format : min length 3, max length 50");
+        if (name.length() > 50 || name.isEmpty()) {
+            throw new IllegalArgumentException("Invalid name format (max length 50)");
         }
         this.name = name;
     }

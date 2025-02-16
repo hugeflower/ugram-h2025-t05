@@ -13,7 +13,7 @@ public class PhoneNumber {
     }
 
     public String toString() {
-        return phoneNumber; // todo: format phone number
+        return phoneNumber;
     }
 
     @Override
