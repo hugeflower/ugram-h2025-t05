@@ -64,7 +64,8 @@ Below is a list of the available pages:
 On the `/profile` route. 
 
 - In the `post` tab : A user can acces all their posts, displayed in reverse chronological order. 
-- In the `informations` tab: A user can see their personal details and modify them by clicking on the pencil icon at the top
+- In the `informations` tab: A user can see their personal details and modify them 
+by clicking on the pencil icon at the top. A user can only modify their own profile.
 
 
 ### User list
@@ -80,6 +81,7 @@ Home feed display all posts from all users in reverse chronological order.
 ### Publication system 
 This applies to publications on both the home feed `/` and user profile `/profile`.
 
-- Editing or deleting publications: To modify or remove a publication, click on the three-dot icon located at the top right corner of the post.
-
+- Editing or deleting publications: To modify or remove a publication, click on the pencil or the trashcan located at 
+the top right corner of the post. A user can only modify or delete one of their posts. 
+- Tags and mentions needs to be added with the button "Add" on the right and then published with the image
 - Viewing one publication in full screen: Clicking on a publication will open it in full-screen mode, allowing for an immersive viewing experience.
