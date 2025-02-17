@@ -24,7 +24,8 @@ function useUpdatePublication() {
       console.log("do something with the error", error);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: [getPublicationsQueryKey, getUserPublicationsQueryKey] });
+      queryClient.invalidateQueries({ queryKey: [getPublicationsQueryKey] });
+      queryClient.invalidateQueries({ queryKey: [getUserPublicationsQueryKey] });
     },
   });
 }

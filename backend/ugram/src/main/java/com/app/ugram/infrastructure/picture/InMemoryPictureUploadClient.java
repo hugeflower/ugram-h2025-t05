@@ -14,7 +14,7 @@ import java.util.UUID;
 @Component
 public class InMemoryPictureUploadClient implements PictureUploadClient {
 
-    private static final String UPLOAD_PATH = "src/main/resources/static/pictures";
+    private static final String UPLOAD_PATH = "ugram/src/main/resources/static/pictures";
     private static final String PROFILE_PICTURE_NAME = "profilePicture";
 
     @Override

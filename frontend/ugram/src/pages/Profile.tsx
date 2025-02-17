@@ -13,7 +13,7 @@ function Profile() {
   const { userId } = useUser();
   const profileId = searchParams.get("id") ?? userId;
   const { data: user, isLoading: isLoadingUser } = useGetUser(profileId ?? "");
-  const { data: publications, fetchNextPage, hasNextPage, isLoading: isLoadingPublications } = useGetUserPublications(profileId ?? "", 0, 2);
+  const { data: publications, fetchNextPage, hasNextPage, isLoading: isLoadingPublications } = useGetUserPublications(profileId ?? "", 0, 20);
 
   const { ref, inView } = useInView({
     rootMargin: "20px",

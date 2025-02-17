@@ -1,9 +1,8 @@
-import { IconButton, Menu, MenuHandler, MenuItem, MenuList, Typography } from "@material-tailwind/react";
 import { UModal } from "@/components/system/modal/UModal.tsx";
 import { PublicationDeleteConfirmation } from "@/components/publication/PublicationDeleteConfirmation.tsx";
 import { PublicationSchema } from "@/api/schemas/publications/publicationSchema.ts";
 import { UpdatePublicationForm } from "@/components/publication/UpdatePublicationForm.tsx";
-import { EllipsisHorizontalIcon, PencilIcon, TrashIcon } from "@heroicons/react/16/solid";
+import { PencilIcon, TrashIcon } from "@heroicons/react/24/outline";
 
 interface Props {
   publication: PublicationSchema;
@@ -12,37 +11,14 @@ interface Props {
 function PublicationOptionsMenu(props: Props) {
   return (
     <>
-      <Menu>
-        <MenuHandler className="rounded-full bg-transparent">
-          <IconButton>
-            <EllipsisHorizontalIcon className="size-6" />
-          </IconButton>
-        </MenuHandler>
-        <MenuList className="bg-black">
-          <UModal
-            icon={
-              <MenuItem className="text-amber-50 flex justify-between">
-                <Typography>Edit</Typography>
-                <PencilIcon className="size-6" />
-              </MenuItem>
-            }
-            title="Update your publication"
-          >
-            <UpdatePublicationForm publication={props.publication} />
-          </UModal>
-          <UModal
-            icon={
-              <MenuItem className="text-amber-50 flex justify-between">
-                <Typography>Delete</Typography>
-                <TrashIcon className="size-6" />
-              </MenuItem>
-            }
-            title="Are you sure you want to delete this publication?"
-          >
-            <PublicationDeleteConfirmation publicationId={props.publication.id} />
-          </UModal>
-        </MenuList>
-      </Menu>
+      <div className="flex gap-3 cursor-pointer">
+        <UModal icon={<PencilIcon className="size-6 purple" color={"white"} />} title="Update publication">
+          <UpdatePublicationForm publication={props.publication} />
+        </UModal>
+        <UModal icon={<TrashIcon className="size-6" color={"white"} />} title="Are you sure you want to delete this publication?">
+          <PublicationDeleteConfirmation publicationId={props.publication.id} />
+        </UModal>
+      </div>
     </>
   );
 }
