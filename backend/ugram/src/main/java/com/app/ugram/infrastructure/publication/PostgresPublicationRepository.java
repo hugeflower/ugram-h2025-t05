@@ -2,7 +2,7 @@ package com.app.ugram.infrastructure.publication;
 
 import com.app.ugram.domain.publication.Publication;
 import com.app.ugram.domain.publication.PublicationRepository;
-import com.app.ugram.infrastructure.publication.exceptions.PublicationNotFoundException;
+import com.app.ugram.domain.exceptions.publication.PublicationNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -34,7 +34,7 @@ public class PostgresPublicationRepository implements PublicationRepository {
             .orElse(null);
 
         if (model == null) {
-            throw new PublicationNotFoundException("Publication not found for id: " + id);
+            throw new PublicationNotFoundException(id);
         }
 
         return PublicationModelMapper.from(model);
@@ -48,7 +48,7 @@ public class PostgresPublicationRepository implements PublicationRepository {
 
     public void deleteById(UUID id) {
         if (client.findById(id.toString()).isEmpty()) {
-            throw new PublicationNotFoundException("Publication not found for id: " + id);
+            throw new PublicationNotFoundException(id);
         }
         client.deleteById(id.toString());
     }
