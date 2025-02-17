@@ -25,7 +25,7 @@ function UModal(props: Props) {
             <Card className="mx-auto w-full">
               <CardBody className="flex flex-col">
                 <UModalHeader title={props.title ?? ""} />
-                {props.children}
+                <div>{props.children}</div>
               </CardBody>
             </Card>
           </Dialog>

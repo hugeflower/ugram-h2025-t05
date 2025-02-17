@@ -40,7 +40,7 @@ COPY --from=extract build/target/extracted/spring-boot-loader/ ./
 COPY --from=extract build/target/extracted/snapshot-dependencies/ ./
 COPY --from=extract build/target/extracted/application/ ./
 
-COPY ./src/main/resources/static /src/main/resources/static
+COPY ./src/main/resources/static /ugram/src/main/resources/static
 
 EXPOSE 8181
 
