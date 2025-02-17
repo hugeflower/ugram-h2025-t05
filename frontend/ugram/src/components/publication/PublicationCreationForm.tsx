@@ -68,6 +68,16 @@ function PublicationCreationForm() {
     }
   };
 
+  function removeTag(tagIndex: number) {
+    const newArr = tagList.filter((_, i) => i !== tagIndex);
+    setTagList(newArr);
+  }
+
+  function removeMention(mentionIndex: number) {
+    const newArr = mentionList.filter((_, i) => i !== mentionIndex);
+    setMentionList(newArr);
+  }
+
   return (
     <>
       <DialogBody>
@@ -91,8 +101,8 @@ function PublicationCreationForm() {
           <UButton size="sm" text="Add" disabled={!currentTag} className="!absolute right-1 top-1 rounded" onClick={storeTag} />
         </div>
         <div className="relative flex m-3 gap-2">
-          {tagList.map((tag: TagSchema) => (
-            <Chip key={tag.id} value={tag.name} className="rounded-full" />
+          {tagList.map((tag: TagSchema, index) => (
+            <Chip key={index} value={tag.name} className="rounded-full" onClose={() => removeTag(index)} />
           ))}
         </div>
         <div className="relative flex m-3">
@@ -107,8 +117,8 @@ function PublicationCreationForm() {
           <UButton size="sm" text="Add" disabled={!currentMention} className="!absolute right-1 top-1 rounded" onClick={storeMention} />
         </div>
         <div className="relative flex m-3 gap-2">
-          {mentionList.map((mention: MentionSchema) => (
-            <Chip key={mention.id} value={mention.username} className="rounded-full" />
+          {mentionList.map((mention: MentionSchema, index) => (
+            <Chip key={index} value={mention.username} className="rounded-full" onClose={() => removeMention(index)}/>
           ))}
         </div>
       </DialogBody>
