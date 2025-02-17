@@ -7,7 +7,7 @@ public class Tag {
     private final String name;
 
     private Tag(UUID id, String name) {
-        if (name.length() > 20 || name.isEmpty()) {
+        if (name.length() > 20) {
             throw new IllegalArgumentException("Invalid Tag (max length 20)");
         }
         this.id = id;
