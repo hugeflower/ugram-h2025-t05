@@ -6,6 +6,7 @@ import com.app.ugram.domain.publication.Publication;
 import com.app.ugram.domain.publication.PublicationRepository;
 import com.app.ugram.domain.tag.Tag;
 import com.app.ugram.domain.time.UTCDateTime;
+import com.app.ugram.domain.user.Name;
 import com.app.ugram.domain.user.User;
 import com.app.ugram.domain.user.UserName;
 import com.app.ugram.domain.user.UserRepository;
@@ -41,8 +42,8 @@ public class AppServer {
             UUID.fromString("e2894a7a-a125-4826-8902-0b3557c3326f"),
             new UserName("nyxthara.veilkeeper"),
             new Email("nyxthara@veilkeeper.com"),
-            "veilkeeper",
-            "Nyxthara",
+            new Name("veilkeeper"),
+            new Name("Nyxthara"),
             new PhoneNumber("666-666-6666"),
             new UTCDateTime(Instant.now()),
             new Url("pictures/e2894a7a-a125-4826-8902-0b3557c3326f/profilePicture.jpg")
@@ -52,8 +53,8 @@ public class AppServer {
             UUID.fromString("44902741-915a-4af0-a0e0-ffdd9b41a572"),
             new UserName("carl.sanford"),
             new Email("carl.sanford@silvertwilight.com"),
-            "Sanford",
-            "Carl",
+            new Name("Sanford"),
+            new Name("Carl"),
             new PhoneNumber("555-555-5555"),
             new UTCDateTime(Instant.now()),
             new Url("pictures/44902741-915a-4af0-a0e0-ffdd9b41a572/profilePicture.jpg")
@@ -72,7 +73,7 @@ public class AppServer {
         Publication publication1 = Publication.createWithId(
             publicationId1,
             userId,
-            new Description("Look at this cute creature !"),
+            new Description("Look at this!"),
             List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")),
             new Url("pictures/" + userId + "/" + publicationId1 + ".jpg"),
             List.of(Mention.createNew(mentionUserId, mentionUserName)),
@@ -83,7 +84,7 @@ public class AppServer {
         Publication publication2 = Publication.createWithId(
             publicationId2,
             userId,
-            new Description("Look at this cute creature !"),
+            new Description("Look at this creature !"),
             List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")),
             new Url("pictures/" + userId + "/" + publicationId2 + ".jpg"),
             List.of(Mention.createNew(mentionUserId, mentionUserName)),
@@ -94,7 +95,7 @@ public class AppServer {
         Publication publication3 = Publication.createWithId(
             publicationId3,
             userId,
-            new Description("Look at this cute creature !"),
+            new Description("Wow !"),
             List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")),
             new Url("pictures/" + userId + "/" + publicationId3 + ".jpg"),
             List.of(Mention.createNew(mentionUserId, mentionUserName)),
@@ -105,7 +106,7 @@ public class AppServer {
         Publication publication4 = Publication.createWithId(
             publicationId4,
             userId,
-            new Description("Look at this cute creature !"),
+            new Description("Look at this landscape !"),
             List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")),
             new Url("pictures/" + userId + "/" + publicationId4 + ".jpg"),
             List.of(Mention.createNew(mentionUserId, mentionUserName)),
@@ -138,7 +139,7 @@ public class AppServer {
         Publication publication2 = Publication.createWithId(
             publicationId2,
             userId,
-            new Description("Look at this cute creature !"),
+            new Description("Look at this car !"),
             List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")),
             new Url("pictures/" + userId + "/" + publicationId2 + ".jpg"),
             List.of(Mention.createNew(mentionUserId, mentionUserName)),
@@ -149,7 +150,7 @@ public class AppServer {
         Publication publication3 = Publication.createWithId(
             publicationId3,
             userId,
-            new Description("Look at this cute creature !"),
+            new Description("Look at wow !"),
             List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")),
             new Url("pictures/" + userId + "/" + publicationId3 + ".jpg"),
             List.of(Mention.createNew(mentionUserId, mentionUserName)),
@@ -160,7 +161,7 @@ public class AppServer {
         Publication publication4 = Publication.createWithId(
             publicationId4,
             userId,
-            new Description("Look at this cute creature !"),
+            new Description("Imagine !"),
             List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")),
             new Url("pictures/" + userId + "/" + publicationId4 + ".jpg"),
             List.of(Mention.createNew(mentionUserId, mentionUserName)),

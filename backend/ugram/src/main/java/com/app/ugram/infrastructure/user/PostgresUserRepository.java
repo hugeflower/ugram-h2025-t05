@@ -1,8 +1,8 @@
 package com.app.ugram.infrastructure.user;
 
-import com.app.ugram.api.error.ResourceNotFoundException;
 import com.app.ugram.domain.user.User;
 import com.app.ugram.domain.user.UserRepository;
+import com.app.ugram.domain.exceptions.user.UserNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -33,7 +33,7 @@ public class PostgresUserRepository implements UserRepository {
     public User findById(UUID id) {
         Optional<UserModel> model = client.findById(id.toString());
         return model.map(UserModelMapper::from)
-            .orElseThrow(() -> new ResourceNotFoundException("User not found")); //Todo: how do we want do deal with errors?
+            .orElseThrow(() -> new UserNotFoundException(id));
     }
 
     @Override
