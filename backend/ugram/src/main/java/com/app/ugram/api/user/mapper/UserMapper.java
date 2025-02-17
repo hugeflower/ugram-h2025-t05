@@ -14,8 +14,8 @@ public class UserMapper {
         return new UserResponse(
             user.getId(),
             user.getUserName().toString(),
-            user.getFirstName(),
-            user.getLastName(),
+            user.getFirstName().toString(),
+            user.getLastName().toString(),
             user.getEmail().toString(),
             user.getPhoneNumber().toString(),
             user.getRegistrationDate().toString(),

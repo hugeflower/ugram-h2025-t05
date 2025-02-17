@@ -17,7 +17,7 @@ const UpdateUserSchema = z.object({
   email: z.string().email("Invalid email address"),
   phoneNumber: z.string().refine((value) => {
     return value.replace(/\D/g, "").length === 10;
-  }, "Phone number must be at least 10 digits"),
+  }, "Phone number must be composed of exactly 10 digits"),
 });
 
 type UpdateUserInput = z.infer<typeof UpdateUserSchema>;

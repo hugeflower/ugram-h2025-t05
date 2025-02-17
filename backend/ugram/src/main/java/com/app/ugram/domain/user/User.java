@@ -11,14 +11,14 @@ import java.util.UUID;
 public class User {
     private final UUID id;
     private final UserName userName;
-    private Email email;
-    private String lastName;
-    private String firstName;
-    private PhoneNumber phoneNumber;
     private final UTCDateTime registrationDate;
+    private Email email;
+    private Name lastName;
+    private Name firstName;
+    private PhoneNumber phoneNumber;
     private Url profilePictureUrl;
 
-    private User(UUID id, UserName userName, Email email, String lastName, String firstName, PhoneNumber phoneNumber, UTCDateTime registrationDate,
+    private User(UUID id, UserName userName, Email email, Name lastName, Name firstName, PhoneNumber phoneNumber, UTCDateTime registrationDate,
                  Url profilePictureUrl) {
         this.id = id;
         this.userName = userName;
@@ -30,13 +30,13 @@ public class User {
         this.profilePictureUrl = profilePictureUrl;
     }
 
-    public static User createNew(UserName userName, Email email, String lastName, String firstName, PhoneNumber phoneNumber) {
+    public static User createNew(UserName userName, Email email, Name lastName, Name firstName, PhoneNumber phoneNumber) {
         UUID id = UUID.randomUUID();
         UTCDateTime registrationDate = new UTCDateTime(Instant.now());
         return new User(id, userName, email, lastName, firstName, phoneNumber, registrationDate, null);
     }
 
-    public static User createWithId(UUID id, UserName userName, Email email, String lastName, String firstName, PhoneNumber phoneNumber,
+    public static User createWithId(UUID id, UserName userName, Email email, Name lastName, Name firstName, PhoneNumber phoneNumber,
                                     UTCDateTime registrationDate, Url profilePictureUrl) {
         return new User(id, userName, email, lastName, firstName, phoneNumber, registrationDate, profilePictureUrl);
     }
@@ -69,41 +69,43 @@ public class User {
         return email;
     }
 
-    public String getLastName() {
+    public void setEmail(Email email) {
+        this.email = email;
+    }
+
+    public Name getLastName() {
         return lastName;
     }
 
-    public String getFirstName() {
+    public void setLastName(Name lastName) {
+        this.lastName = lastName;
+    }
+
+    public Name getFirstName() {
         return firstName;
+    }
+
+    public void setFirstName(Name firstName) {
+        this.firstName = firstName;
     }
 
     public PhoneNumber getPhoneNumber() {
         return phoneNumber;
     }
 
-    public UTCDateTime getRegistrationDate() {
-        return registrationDate;
-    }
-
-    public void setEmail(Email email) {
-        this.email = email;
-    }
-
-    public void setLastName(String lastName) {
-        this.lastName = lastName;
-    }
-    public void setFirstName(String firstName) {
-        this.firstName = firstName;
-    }
     public void setPhoneNumber(PhoneNumber phoneNumber) {
         this.phoneNumber = phoneNumber;
     }
 
-    public void setProfilePictureUrl(Url profilePictureUrl) {
-        this.profilePictureUrl = profilePictureUrl;
+    public UTCDateTime getRegistrationDate() {
+        return registrationDate;
     }
 
     public Url getProfilePictureUrl() {
         return profilePictureUrl;
+    }
+
+    public void setProfilePictureUrl(Url profilePictureUrl) {
+        this.profilePictureUrl = profilePictureUrl;
     }
 }
