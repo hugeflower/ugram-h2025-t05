@@ -1,54 +1,104 @@
-import { Chip, DialogBody, DialogFooter, Input, Textarea } from "@material-tailwind/react";
-import { TagSchema } from "@/api/schemas/publications/tagSchema.ts";
-import { MentionSchema } from "@/api/schemas/publications/mentionSchema.ts";
-import { useState } from "react";
-import { PublicationSchema } from "@/api/schemas/publications/publicationSchema.ts";
+import { Chip, DialogBody, DialogFooter } from "@material-tailwind/react";
+import { ChangeEvent, FormEvent, useState } from "react";
+import { UpdatePublicationInput, UpdatePublicationSchema } from "@/api/schemas/publications/publicationSchema.ts";
 import { UButton } from "@/components/system/UButton.tsx";
 import { useModal } from "@/contexts/ModalContext.tsx";
 import { useUpdatePublication } from "@/hooks/publications/UseUpdatePublication.tsx";
+import { CreateTagSchema } from "@/api/schemas/publications/tagSchema.ts";
+import { CreateMentionSchema } from "@/api/schemas/publications/mentionSchema.ts";
+import { InputButton } from "@/components/system/InputButton.tsx";
+import { TextInput } from "@/components/inputs/TextInput.tsx";
 
 interface Props {
-  publication: PublicationSchema;
+  defaultValues: UpdatePublicationInput;
+  publicationId: string;
 }
 
-function UpdatePublicationForm(props: Props) {
-  const [description, setDescription] = useState(props.publication.description);
+function UpdatePublicationForm({ defaultValues, publicationId }: Props) {
+  defaultValues = defaultValues ?? { description: "", tags: [], mentions: [] };
+  const [formData, setFormData] = useState(defaultValues);
+  const [errors, setErrors] = useState<Partial<Record<keyof UpdatePublicationInput, string>>>({});
   const [currentTag, setCurrentTag] = useState<string>("");
-  const [tagList, setTagList] = useState<TagSchema[]>(props.publication.tags);
   const [currentMention, setCurrentMention] = useState("");
-  const [mentionList, setMentionList] = useState<MentionSchema[]>(props.publication.mentions);
-
-  const { mutate, isError } = useUpdatePublication();
+  const { mutate } = useUpdatePublication();
   const { closeModal } = useModal();
 
-  const updatePublication = () => {
-    const updatedPublication: PublicationSchema = {
-      ...props.publication,
-      description: description,
-      tags: tagList,
-      mentions: mentionList,
-    };
-    mutate({ publication: updatedPublication });
-    if (!isError) {
+  function handleChange(event: ChangeEvent<HTMLInputElement>) {
+    switch (event.target.name) {
+      case "tags":
+        setCurrentTag(event.target.value);
+        break;
+      case "mentions":
+        setCurrentMention(event.target.value);
+        break;
+      default:
+        setFormData({ ...formData, [event.target.name]: event.target.value });
+    }
+
+    setErrors((currentErrors) => {
+      if (currentErrors[event.target.name as keyof UpdatePublicationInput]) {
+        const newErrors = { ...currentErrors };
+        delete newErrors[event.target.name as keyof UpdatePublicationInput];
+        return newErrors;
+      }
+      return currentErrors;
+    });
+  }
+
+  function handleSubmit(event: FormEvent) {
+    if (validateFields(event)) {
+      mutate({ body: formData, publicationId: publicationId });
       closeModal();
     }
-  };
+  }
+
+  function validateFields(event: FormEvent): boolean {
+    event.preventDefault();
+    const result = UpdatePublicationSchema.safeParse(formData);
+    if (!result.success) {
+      const newErrors: Partial<Record<keyof UpdatePublicationInput, string>> = {};
+      result.error.errors.forEach((error) => {
+        if (error.path.length > 0) {
+          newErrors[error.path[0] as keyof UpdatePublicationInput] = error.message;
+        }
+      });
+      setErrors(newErrors);
+    }
+    return result.success;
+  }
 
   const storeTag = () => {
     if (currentTag !== "") {
-      const newTag: TagSchema = { id: "", name: currentTag };
-      setTagList([...tagList, newTag]);
+      const tagValidationResult = CreateTagSchema.safeParse({ name: currentTag });
+
+      if (!tagValidationResult.success) {
+        const tagError = tagValidationResult.error.errors[0]?.message;
+        setErrors((currentErrors) => ({
+          ...currentErrors,
+          tags: tagError,
+        }));
+        setCurrentTag("");
+        return;
+      }
+      setFormData({ ...formData, tags: [...formData.tags, { name: currentTag }] });
       setCurrentTag("");
     }
   };
+
   const storeMention = () => {
     if (currentMention !== "") {
-      const newMention: MentionSchema = {
-        id: "",
-        mentionedUserId: crypto.randomUUID(),
-        username: currentMention,
-      };
-      setMentionList([...mentionList, newMention]);
+      const mentionValidationResult = CreateMentionSchema.safeParse({ mentionedUserId: "", username: currentMention });
+
+      if (!mentionValidationResult.success) {
+        const mentionError = mentionValidationResult.error.errors[0]?.message;
+        setErrors((currentErrors) => ({
+          ...currentErrors,
+          mentions: mentionError,
+        }));
+        setCurrentMention("");
+        return;
+      }
+      setFormData({ ...formData, mentions: [...formData.mentions, { mentionedUserId: crypto.randomUUID(), username: currentMention }] });
       setCurrentMention("");
     }
   };
@@ -56,46 +106,31 @@ function UpdatePublicationForm(props: Props) {
   return (
     <>
       <DialogBody>
-        <div className="relative flex m-3">
-          <Textarea size="lg" label={"Description"} value={description} onChange={(e) => setDescription(e.target.value)} className="pr-20" />
-        </div>
-        <div className="relative flex m-3">
-          <Input
-            size="lg"
-            label={"Hashtags"}
-            value={currentTag}
-            onChange={(e) => setCurrentTag(e.target.value)}
-            className="pr-20"
-            containerProps={{
-              className: "min-w-0",
-            }}
-          />
-          <UButton size="sm" text="Add" disabled={!currentTag} className="!absolute right-1 top-1 rounded" onClick={storeTag} />
-        </div>
-        <div className="relative flex m-3 gap-2">
-          {tagList.map((tag: TagSchema) => (
-            <Chip key={tag.id} value={tag.name} className="rounded-full" />
-          ))}
-        </div>
-        <div className="relative flex m-3">
-          <Input
-            size="lg"
+        <div className="mb-1 flex flex-col gap-4 w-full">
+          <TextInput onChange={handleChange} value={formData.description} name="description" error={errors.description} fullWidth label="Description" />
+          <InputButton onClick={storeTag} label={"Hashtags"} currentValue={currentTag} name="tags" onChange={handleChange} error={errors.tags} />
+          <div className="relative flex gap-2">
+            {formData.tags.map((tag, index) => (
+              <Chip key={index} value={tag.name} className="rounded-full" />
+            ))}
+          </div>
+          <InputButton
+            onClick={storeMention}
             label={"Mentions"}
-            value={currentMention}
-            onChange={(e) => setCurrentMention(e.target.value)}
-            className="pr-20"
-            containerProps={{ className: "min-w-0" }}
+            currentValue={currentMention}
+            name="mentions"
+            onChange={handleChange}
+            error={errors.mentions}
           />
-          <UButton size="sm" text="Add" disabled={!currentMention} className="!absolute right-1 top-1 rounded" onClick={storeMention} />
-        </div>
-        <div className="relative flex m-3 gap-2">
-          {mentionList.map((mention: MentionSchema) => (
-            <Chip key={mention.id} value={mention.username} className="rounded-full" />
-          ))}
+          <div className="relative flex gap-2">
+            {formData.mentions.map((mention, index) => (
+              <Chip key={index} value={mention.username} className="rounded-full" />
+            ))}
+          </div>
         </div>
       </DialogBody>
       <DialogFooter>
-        <UButton onClick={updatePublication} text="Update" />
+        <UButton onClick={handleSubmit} text="Update" disabled={Object.keys(errors).length > 0} />
       </DialogFooter>
     </>
   );

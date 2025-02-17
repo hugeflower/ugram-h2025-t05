@@ -1,7 +1,7 @@
 import { IconButton, Menu, MenuHandler, MenuItem, MenuList, Typography } from "@material-tailwind/react";
 import { UModal } from "@/components/system/modal/UModal.tsx";
 import { PublicationDeleteConfirmation } from "@/components/publication/PublicationDeleteConfirmation.tsx";
-import { PublicationSchema } from "@/api/schemas/publications/publicationSchema.ts";
+import { PublicationSchema, UpdatePublicationInput } from "@/api/schemas/publications/publicationSchema.ts";
 import { UpdatePublicationForm } from "@/components/publication/UpdatePublicationForm.tsx";
 import { EllipsisHorizontalIcon, PencilIcon, TrashIcon } from "@heroicons/react/16/solid";
 
@@ -9,7 +9,16 @@ interface Props {
   publication: PublicationSchema;
 }
 
-function PublicationOptionsMenu(props: Props) {
+function PublicationOptionsMenu({ publication }: Props) {
+  function defaultValues() {
+    return publication
+      ? {
+          description: publication.description,
+          tags: publication.tags,
+          mentions: publication.mentions,
+        }
+      : ({} as UpdatePublicationInput);
+  }
   return (
     <>
       <Menu>
@@ -28,7 +37,7 @@ function PublicationOptionsMenu(props: Props) {
             }
             title="Update your publication"
           >
-            <UpdatePublicationForm publication={props.publication} />
+            <UpdatePublicationForm defaultValues={defaultValues()} publicationId={publication.id} />
           </UModal>
           <UModal
             icon={
@@ -39,7 +48,7 @@ function PublicationOptionsMenu(props: Props) {
             }
             title="Are you sure you want to delete this publication?"
           >
-            <PublicationDeleteConfirmation publicationId={props.publication.id} />
+            <PublicationDeleteConfirmation publicationId={publication.id} />
           </UModal>
         </MenuList>
       </Menu>

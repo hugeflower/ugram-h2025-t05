@@ -1,23 +1,24 @@
 import { Chip, DialogBody, DialogFooter, Input, Textarea } from "@material-tailwind/react";
-import { TagSchema } from "@/api/schemas/publications/tagSchema.ts";
-import { MentionSchema } from "@/api/schemas/publications/mentionSchema.ts";
-import { useEffect, useState } from "react";
+import {CreateTagSchema, TagSchema} from "@/api/schemas/publications/tagSchema.ts";
+import {CreateMentionSchema, MentionSchema} from "@/api/schemas/publications/mentionSchema.ts";
+import {FormEvent, useEffect, useState} from "react";
 import { usePostPublication } from "@/hooks/publications/UsePostPublication.tsx";
-import { PublicationSchema } from "@/api/schemas/publications/publicationSchema.ts";
+import {
+  CreatePublicationInput, CreatePublicationSchema
+} from "@/api/schemas/publications/publicationSchema.ts";
 import { UPictureDropZone } from "@/components/system/UPictureDropZone.tsx";
 import { UButton } from "@/components/system/UButton.tsx";
 import { useModal } from "@/contexts/ModalContext.tsx";
 
 function PublicationCreationForm() {
+  const [formData, setFormData] = useState<CreatePublicationInput>({});
+  const [errors, setErrors] = useState<Partial<Record<keyof CreatePublicationInput, string>>>({});
   const [picture, setPicture] = useState<File | null>(null);
   const [picturePreview, setPicturePreview] = useState<string>("");
-  const [description, setDescription] = useState("");
   const [currentTag, setCurrentTag] = useState<string>("");
-  const [tagList, setTagList] = useState<TagSchema[]>([]);
   const [currentMention, setCurrentMention] = useState("");
-  const [mentionList, setMentionList] = useState<MentionSchema[]>([]);
 
-  const { mutate, isError } = usePostPublication();
+  const { mutate } = usePostPublication();
   const { closeModal } = useModal();
 
   useEffect(() => {
@@ -29,41 +30,60 @@ function PublicationCreationForm() {
     reader.readAsDataURL(picture);
   }, [picture]);
 
-  const createPublication = () => {
-    if (!picture) {
-      alert("Please select a picture");
-      return;
-    }
-    const newPublication: PublicationSchema = {
-      creationDate: Date.now().toString(),
-      description: description,
-      id: "",
-      mentions: mentionList,
-      pictureUrl: "",
-      tags: tagList,
-      userId: "",
-    };
-    mutate({ publication: newPublication, picture: picture });
-    if (!isError) {
+  function handleSubmit(event: FormEvent) {
+    if (validateFields(event)) {
+      mutate({ body: formData });
       closeModal();
     }
-  };
+  }
+
+  function validateFields(event: FormEvent): boolean {
+    event.preventDefault();
+    const result = CreatePublicationSchema.safeParse(formData);
+    if (!result.success) {
+      const newErrors: Partial<Record<keyof CreatePublicationInput, string>> = {};
+      result.error.errors.forEach((error) => {
+        if (error.path.length > 0) {
+          newErrors[error.path[0] as keyof CreatePublicationInput] = error.message;
+        }
+      });
+      setErrors(newErrors);
+    }
+    return result.success;
+  }
 
   const storeTag = () => {
     if (currentTag !== "") {
-      const newTag: TagSchema = { id: "", name: currentTag };
-      setTagList([...tagList, newTag]);
+      const tagValidationResult = CreateTagSchema.safeParse({ name: currentTag });
+
+      if (!tagValidationResult.success) {
+        const tagError = tagValidationResult.error.errors[0]?.message;
+        setErrors((currentErrors) => ({
+          ...currentErrors,
+          tags: tagError,
+        }));
+        setCurrentTag("");
+        return;
+      }
+      setFormData({ ...formData, tags: [...formData.tags, { name: currentTag }] });
       setCurrentTag("");
     }
   };
+
   const storeMention = () => {
     if (currentMention !== "") {
-      const newMention: MentionSchema = {
-        id: "",
-        mentionedUserId: crypto.randomUUID(),
-        username: currentMention,
-      };
-      setMentionList([...mentionList, newMention]);
+      const mentionValidationResult = CreateMentionSchema.safeParse({ mentionedUserId: "", username: currentMention });
+
+      if (!mentionValidationResult.success) {
+        const mentionError = mentionValidationResult.error.errors[0]?.message;
+        setErrors((currentErrors) => ({
+          ...currentErrors,
+          mentions: mentionError,
+        }));
+        setCurrentMention("");
+        return;
+      }
+      setFormData({ ...formData, mentions: [...formData.mentions, { mentionedUserId: crypto.randomUUID(), username: currentMention }] });
       setCurrentMention("");
     }
   };
@@ -113,7 +133,7 @@ function PublicationCreationForm() {
         </div>
       </DialogBody>
       <DialogFooter>
-        <UButton onClick={createPublication} text="Create" />
+        <UButton onClick={handleSubmit} text="Create" />
       </DialogFooter>
     </>
   );
