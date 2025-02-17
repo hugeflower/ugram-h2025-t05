@@ -22,7 +22,7 @@ import java.nio.file.Paths;
 @RestController
 @RequestMapping("/pictures")
 public class PictureResource {
-    private static final String UPLOAD_DIR = "src/main/resources/static/pictures";
+    private static final String UPLOAD_DIR = "ugram/src/main/resources/static/pictures";
     private final PictureService service;
 
     @Autowired

@@ -10,12 +10,11 @@ const CreateMentionSchema = z.object({
   mentionedUserId: z.string(),
   username: z
     .string()
+    .max(30, "Username cannot exceed 30 characters")
+    .optional()
     .refine((value) => {
-      return value.length < 30;
-    }, "Username cannot exceed 30 characters")
-    .refine((value) => {
-      return value !== "" || !/^[a-z0-9]+\.[a-z0-9]+$/.test(value);
-    }, "Username can only contain alphanumerical characters"),
+      return /^[a-z0-9]+\.[a-z0-9]+$/.test(<string>value);
+    }, "Username can only contain alphanumerical characters (ex.: sebastian.shaw"),
 });
 
 type CreateMentionInput = z.infer<typeof CreateMentionSchema>;

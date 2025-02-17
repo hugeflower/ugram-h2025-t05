@@ -1,18 +1,18 @@
-import { Chip, DialogBody, DialogFooter, Input, Textarea } from "@material-tailwind/react";
-import {CreateTagSchema, TagSchema} from "@/api/schemas/publications/tagSchema.ts";
-import {CreateMentionSchema, MentionSchema} from "@/api/schemas/publications/mentionSchema.ts";
-import {FormEvent, useEffect, useState} from "react";
+import { Chip, DialogBody, DialogFooter } from "@material-tailwind/react";
+import { CreateTagSchema } from "@/api/schemas/publications/tagSchema.ts";
+import { CreateMentionSchema } from "@/api/schemas/publications/mentionSchema.ts";
+import { ChangeEvent, FormEvent, useEffect, useState } from "react";
 import { usePostPublication } from "@/hooks/publications/UsePostPublication.tsx";
-import {
-  CreatePublicationInput, CreatePublicationSchema
-} from "@/api/schemas/publications/publicationSchema.ts";
+import { CreatePublicationInput, CreatePublicationSchema } from "@/api/schemas/publications/publicationSchema.ts";
 import { UPictureDropZone } from "@/components/system/UPictureDropZone.tsx";
 import { UButton } from "@/components/system/UButton.tsx";
 import { useModal } from "@/contexts/ModalContext.tsx";
+import { TextInput } from "@/components/inputs/TextInput.tsx";
+import { InputButton } from "@/components/system/InputButton.tsx";
 
 function PublicationCreationForm() {
-  const [formData, setFormData] = useState<CreatePublicationInput>({});
-  const [errors, setErrors] = useState<Partial<Record<keyof CreatePublicationInput, string>>>({});
+  const [formData, setFormData] = useState<CreatePublicationInput>({ description: "", tags: [], mentions: [] });
+  const [errors, setErrors] = useState<Partial<Record<keyof CreatePublicationInput | "picture", string>>>({});
   const [picture, setPicture] = useState<File | null>(null);
   const [picturePreview, setPicturePreview] = useState<string>("");
   const [currentTag, setCurrentTag] = useState<string>("");
@@ -23,6 +23,7 @@ function PublicationCreationForm() {
 
   useEffect(() => {
     if (!picture) return;
+    setErrors({ ...errors, picture: "" });
     const reader = new FileReader();
     reader.onloadend = () => {
       setPicturePreview(reader.result as string);
@@ -30,9 +31,31 @@ function PublicationCreationForm() {
     reader.readAsDataURL(picture);
   }, [picture]);
 
+  function handleChange(event: ChangeEvent<HTMLInputElement>) {
+    switch (event.target.name) {
+      case "tags":
+        setCurrentTag(event.target.value);
+        break;
+      case "mentions":
+        setCurrentMention(event.target.value);
+        break;
+      default:
+        setFormData({ ...formData, [event.target.name]: event.target.value });
+    }
+
+    setErrors((currentErrors) => {
+      if (currentErrors[event.target.name as keyof CreatePublicationInput]) {
+        const newErrors = { ...currentErrors };
+        delete newErrors[event.target.name as keyof CreatePublicationInput];
+        return newErrors;
+      }
+      return currentErrors;
+    });
+  }
+
   function handleSubmit(event: FormEvent) {
-    if (validateFields(event)) {
-      mutate({ body: formData });
+    if (validateFields(event) && picture) {
+      mutate({ body: formData, picture: picture });
       closeModal();
     }
   }
@@ -40,8 +63,12 @@ function PublicationCreationForm() {
   function validateFields(event: FormEvent): boolean {
     event.preventDefault();
     const result = CreatePublicationSchema.safeParse(formData);
+    const newErrors: Partial<Record<keyof CreatePublicationInput | "picture", string>> = {};
+    if (!picture) {
+      newErrors["picture"] = "Please select a picture";
+      setErrors(newErrors);
+    }
     if (!result.success) {
-      const newErrors: Partial<Record<keyof CreatePublicationInput, string>> = {};
       result.error.errors.forEach((error) => {
         if (error.path.length > 0) {
           newErrors[error.path[0] as keyof CreatePublicationInput] = error.message;
@@ -91,45 +118,32 @@ function PublicationCreationForm() {
   return (
     <>
       <DialogBody>
-        <UPictureDropZone picturePreview={picturePreview}>
-          <input id="dropzone-file" type="file" className="hidden" accept="image/jpeg" onChange={(e) => setPicture(e.target.files && e.target.files[0])} />
-        </UPictureDropZone>
-        <div className="relative flex m-3">
-          <Textarea size="lg" label={"Description"} value={description} onChange={(e) => setDescription(e.target.value)} className="pr-20" />
-        </div>
-        <div className="relative flex m-3">
-          <Input
-            size="lg"
-            label={"Hashtags"}
-            value={currentTag}
-            onChange={(e) => setCurrentTag(e.target.value)}
-            className="pr-20"
-            containerProps={{
-              className: "min-w-0",
-            }}
-          />
-          <UButton size="sm" text="Add" disabled={!currentTag} className="!absolute right-1 top-1 rounded" onClick={storeTag} />
-        </div>
-        <div className="relative flex m-3 gap-2">
-          {tagList.map((tag: TagSchema) => (
-            <Chip key={tag.id} value={tag.name} className="rounded-full" />
-          ))}
-        </div>
-        <div className="relative flex m-3">
-          <Input
-            size="lg"
+        <div className="mb-1 flex flex-col gap-4 w-full">
+          {errors.picture && <span className="text-red-500">{errors.picture}</span>}
+          <UPictureDropZone picturePreview={picturePreview}>
+            <input id="dropzone-file" type="file" className="hidden" accept="image/jpeg" onChange={(e) => setPicture(e.target.files && e.target.files[0])} />
+          </UPictureDropZone>
+          <TextInput onChange={handleChange} value={formData.description} name="description" error={errors.description} fullWidth label="Description" />
+          <InputButton onClick={storeTag} label={"Hashtags"} currentValue={currentTag} name="tags" onChange={handleChange} error={errors.tags} />
+          <div className="relative flex gap-2">
+            {formData.tags.map((tag, index) => (
+              <Chip key={index} value={tag.name} className="rounded-full" />
+            ))}
+          </div>
+          <InputButton
+            onClick={storeMention}
             label={"Mentions"}
-            value={currentMention}
-            onChange={(e) => setCurrentMention(e.target.value)}
-            className="pr-20"
-            containerProps={{ className: "min-w-0" }}
+            currentValue={currentMention}
+            placeholder={"john.doe"}
+            name="mentions"
+            onChange={handleChange}
+            error={errors.mentions}
           />
-          <UButton size="sm" text="Add" disabled={!currentMention} className="!absolute right-1 top-1 rounded" onClick={storeMention} />
-        </div>
-        <div className="relative flex m-3 gap-2">
-          {mentionList.map((mention: MentionSchema) => (
-            <Chip key={mention.id} value={mention.username} className="rounded-full" />
-          ))}
+          <div className="relative flex gap-2">
+            {formData.mentions.map((mention, index) => (
+              <Chip key={index} value={mention.username} className="rounded-full" />
+            ))}
+          </div>
         </div>
       </DialogBody>
       <DialogFooter>
