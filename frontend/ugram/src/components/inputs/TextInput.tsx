@@ -7,8 +7,9 @@ interface Props {
   value?: string;
   onChange: (e: React.ChangeEvent<HTMLInputElement>) => void;
   error?: string;
+  fullWidth?: boolean;
 }
-function TextInput({ label, placeholder, name, value, onChange, error }: Props) {
+function TextInput({ label, placeholder, name, value, onChange, error, fullWidth }: Props) {
   return (
     <>
       {label && (
@@ -16,7 +17,7 @@ function TextInput({ label, placeholder, name, value, onChange, error }: Props) 
           {label}
         </Typography>
       )}
-      <div>
+      <div className={fullWidth ? "w-full" : ""}>
         <Input
           name={name}
           value={value}

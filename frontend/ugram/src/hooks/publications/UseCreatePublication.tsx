@@ -1,9 +1,10 @@
 import { host, publications } from "@/api/endpoints.ts";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { PublicationSchema } from "@/api/schemas/publications/publicationSchema.ts";
-import { getPublicationsQueryKey, getUserPublicationsQueryKey } from "@/hooks/publications/queryKeys.ts";
+import { getUserPublicationsQueryKey } from "@/hooks/publications/queryKeys.ts";
+import { CreatePublicationInput } from "@/api/schemas/publications/publicationSchema.ts";
+import { getPublicationsQueryKey } from "@/hooks/publications/queryKeys.ts";
 
-async function CreatePublication(publication: PublicationSchema, picture: File): Promise<void> {
+async function CreatePublication(publication: CreatePublicationInput, picture: File): Promise<void> {
   const formDataPublication = new FormData();
   formDataPublication.append("publicationPicture", picture);
   formDataPublication.append(
@@ -24,7 +25,7 @@ async function CreatePublication(publication: PublicationSchema, picture: File):
 function useCreatePublication() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ publication, picture }: { publication: PublicationSchema; picture: File }) => CreatePublication(publication, picture),
+    mutationFn: ({ body, picture }: { body: CreatePublicationInput; picture: File }) => CreatePublication(body, picture),
     onError: (error) => {
       console.log("do something with the error", error); // alert success
     },

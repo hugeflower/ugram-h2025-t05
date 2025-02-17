@@ -1,27 +1,29 @@
-import { Chip, DialogBody, DialogFooter, Input, Textarea } from "@material-tailwind/react";
-import { TagSchema } from "@/api/schemas/publications/tagSchema.ts";
-import { MentionSchema } from "@/api/schemas/publications/mentionSchema.ts";
-import { useEffect, useState } from "react";
+import { Chip, DialogBody, DialogFooter } from "@material-tailwind/react";
+import { CreateTagSchema } from "@/api/schemas/publications/tagSchema.ts";
+import { CreateMentionSchema } from "@/api/schemas/publications/mentionSchema.ts";
+import { ChangeEvent, FormEvent, useEffect, useState } from "react";
 import { useCreatePublication } from "@/hooks/publications/UseCreatePublication.tsx";
-import { PublicationSchema } from "@/api/schemas/publications/publicationSchema.ts";
+import { CreatePublicationInput, CreatePublicationSchema } from "@/api/schemas/publications/publicationSchema.ts";
 import { UPictureDropZone } from "@/components/system/UPictureDropZone.tsx";
 import { UButton } from "@/components/system/UButton.tsx";
 import { useModal } from "@/contexts/ModalContext.tsx";
+import { TextInput } from "@/components/inputs/TextInput.tsx";
+import { InputButton } from "@/components/system/InputButton.tsx";
 
 function PublicationCreationForm() {
+  const [formData, setFormData] = useState<CreatePublicationInput>({ description: "", tags: [], mentions: [] });
+  const [errors, setErrors] = useState<Partial<Record<keyof CreatePublicationInput | "picture", string>>>({});
   const [picture, setPicture] = useState<File | null>(null);
   const [picturePreview, setPicturePreview] = useState<string>("");
-  const [description, setDescription] = useState("");
   const [currentTag, setCurrentTag] = useState<string>("");
-  const [tagList, setTagList] = useState<TagSchema[]>([]);
   const [currentMention, setCurrentMention] = useState("");
-  const [mentionList, setMentionList] = useState<MentionSchema[]>([]);
 
-  const { mutate, isError } = useCreatePublication();
+  const { mutate } = useCreatePublication();
   const { closeModal } = useModal();
 
   useEffect(() => {
     if (!picture) return;
+    setErrors({ ...errors, picture: "" });
     const reader = new FileReader();
     reader.onloadend = () => {
       setPicturePreview(reader.result as string);
@@ -29,101 +31,133 @@ function PublicationCreationForm() {
     reader.readAsDataURL(picture);
   }, [picture]);
 
-  const createPublication = () => {
-    if (!picture) {
-      alert("Please select a picture");
-      return;
+  function handleChange(event: ChangeEvent<HTMLInputElement>) {
+    switch (event.target.name) {
+      case "tags":
+        setCurrentTag(event.target.value);
+        break;
+      case "mentions":
+        setCurrentMention(event.target.value);
+        break;
+      default:
+        setFormData({ ...formData, [event.target.name]: event.target.value });
     }
-    const newPublication: PublicationSchema = {
-      creationDate: Date.now().toString(),
-      description: description,
-      id: "",
-      mentions: mentionList,
-      pictureUrl: "",
-      tags: tagList,
-      userId: "",
-    };
-    mutate({ publication: newPublication, picture: picture });
-    if (!isError) {
+
+    setErrors((currentErrors) => {
+      if (currentErrors[event.target.name as keyof CreatePublicationInput]) {
+        const newErrors = { ...currentErrors };
+        delete newErrors[event.target.name as keyof CreatePublicationInput];
+        return newErrors;
+      }
+      return currentErrors;
+    });
+  }
+
+  function handleSubmit(event: FormEvent) {
+    if (validateFields(event) && picture) {
+      mutate({ body: formData, picture: picture });
       closeModal();
     }
-  };
+  }
+
+  function validateFields(event: FormEvent): boolean {
+    event.preventDefault();
+    const result = CreatePublicationSchema.safeParse(formData);
+    const newErrors: Partial<Record<keyof CreatePublicationInput | "picture", string>> = {};
+    if (!picture) {
+      newErrors["picture"] = "Please select a picture";
+      setErrors(newErrors);
+    }
+    if (!result.success) {
+      result.error.errors.forEach((error) => {
+        if (error.path.length > 0) {
+          newErrors[error.path[0] as keyof CreatePublicationInput] = error.message;
+        }
+      });
+      setErrors(newErrors);
+    }
+    return result.success;
+  }
 
   const storeTag = () => {
     if (currentTag !== "") {
-      const newTag: TagSchema = { id: "", name: currentTag };
-      setTagList([...tagList, newTag]);
+      const tagValidationResult = CreateTagSchema.safeParse({ name: currentTag });
+
+      if (!tagValidationResult.success) {
+        const tagError = tagValidationResult.error.errors[0]?.message;
+        setErrors((currentErrors) => ({
+          ...currentErrors,
+          tags: tagError,
+        }));
+        setCurrentTag("");
+        return;
+      }
+      setFormData({ ...formData, tags: [...formData.tags, { name: currentTag }] });
       setCurrentTag("");
     }
   };
+
   const storeMention = () => {
     if (currentMention !== "") {
-      const newMention: MentionSchema = {
-        id: "",
-        mentionedUserId: crypto.randomUUID(),
-        username: currentMention,
-      };
-      setMentionList([...mentionList, newMention]);
+      const mentionValidationResult = CreateMentionSchema.safeParse({ mentionedUserId: "", username: currentMention });
+
+      if (!mentionValidationResult.success) {
+        const mentionError = mentionValidationResult.error.errors[0]?.message;
+        setErrors((currentErrors) => ({
+          ...currentErrors,
+          mentions: mentionError,
+        }));
+        setCurrentMention("");
+        return;
+      }
+      setFormData({ ...formData, mentions: [...formData.mentions, { mentionedUserId: crypto.randomUUID(), username: currentMention }] });
       setCurrentMention("");
     }
   };
 
   function removeTag(tagIndex: number) {
-    const newArr = tagList.filter((_, i) => i !== tagIndex);
-    setTagList(newArr);
+    const newArr = formData.tags.filter((_, i) => i !== tagIndex);
+    setFormData({ ...formData, tags: newArr });
   }
 
   function removeMention(mentionIndex: number) {
-    const newArr = mentionList.filter((_, i) => i !== mentionIndex);
-    setMentionList(newArr);
+    const newArr = formData.mentions.filter((_, i) => i !== mentionIndex);
+    setFormData({ ...formData, mentions: newArr });
   }
 
   return (
     <>
       <DialogBody>
-        <UPictureDropZone picturePreview={picturePreview}>
-          <input id="dropzone-file" type="file" className="hidden" accept="image/jpeg" onChange={(e) => setPicture(e.target.files && e.target.files[0])} />
-        </UPictureDropZone>
-        <div className="relative flex m-3">
-          <Textarea size="lg" label={"Description"} value={description} onChange={(e) => setDescription(e.target.value)} className="pr-20" />
-        </div>
-        <div className="relative flex m-3">
-          <Input
-            size="lg"
-            label={"Hashtags"}
-            value={currentTag}
-            onChange={(e) => setCurrentTag(e.target.value)}
-            className="pr-20"
-            containerProps={{
-              className: "min-w-0",
-            }}
-          />
-          <UButton size="sm" text="Add" disabled={!currentTag} className="!absolute right-1 top-1 rounded" onClick={storeTag} />
-        </div>
-        <div className="relative flex m-3 gap-2">
-          {tagList.map((tag: TagSchema, index) => (
-            <Chip key={index} value={tag.name} className="rounded-full" onClose={() => removeTag(index)} />
-          ))}
-        </div>
-        <div className="relative flex m-3">
-          <Input
-            size="lg"
+        <div className="mb-1 flex flex-col gap-4 w-full">
+          {errors.picture && <span className="text-red-500">{errors.picture}</span>}
+          <UPictureDropZone picturePreview={picturePreview}>
+            <input id="dropzone-file" type="file" className="hidden" accept="image/jpeg" onChange={(e) => setPicture(e.target.files && e.target.files[0])} />
+          </UPictureDropZone>
+          <TextInput onChange={handleChange} value={formData.description} name="description" error={errors.description} fullWidth label="Description" />
+          <InputButton onClick={storeTag} label={"Hashtags"} currentValue={currentTag} name="tags" onChange={handleChange} error={errors.tags} />
+          <div className="relative flex gap-2">
+            {formData.tags.map(({ name }, index) => (
+              <Chip key={index} value={name} className="rounded-full" onClose={() => removeTag(index)} />
+            ))}
+          </div>
+          <InputButton
+            onClick={storeMention}
             label={"Mentions"}
-            value={currentMention}
-            onChange={(e) => setCurrentMention(e.target.value)}
-            className="pr-20"
-            containerProps={{ className: "min-w-0" }}
+            currentValue={currentMention}
+            placeholder={"john.doe"}
+            name="mentions"
+            onChange={handleChange}
+            error={errors.mentions}
           />
-          <UButton size="sm" text="Add" disabled={!currentMention} className="!absolute right-1 top-1 rounded" onClick={storeMention} />
-        </div>
-        <div className="relative flex m-3 gap-2">
-          {mentionList.map((mention: MentionSchema, index) => (
-            <Chip key={index} value={mention.username} className="rounded-full" onClose={() => removeMention(index)} />
-          ))}
+          <div className="relative flex gap-2">
+            {formData.mentions.map(({ username }, index) => (
+              <Chip key={index} value={username} className="rounded-full" onClose={() => removeMention(index)} />
+            ))}
+          </div>
         </div>
       </DialogBody>
       <DialogFooter>
-        <UButton onClick={createPublication} text="Create" />
+        <UButton onClick={handleSubmit} text="Create" />
       </DialogFooter>
     </>
   );
