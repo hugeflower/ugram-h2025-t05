@@ -103,6 +103,16 @@ function UpdatePublicationForm({ defaultValues, publicationId }: Props) {
     }
   };
 
+  function removeTag(tagIndex: number) {
+    const newArr = formData.tags.filter((_, i) => i !== tagIndex);
+    setFormData({ ...formData, tags: newArr });
+  }
+
+  function removeMention(mentionIndex: number) {
+    const newArr = formData.mentions.filter((_, i) => i !== mentionIndex);
+    setFormData({ ...formData, mentions: newArr });
+  }
+
   return (
     <>
       <DialogBody>
@@ -110,8 +120,8 @@ function UpdatePublicationForm({ defaultValues, publicationId }: Props) {
           <TextInput onChange={handleChange} value={formData.description} name="description" error={errors.description} fullWidth label="Description" />
           <InputButton onClick={storeTag} label={"Hashtags"} currentValue={currentTag} name="tags" onChange={handleChange} error={errors.tags} />
           <div className="relative flex gap-2">
-            {formData.tags.map((tag, index) => (
-              <Chip key={index} value={tag.name} className="rounded-full" />
+            {formData.tags.map(({ name }, index) => (
+              <Chip key={index} value={name} className="rounded-full" onClose={() => removeTag(index)} />
             ))}
           </div>
           <InputButton
@@ -123,8 +133,8 @@ function UpdatePublicationForm({ defaultValues, publicationId }: Props) {
             error={errors.mentions}
           />
           <div className="relative flex gap-2">
-            {formData.mentions.map((mention, index) => (
-              <Chip key={index} value={mention.username} className="rounded-full" />
+            {formData.mentions.map(({ username }, index) => (
+              <Chip key={index} value={username} className="rounded-full" onClose={() => removeMention(index)} />
             ))}
           </div>
         </div>
