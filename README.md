@@ -7,7 +7,7 @@
 
 ## Start app
 ***
-From the root of the project:
+From the root of the project (This file is in this directory):
 ```sh 
 docker compose up -d
 ```
@@ -36,7 +36,6 @@ Once the application is running, open your browser and navigate to: [http://loca
   - CSS library : Tailwind
   - Eslint-ts
   - Prettier
-  - Husky
   - Zod (validation de forms)
 
 ## Pipeline CI/CD
@@ -60,6 +59,15 @@ Below is a list of the available pages:
 - **User list** (Group icon): `/users`
 - **User profile** (Human icon): `/profile`
 
+### Home
+On the `/` route.
+Home feed display all posts from all users in reverse chronological order.
+
+### User list
+On the `/users` route.
+Users can view all other registered members of the application. By clicking on a specific user, they can access that individual's profile.
+Search function will be implemented soon.
+
 ### User profile 
 On the `/profile` route. 
 
@@ -68,20 +76,13 @@ On the `/profile` route.
 by clicking on the pencil icon at the top. A user can only modify their own profile.
 
 
-### User list
-On the `/users` route. 
-Users can view all other registered members of the application. By clicking on a specific user, they can access that individual's profile.
-Search function will be implemented soon.
-
-### Home 
-On the `/` route. 
-Home feed display all posts from all users in reverse chronological order.
-
 
 ### Publication system 
 This applies to publications on both the home feed `/` and user profile `/profile`.
 
+- To add a pulication, users can access an interface by clicking on the "plus" button at the bottom left. 
 - Editing or deleting publications: To modify or remove a publication, click on the pencil or the trashcan located at 
 the top right corner of the post. A user can only modify or delete one of their posts. 
-- Tags and mentions needs to be added with the button "Add" on the right and then published with the image
-- Viewing one publication in full screen: Clicking on a publication will open it in full-screen mode, allowing for an immersive viewing experience.
+- Tags and mentions needs to be added with the button "Add" on the right of the creation or update modal and then published with the image. 
+- Mentions needs to follow the format name.othername
+- Viewing one publication in a dedicated view: Clicking on a publication will open it in full-screen mode, allowing for an immersive viewing experience.
