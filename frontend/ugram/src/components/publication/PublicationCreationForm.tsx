@@ -2,7 +2,7 @@ import { Chip, DialogBody, DialogFooter } from "@material-tailwind/react";
 import { CreateTagSchema } from "@/api/schemas/publications/tagSchema.ts";
 import { CreateMentionSchema } from "@/api/schemas/publications/mentionSchema.ts";
 import { ChangeEvent, FormEvent, useEffect, useState } from "react";
-import { usePostPublication } from "@/hooks/publications/UsePostPublication.tsx";
+import { useCreatePublication } from "@/hooks/publications/UseCreatePublication.tsx";
 import { CreatePublicationInput, CreatePublicationSchema } from "@/api/schemas/publications/publicationSchema.ts";
 import { UPictureDropZone } from "@/components/system/UPictureDropZone.tsx";
 import { UButton } from "@/components/system/UButton.tsx";
@@ -18,7 +18,7 @@ function PublicationCreationForm() {
   const [currentTag, setCurrentTag] = useState<string>("");
   const [currentMention, setCurrentMention] = useState("");
 
-  const { mutate } = usePostPublication();
+  const { mutate } = useCreatePublication();
   const { closeModal } = useModal();
 
   useEffect(() => {

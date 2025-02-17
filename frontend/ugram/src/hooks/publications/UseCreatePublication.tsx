@@ -1,7 +1,6 @@
 import { host, publications } from "@/api/endpoints.ts";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { PublicationSchema } from "@/api/schemas/publications/publicationSchema.ts";
-import { getPublicationsQueryKey, getUserPublicationsQueryKey } from "@/hooks/publications/queryKeys.ts";
+import { getUserPublicationsQueryKey } from "@/hooks/publications/queryKeys.ts";
 import { CreatePublicationInput } from "@/api/schemas/publications/publicationSchema.ts";
 import { getPublicationsQueryKey } from "@/hooks/publications/queryKeys.ts";
 
