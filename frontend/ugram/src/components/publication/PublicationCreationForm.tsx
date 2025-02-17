@@ -118,7 +118,7 @@ function PublicationCreationForm() {
         </div>
         <div className="relative flex m-3 gap-2">
           {mentionList.map((mention: MentionSchema, index) => (
-            <Chip key={index} value={mention.username} className="rounded-full" onClose={() => removeMention(index)}/>
+            <Chip key={index} value={mention.username} className="rounded-full" onClose={() => removeMention(index)} />
           ))}
         </div>
       </DialogBody>

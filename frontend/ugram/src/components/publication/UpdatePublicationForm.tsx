@@ -11,8 +11,6 @@ interface Props {
   publication: PublicationSchema;
 }
 
-
-
 function UpdatePublicationForm(props: Props) {
   const [description, setDescription] = useState(props.publication.description);
   const [currentTag, setCurrentTag] = useState<string>("");
@@ -102,7 +100,7 @@ function UpdatePublicationForm(props: Props) {
         </div>
         <div className="relative flex m-3 gap-2">
           {mentionList.map((mention: MentionSchema, index) => (
-            <Chip key={index} value={mention.username} className="rounded-full" onClose={() => removeMention(index)}/>
+            <Chip key={index} value={mention.username} className="rounded-full" onClose={() => removeMention(index)} />
           ))}
         </div>
       </DialogBody>
