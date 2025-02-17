@@ -4,7 +4,7 @@ public class Description {
     private final String text;
 
     public Description(String text) {
-        if (text.length() > 100 || text.isEmpty()) {
+        if (text.length() > 100) {
             throw new IllegalArgumentException("Invalid description (max length 100)");
         }
         this.text = text;

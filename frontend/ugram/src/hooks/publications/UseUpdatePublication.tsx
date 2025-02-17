@@ -1,15 +1,20 @@
 import { host, publications } from "@/api/endpoints.ts";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { PublicationSchema } from "@/api/schemas/publications/publicationSchema.ts";
+import { UpdatePublicationInput } from "@/api/schemas/publications/publicationSchema.ts";
 import { getPublicationsQueryKey, getUserPublicationsQueryKey } from "@/hooks/publications/queryKeys.ts";
 
-async function UpdatePublication(publication: PublicationSchema): Promise<void> {
-  const response = await fetch(`${host}/${publications}/${publication.id}`, {
+interface Props {
+  body: UpdatePublicationInput;
+  publicationId: string;
+}
+
+async function UpdatePublication({ body, publicationId }: Props): Promise<void> {
+  const response = await fetch(`${host}/${publications}/${publicationId}`, {
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
     },
-    body: JSON.stringify(publication),
+    body: JSON.stringify(body),
   });
   if (!response.ok) {
     throw new Error("An error occured while creating this publication");
@@ -19,7 +24,7 @@ async function UpdatePublication(publication: PublicationSchema): Promise<void> 
 function useUpdatePublication() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: ({ publication }: { publication: PublicationSchema }) => UpdatePublication(publication),
+    mutationFn: (props: Props) => UpdatePublication(props),
     onError: (error) => {
       console.log("do something with the error", error);
     },
