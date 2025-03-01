@@ -31,14 +31,6 @@ public class PostgresUserRepository implements UserRepository {
     }
 
     @Override
-    public List<User> findByName(String[] values, int page, int limit) {
-        Pageable pageable = PageRequest.of(page, limit);
-        List<UserModel> models = client.findByLastNameContainingOrFirstNameContaining(values, values, pageable);
-
-        return UserModelMapper.from(models);
-    }
-
-    @Override
     public List<User> findByUsername(String username, int page, int limit) {
         Pageable pageable = PageRequest.of(page, limit);
         List<UserModel> models = client.findByUserNameContaining(username, pageable).getContent();

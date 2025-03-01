@@ -21,11 +21,6 @@ public class UserService {
         return userRepository.findAll(page, limit);
     }
 
-    public List<User> getUsersByName(String name, int page, int limit) {
-        String[] values = name.trim().split("\\s+");
-        return userRepository.findByName(values, page, limit);
-    }
-
     public List<User> getAllUsersByUserame(String username, int page, int limit) {
         return userRepository.findByUsername(username, page, limit);
     }
