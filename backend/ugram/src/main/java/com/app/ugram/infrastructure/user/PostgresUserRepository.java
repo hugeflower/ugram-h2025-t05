@@ -6,6 +6,7 @@ import com.app.ugram.domain.exceptions.user.UserNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
+import org.springframework.data.domain.Slice;
 import org.springframework.stereotype.Component;
 
 import java.util.List;
@@ -25,6 +26,22 @@ public class PostgresUserRepository implements UserRepository {
     public List<User> findAll(int page, int limit) {
         Pageable pageable = PageRequest.of(page, limit);
         List<UserModel> models = client.findAll(pageable).getContent();
+
+        return UserModelMapper.from(models);
+    }
+
+    @Override
+    public List<User> findByName(String[] values, int page, int limit) {
+        Pageable pageable = PageRequest.of(page, limit);
+        List<UserModel> models = client.findByLastNameContainingOrFirstNameContaining(values, values, pageable);
+
+        return UserModelMapper.from(models);
+    }
+
+    @Override
+    public List<User> findByUsername(String username, int page, int limit) {
+        Pageable pageable = PageRequest.of(page, limit);
+        List<UserModel> models = client.findByUserNameContaining(username, pageable).getContent();
 
         return UserModelMapper.from(models);
     }
