@@ -47,9 +47,9 @@ jobs:
       - name: Replace placeholders in Dockerrun.aws.json
         id: replace-placeholders
         run: |
-          sed -i "s|\$ECR_REGISTRY|$ECR_REGISTRY|g" backend/ugram/Dockerrun.aws.json
-          sed -i "s|\$ECR_REPOSITORY|$ECR_REPOSITORY|g" backend/ugram/Dockerrun.aws.json
-          sed -i "s|\$IMAGE_TAG|$IMAGE_TAG|g" backend/ugram/Dockerrun.aws.json
+          sed -i "s|\\$ECR_REGISTRY|$ECR_REGISTRY|g" backend/ugram/Dockerrun.aws.json
+          sed -i "s|\\$ECR_REPOSITORY|$ECR_REPOSITORY|g" backend/ugram/Dockerrun.aws.json
+          sed -i "s|\\$IMAGE_TAG|$IMAGE_TAG|g" backend/ugram/Dockerrun.aws.json
 
       - name: Generate deployment package
         id: generate-deployment-package
