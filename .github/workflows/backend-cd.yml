@@ -57,19 +57,13 @@ jobs:
 
       - name: Deploy to Elastic Beanstalk
         id: deploy-eb
-        env:
-          AWS_ACCESS_KEY_ID: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          AWS_SECRET_ACCESS_KEY: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          AWS_REGION: ${{ secrets.AWS_REGION }}
-          APPLICATION_NAME: ${{ secrets.AWS_EB_APPLICATION_NAME }}
-          ENVIRONMENT_NAME: ${{ secrets.AWS_EB_ENVIRONMENT_NAME }}
-          IMAGE_TAG: ${{ steps.get-commit-hash.outputs.commit-hash }}-${{ steps.get-timestamp.outputs.timestamp }}
-        run: |
-          aws elasticbeanstalk create-application-version \
-            --application-name $APPLICATION_NAME \
-            --version-label $IMAGE_TAG \
-            --source-bundle S3Bucket=$ECR_REGISTRY,S3Key=deploy.zip
-
-          aws elasticbeanstalk update-environment \
-            --environment-name $ENVIRONMENT_NAME \
-            --version-label $IMAGE_TAG
+        uses: einaregilsson/beanstalk-deploy@v20
+        with:
+        aws_access_key: ${{ secrets.AWS_ACCESS_KEY_ID }}
+        aws_secret_key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+        application_name: ${{ secrets.AWS_EB_APPLICATION_NAME }}
+        environment_name: ${{ secrets.AWS_EB_ENVIRONMENT_NAME }}
+        version_label: release-${{ steps.get-timestamp.outputs.timestamp }}
+        use_existing_version_if_available: true
+        region: ${{ env.AWS_REGION }}
+        deployment_package: deploy.zip
