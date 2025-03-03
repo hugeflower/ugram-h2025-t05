@@ -55,15 +55,13 @@ jobs:
         id: generate-deployment-package
         run: zip deploy.zip backend/ugram/Dockerrun.aws.json
 
-      - name: Deploy to Elastic Beanstalk
-        id: deploy-eb
-        uses: einaregilsson/beanstalk-deploy@v20
+      - name: Deploy to AWS Elastic Beanstalk
+        uses: einaregilsson/beanstalk-deploy@v21
         with:
-        aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-        aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-        application_name: ${{ secrets.AWS_EB_APPLICATION_NAME }}
-        environment_name: ${{ secrets.AWS_EB_ENVIRONMENT_NAME }}
-        version_label: release-${{ steps.get-timestamp.outputs.timestamp }}
-        use_existing_version_if_available: true
-        region: ${{ env.AWS_REGION }}
-        deployment_package: deploy.zip
+          aws_access_key: ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws_secret_key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          application_name: ${{ secrets.AWS_EB_APPLICATION_NAME }}
+          environment_name: ${{ secrets.AWS_EB_ENVIRONMENT_NAME }}
+          version_label: "${{ steps.get-commit-hash.outputs.commit-hash }}-${{ steps.get-timestamp.outputs.timestamp }}"
+          region: ${{ secrets.AWS_REGION }}
+          deployment_package: deploy.zip
