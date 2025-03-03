@@ -27,6 +27,7 @@ public class SecretsManagerService {
 
         GetSecretValueResponse getSecretValueResponse = client.getSecretValue(getSecretValueRequest);
         String secretString = getSecretValueResponse.secretString();
+        System.out.println("HERE @@@@@@@@@@@@@@@@@@@@@@@@@@@@" + secretString);
 
         try {
             ObjectMapper objectMapper = new ObjectMapper();
