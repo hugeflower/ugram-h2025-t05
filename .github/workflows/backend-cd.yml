@@ -47,13 +47,13 @@ jobs:
       - name: Replace placeholders in Dockerrun.aws.json
         id: replace-placeholders
         run: |
-          sed -i "s|\$ECR_REGISTRY|$ECR_REGISTRY|g" Dockerrun.aws.json
-          sed -i "s|\$ECR_REPOSITORY|$ECR_REPOSITORY|g" Dockerrun.aws.json
-          sed -i "s|\$IMAGE_TAG|$IMAGE_TAG|g" Dockerrun.aws.json
+          sed -i "s|\$ECR_REGISTRY|$ECR_REGISTRY|g" backend/ugram/Dockerrun.aws.json
+          sed -i "s|\$ECR_REPOSITORY|$ECR_REPOSITORY|g" backend/ugram/Dockerrun.aws.json
+          sed -i "s|\$IMAGE_TAG|$IMAGE_TAG|g" backend/ugram/Dockerrun.aws.json
 
       - name: Generate deployment package
         id: generate-deployment-package
-        run: zip deploy.zip Dockerrun.aws.json
+        run: zip deploy.zip backend/ugram/Dockerrun.aws.json
 
       - name: Deploy to Elastic Beanstalk
         id: deploy-eb
