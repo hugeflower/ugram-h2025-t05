@@ -63,6 +63,7 @@ jobs:
           AWS_REGION: ${{ secrets.AWS_REGION }}
           APPLICATION_NAME: ${{ secrets.AWS_EB_APPLICATION_NAME }}
           ENVIRONMENT_NAME: ${{ secrets.AWS_EB_ENVIRONMENT_NAME }}
+          IMAGE_TAG: ${{ steps.get-commit-hash.outputs.commit-hash }}-${{ steps.get-timestamp.outputs.timestamp }}
         run: |
           aws elasticbeanstalk create-application-version \
             --application-name $APPLICATION_NAME \
