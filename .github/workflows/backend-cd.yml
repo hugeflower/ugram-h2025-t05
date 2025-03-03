@@ -15,7 +15,7 @@ jobs:
 
       - name: Zip Project
         run: |
-          zip -r backend.zip ../backend/ugram -x ".git/*"
+          zip -r backend.zip ../../backend/ugram -x ".git/*"
 
       - name: Configure AWS Credentials
         run: |
