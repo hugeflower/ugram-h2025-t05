@@ -69,4 +69,3 @@ jobs:
           version_label: "${{ steps.get-commit-hash.outputs.commit-hash }}-${{ steps.get-timestamp.outputs.timestamp }}"
           region: ${{ secrets.AWS_REGION }}
           deployment_package: deploy.zip
-          
