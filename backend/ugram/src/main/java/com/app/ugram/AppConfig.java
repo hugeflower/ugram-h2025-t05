@@ -19,10 +19,12 @@ public class AppConfig {
     @Bean
     public HikariDataSource dataSource() {
         HikariDataSource dataSource = new HikariDataSource();
+        System.out.println("HERE &&&&&&&&&&&&&&&&&&&&&&&" + secretsManagerService.getDbUrl());
         dataSource.setJdbcUrl(secretsManagerService.getDbUrl());
         dataSource.setUsername(secretsManagerService.getDbUsername());
         dataSource.setPassword(secretsManagerService.getDbPassword());
         dataSource.setDriverClassName(env.getProperty("spring.datasource.driver-class-name", "org.postgresql.Driver"));
+        System.out.println("HERE &&&&&&&&&&&&&&&&&&&&&&&" + dataSource);
         return dataSource;
     }
 
