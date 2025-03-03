@@ -57,7 +57,7 @@ jobs:
 
       - name: Generate deployment package
         id: generate-deployment-package
-        run: zip deploy.zip backend/ugram/Dockerrun.aws.json
+        run: zip -j deploy.zip backend/ugram/Dockerrun.aws.json
 
       - name: Deploy to AWS Elastic Beanstalk
         uses: einaregilsson/beanstalk-deploy@v21
