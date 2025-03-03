@@ -17,26 +17,17 @@ public class AppConfig {
     @Autowired
     private Environment env;
     @Bean
-    public HikariDataSource dataSource() {
-        HikariDataSource dataSource = new HikariDataSource();
-        System.out.println("HERE &&&&&&&&&&&&&&&&&&&&&&&" + secretsManagerService.getDbUrl());
-        dataSource.setJdbcUrl(secretsManagerService.getDbUrl());
-        dataSource.setUsername(secretsManagerService.getDbUsername());
-        dataSource.setPassword(secretsManagerService.getDbPassword());
-        dataSource.setDriverClassName(env.getProperty("spring.datasource.driver-class-name", "org.postgresql.Driver"));
-        System.out.println("HERE &&&&&&&&&&&&&&&&&&&&&&&" + dataSource);
-        return dataSource;
+    public String dataSource() {
+        return secretsManagerService.getDbUrl();
     }
 
     @Bean
     public String datasourceUsername() {
-        System.out.println(secretsManagerService.getDbUsername());
         return secretsManagerService.getDbUsername();
     }
 
     @Bean
     public String datasourcePassword() {
-        System.out.println(secretsManagerService.getDbPassword());
         return secretsManagerService.getDbPassword();
     }
 }
