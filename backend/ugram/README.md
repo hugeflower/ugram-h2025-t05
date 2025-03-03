@@ -31,3 +31,10 @@ To access the Swagger UI for this application:
 1. Start the Spring Boot application.
 2. Open a web browser and navigate
    to [http://localhost:8181/swagger-ui/index.html#](http://localhost:8181/swagger-ui/index.html#).
+
+## Database migrations
+run the following command to apply new migrations
+```sh
+mvn flyway:migrate -Dflyway.url=jdbc:postgresql://localhost:5432/ugram-dev -Dflyway.user=your_user -Dflyway.password=your_password
+```
+
