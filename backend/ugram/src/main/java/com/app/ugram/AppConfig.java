@@ -17,7 +17,7 @@ public class AppConfig {
     @Autowired
     private Environment env;
     @Bean
-    public String dataSource() {
+    public String dataSourceUrl() {
         return secretsManagerService.getDbUrl();
     }
 
