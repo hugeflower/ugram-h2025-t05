@@ -22,9 +22,10 @@ jobs:
 
       - name: Build with Maven
         run: mvn clean package
+        working-directory: backend/ugram
 
       - name: Zip the build artifacts
-        run: zip -r my-app.zip target/*.jar
+        run: zip -r app.zip backend/ugram/target/*.jar
 
       - name: Configure AWS Credentials
         run: |
@@ -34,4 +35,4 @@ jobs:
 
       - name: Upload to S3
         run: |
-          aws s3 cp backend.zip s3://${{ secrets.AWS_S3_BUCKET_DEPLOYMENT }}/backend.zip
+          aws s3 cp app.zip s3://${{ secrets.AWS_S3_BUCKET_DEPLOYMENT }}/app.zip
