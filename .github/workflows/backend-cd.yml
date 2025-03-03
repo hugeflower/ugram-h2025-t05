@@ -14,58 +14,24 @@ jobs:
         id: checkout-repository
         uses: actions/checkout@v4
 
-      - name: Get commit hash
-        id: get-commit-hash
-        run: echo "::set-output name=commit-hash::$(git rev-parse --short HEAD)"
-
-      - name: Get timestamp
-        id: get-timestamp
-        run: echo "::set-output name=timestamp::$(date +'%Y-%m-%d-%H-%M')"
-
-      - name: Configure AWS credentials
-        id: configure-aws-credentials
-        uses: aws-actions/configure-aws-credentials@v1
+      - name: Set up JDK 21
+        uses: actions/setup-java@v3
         with:
-          aws-access-key-id: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws-secret-access-key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          aws-region: ${{ secrets.AWS_REGION }}
+          distribution: 'temurin'
+          java-version: '21'
 
-      - name: Login to Amazon ECR
-        id: login-ecr
-        uses: aws-actions/amazon-ecr-login@v1
+      - name: Build with Maven
+        run: mvn clean package
 
-      - name: Build, tag, and push the image to Amazon ECR
-        id: build-image
-        env:
-          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
-          ECR_REPOSITORY: ${{ secrets.AWS_ECR_REPOSITORY_NAME }}
-          IMAGE_TAG: ${{ steps.get-commit-hash.outputs.commit-hash }}-${{ steps.get-timestamp.outputs.timestamp }}
+      - name: Zip the build artifacts
+        run: zip -r my-app.zip target/*.jar
+
+      - name: Configure AWS Credentials
         run: |
-          docker build -t $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG backend/ugram/.
-          docker push $ECR_REGISTRY/$ECR_REPOSITORY:$IMAGE_TAG
+          aws configure set aws_access_key_id ${{ secrets.AWS_ACCESS_KEY_ID }}
+          aws configure set aws_secret_access_key ${{ secrets.AWS_SECRET_ACCESS_KEY }}
+          aws configure set region ${{ secrets.AWS_REGION }}
 
-      - name: Replace placeholders in Dockerrun.aws.json
-        id: replace-placeholders
-        env:
-          ECR_REGISTRY: ${{ steps.login-ecr.outputs.registry }}
-          ECR_REPOSITORY: ${{ secrets.AWS_ECR_REPOSITORY_NAME }}
-          IMAGE_TAG: ${{ steps.get-commit-hash.outputs.commit-hash }}-${{ steps.get-timestamp.outputs.timestamp }}
+      - name: Upload to S3
         run: |
-          sed -i "s|\$ECR_REGISTRY|$ECR_REGISTRY|g" backend/ugram/Dockerrun.aws.json
-          sed -i "s|\$ECR_REPOSITORY|$ECR_REPOSITORY|g" backend/ugram/Dockerrun.aws.json
-          sed -i "s|\$IMAGE_TAG|$IMAGE_TAG|g" backend/ugram/Dockerrun.aws.json
-
-      - name: Generate deployment package
-        id: generate-deployment-package
-        run: zip -j deploy.zip backend/ugram/Dockerrun.aws.json
-
-      - name: Deploy to AWS Elastic Beanstalk
-        uses: einaregilsson/beanstalk-deploy@v21
-        with:
-          aws_access_key: ${{ secrets.AWS_ACCESS_KEY_ID }}
-          aws_secret_key: ${{ secrets.AWS_SECRET_ACCESS_KEY }}
-          application_name: ${{ secrets.AWS_EB_APPLICATION_NAME }}
-          environment_name: ${{ secrets.AWS_EB_ENVIRONMENT_NAME }}
-          version_label: "${{ steps.get-commit-hash.outputs.commit-hash }}-${{ steps.get-timestamp.outputs.timestamp }}"
-          region: ${{ secrets.AWS_REGION }}
-          deployment_package: deploy.zip
+          aws s3 cp backend.zip s3://${{ secrets.AWS_S3_BUCKET_DEPLOYMENT }}/backend.zip
