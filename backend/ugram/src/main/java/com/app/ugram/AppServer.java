@@ -110,5 +110,8 @@ public class AppServer {
         publicationRepository.create(publication2);
         publicationRepository.create(publication3);
         publicationRepository.create(publication4);
+
+        var a = userRepository.findById(UUID.fromString("e2894a7a-a125-4826-8902-0b3557c3326f"));
+        System.out.println("FUUUUUUUUUUCK" + a);
     }
 }
