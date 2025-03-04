@@ -18,16 +18,19 @@ public class AppConfig {
     private Environment env;
     @Bean
     public String dataSourceUrl() {
+        System.out.println("@@@@@@@@@@@@@@@@@@@@@@@@@@@@ dataSourceUrl: " + secretsManagerService.getDbUrl());
         return secretsManagerService.getDbUrl();
     }
 
     @Bean
     public String datasourceUsername() {
+        System.out.println("@@@@@@@@@@@@@@@@@@@@@@@@@@@@ username: " + secretsManagerService.getDbUsername());
         return secretsManagerService.getDbUsername();
     }
 
     @Bean
     public String datasourcePassword() {
+        System.out.println("@@@@@@@@@@@@@@@@@@@@@@@@@@@@ password: " + secretsManagerService.getDbPassword());
         return secretsManagerService.getDbPassword();
     }
 }
