@@ -89,7 +89,7 @@ public class PostgresPublicationRepository implements PublicationRepository {
     @Override
     public List<Publication> findByTag(String tagname, int page, int limit) {
         Pageable pageable = PageRequest.of(page, limit, Sort.by("creationDate").descending());
-        List<PublicationModel> models = client.findByTags_name(tagname, pageable);
+        List<PublicationModel> models = client.findByTagsName(tagname, pageable);
         if (models.isEmpty()) {
             return List.of();
         }
