@@ -21,6 +21,10 @@ public class UserService {
         return userRepository.findAll(page, limit);
     }
 
+    public List<User> getAllUsersByUserame(String username, int page, int limit) {
+        return userRepository.findByUsername(username, page, limit);
+    }
+
     public User getUserById(UUID id) {
         return userRepository.findById(id);
     }
