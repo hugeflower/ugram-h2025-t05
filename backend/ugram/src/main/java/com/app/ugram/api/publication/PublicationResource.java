@@ -46,6 +46,18 @@ public class PublicationResource {
         return ResponseEntity.ok(response);
     }
 
+    @GetMapping("/filtered")
+    public ResponseEntity<List<PublicationResponse>> getPublicationsByDescription(
+        @RequestParam(value = "description") String description,
+        @RequestParam(value = "page", defaultValue = "0") int page,
+        @RequestParam(value = "limit", defaultValue = "20") int limit
+    ) {
+        List<Publication> publications = service.getPublicationsByDescription(description, page, limit);
+        List<PublicationResponse> response = PublicationMapper.from(publications);
+
+        return ResponseEntity.ok(response);
+    }
+
     @GetMapping("/feed")
     public ResponseEntity<List<PublicationResponse>> getPublicationFeed(
         @RequestParam(value = "page", defaultValue = "0") int page,

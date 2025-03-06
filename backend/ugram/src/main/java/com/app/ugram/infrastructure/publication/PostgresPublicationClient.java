@@ -9,4 +9,6 @@ import java.util.List;
 @Repository
 public interface PostgresPublicationClient extends JpaRepository<PublicationModel, String> {
     List<PublicationModel> findByUserId(String userId, Pageable pageable);
+
+    List<PublicationModel> findByDescriptionContaining(String description, Pageable pageable);
 }
