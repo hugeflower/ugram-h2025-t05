@@ -56,6 +56,10 @@ public class PublicationService {
         return publicationRepository.findByDescription(description, page, limit);
     }
 
+    public List<Publication> getPublicationsByTag(String tagname, int page, int limit) {
+        return publicationRepository.findByTag(tagname, page, limit);
+    }
+
     public List<Publication> getPublicationFeed(int page, int limit) {
         return publicationRepository.findLatest(page, limit);
     }
