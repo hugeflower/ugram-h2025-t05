@@ -1,6 +1,6 @@
 import { useGetUsers } from "@/hooks/users/UseGetUsers.tsx";
 import { UsersList } from "@/components/users/UsersList.tsx";
-import { UserSearchBar } from "@/components/users/UserSearchBar.tsx";
+import { SearchBar } from "@/components/inputs/SearchBar.tsx";
 import { useInView } from "react-intersection-observer";
 import { LegacyRef, useEffect, useState } from "react";
 import { useGetUsersByUsername } from "@/hooks/users/UseGetUsersByUsername.tsx";
@@ -49,7 +49,7 @@ function Users() {
           <span className={"flex flex-col items-center"}>
             <h1 className={"pb-36 font-sans font-black text-5xl text-amber-50 drop-shadow"}>Users list</h1>
           </span>
-          <UserSearchBar searchResult={searchResult} onSearch={setSearchResult} validation={/@[a-z]+(.?)[a-z0-9]+$/} maxLength={30} />
+          <SearchBar searchResult={searchResult} onSearch={setSearchResult} validation={/@[a-z]+(.?)[a-z0-9]+$/} maxLength={30} />
           {searchResult != "" ? (
             <UsersList users={usersAll?.pages.flatMap((page) => page.data) ?? []} />
           ) : (

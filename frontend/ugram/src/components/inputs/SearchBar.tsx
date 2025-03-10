@@ -8,7 +8,7 @@ interface Props {
   maxLength: number;
 }
 
-function UserSearchBar(props: Props) {
+function SearchBar(props: Props) {
   const validationSchema: ZodString = z.string().regex(props.validation, "Invalid username format").max(props.maxLength);
   const [inputError, setInputError] = useState("");
 
@@ -54,4 +54,4 @@ function UserSearchBar(props: Props) {
   );
 }
 
-export { UserSearchBar };
+export { SearchBar };
