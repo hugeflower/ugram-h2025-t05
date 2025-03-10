@@ -15,7 +15,7 @@ function Users() {
     hasNextPage: hasNextPageSearch,
     isLoading: isLoadingSearchUsers,
     refetch: refetchSearch,
-  } = useGetUsersByUsername(searchResult, 0, 6);
+  } = useGetUsersByUsername(searchResult.substring(1), 0, 6);
 
   const { ref, inView } = useInView({
     rootMargin: "20px",
@@ -34,7 +34,6 @@ function Users() {
   }, [inView, hasNextPageAll, fetchNextPageAll, fetchNextPageSearch, hasNextPageSearch]);
 
   useEffect(() => {
-    console.log(searchResult);
     if (searchResult != "") {
       refetchSearch();
     } else {
@@ -50,7 +49,7 @@ function Users() {
           <span className={"flex flex-col items-center"}>
             <h1 className={"pb-36 font-sans font-black text-5xl text-amber-50 drop-shadow"}>Users list</h1>
           </span>
-          <UserSearchBar searchResult={searchResult} onSearch={setSearchResult} />
+          <UserSearchBar searchResult={searchResult} onSearch={setSearchResult} validation={/@[a-z]+(.?)[a-z0-9]+$/} maxLength={30} />
           {searchResult != "" ? (
             <UsersList users={usersAll?.pages.flatMap((page) => page.data) ?? []} />
           ) : (
