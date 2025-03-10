@@ -45,6 +45,18 @@ public class UserResource {
         return ResponseEntity.ok().body(response);
     }
 
+    @GetMapping("/searchByUsername")
+    public ResponseEntity<List<UserResponse>> getUsersByUserName(
+        @RequestParam(value = "username") String username,
+        @Nullable @RequestParam(value = "page", defaultValue = "0") int page,
+        @Nullable @RequestParam(value = "limit", defaultValue = "10") int limit) {
+
+        List<User> users = service.getAllUsersByUserame(username, page, limit);
+        List<UserResponse> response = UserMapper.from(users);
+
+        return ResponseEntity.ok().body(response);
+    }
+
     @PostMapping()
     public ResponseEntity<String> create(@RequestBody UserRequest request) {
         User user = UserBuilder.build(request);
