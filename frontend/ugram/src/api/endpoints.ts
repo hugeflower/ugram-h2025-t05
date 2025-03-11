@@ -4,6 +4,7 @@ const searchByUsername = "searchByUsername";
 const publications = "publications";
 const feed = "feed";
 const tag = "tag";
+const description = "description";
 const pictures = "pictures";
 
-export { host, users, publications, feed, pictures, searchByUsername, tag };
+export { host, users, publications, feed, pictures, searchByUsername, tag, description };
