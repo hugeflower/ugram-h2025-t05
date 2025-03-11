@@ -83,7 +83,7 @@ function Home() {
           <SearchBar
             searchResult={searchResult}
             onSearch={setSearchResult}
-            validation={/.*/}
+            validation={/^#?\w+$/}
             maxLength={30}
             placeholder="Search by keyword or #tag"
             errorMessage={"Only alphanumeric characters allowed."}
