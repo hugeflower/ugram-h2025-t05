@@ -38,27 +38,13 @@ public class AppServer {
     }
 
     private void injectInitialUsers() {
-        User user1 = User.createWithId(
-            UUID.fromString("e2894a7a-a125-4826-8902-0b3557c3326f"),
-            new UserName("nyxthara.veilkeeper"),
-            new Email("nyxthara@veilkeeper.com"),
-            new Name("veilkeeper"),
-            new Name("Nyxthara"),
-            new PhoneNumber("666-666-6666"),
-            new UTCDateTime(Instant.now()),
-            new Url("pictures/e2894a7a-a125-4826-8902-0b3557c3326f/profilePicture.jpg")
-        );
+        User user1 = User.createWithId(UUID.fromString("e2894a7a-a125-4826-8902-0b3557c3326f"), new UserName("nyxthara.veilkeeper"),
+            new Email("nyxthara@veilkeeper.com"), new Name("veilkeeper"), new Name("Nyxthara"), new PhoneNumber("666-666-6666"), new UTCDateTime(Instant.now()),
+            new Url("pictures/e2894a7a-a125-4826-8902-0b3557c3326f/profilePicture.jpg"));
 
-        User user2 = User.createWithId(
-            UUID.fromString("44902741-915a-4af0-a0e0-ffdd9b41a572"),
-            new UserName("carl.sanford"),
-            new Email("carl.sanford@silvertwilight.com"),
-            new Name("Sanford"),
-            new Name("Carl"),
-            new PhoneNumber("555-555-5555"),
-            new UTCDateTime(Instant.now()),
-            new Url("pictures/44902741-915a-4af0-a0e0-ffdd9b41a572/profilePicture.jpg")
-        );
+        User user2 = User.createWithId(UUID.fromString("44902741-915a-4af0-a0e0-ffdd9b41a572"), new UserName("carl.sanford"),
+            new Email("carl.sanford@silvertwilight.com"), new Name("Sanford"), new Name("Carl"), new PhoneNumber("555-555-5555"),
+            new UTCDateTime(Instant.now()), new Url("pictures/44902741-915a-4af0-a0e0-ffdd9b41a572/profilePicture.jpg"));
 
         userRepository.create(user1);
         userRepository.create(user2);
@@ -68,55 +54,27 @@ public class AppServer {
         UUID userId = UUID.fromString("e2894a7a-a125-4826-8902-0b3557c3326f");
         UUID mentionUserId = UUID.fromString("44902741-915a-4af0-a0e0-ffdd9b41a572");
         UserName mentionUserName = new UserName("nyxthara.veilkeeper");
-        UserName userName = new UserName("carl.sanford");
+        UserName username = new UserName("carl.sanford");
 
         UUID publicationId1 = UUID.fromString("24dcea56-d529-4e82-8dbb-fcac568a65cd");
-        Publication publication1 = Publication.createWithId(
-            publicationId1,
-            userId,
-            userName,
-            new Description("Look at this!"),
-            List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")),
-            new Url("pictures/" + userId + "/" + publicationId1 + ".jpg"),
-            List.of(Mention.createNew(mentionUserId, mentionUserName)),
-            new UTCDateTime(Instant.now())
-        );
+        Publication publication1 = Publication.createWithId(publicationId1, userId, username, new Description("Look at this!"),
+            List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")), new Url("pictures/" + userId + "/" + publicationId1 + ".jpg"),
+            List.of(Mention.createNew(mentionUserId, mentionUserName)), new UTCDateTime(Instant.now()));
 
         UUID publicationId2 = UUID.fromString("bd8884ed-34f4-49a6-9228-7b76843fe0ae");
-        Publication publication2 = Publication.createWithId(
-            publicationId2,
-            userId,
-            userName,
-            new Description("Look at this creature !"),
-            List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")),
-            new Url("pictures/" + userId + "/" + publicationId2 + ".jpg"),
-            List.of(Mention.createNew(mentionUserId, mentionUserName)),
-            new UTCDateTime(Instant.now())
-        );
+        Publication publication2 = Publication.createWithId(publicationId2, userId, username, new Description("Look at this creature !"),
+            List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")), new Url("pictures/" + userId + "/" + publicationId2 + ".jpg"),
+            List.of(Mention.createNew(mentionUserId, mentionUserName)), new UTCDateTime(Instant.now()));
 
         UUID publicationId3 = UUID.fromString("47bde2fb-de3d-4056-85e0-e3109d4a1203");
-        Publication publication3 = Publication.createWithId(
-            publicationId3,
-            userId,
-            userName,
-            new Description("Wow !"),
-            List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")),
-            new Url("pictures/" + userId + "/" + publicationId3 + ".jpg"),
-            List.of(Mention.createNew(mentionUserId, mentionUserName)),
-            new UTCDateTime(Instant.now())
-        );
+        Publication publication3 = Publication.createWithId(publicationId3, userId, username, new Description("Wow !"),
+            List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")), new Url("pictures/" + userId + "/" + publicationId3 + ".jpg"),
+            List.of(Mention.createNew(mentionUserId, mentionUserName)), new UTCDateTime(Instant.now()));
 
         UUID publicationId4 = UUID.fromString("bf128411-387d-44b5-810a-2e482d28f212");
-        Publication publication4 = Publication.createWithId(
-            publicationId4,
-            userId,
-            userName,
-            new Description("Look at this landscape !"),
-            List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")),
-            new Url("pictures/" + userId + "/" + publicationId4 + ".jpg"),
-            List.of(Mention.createNew(mentionUserId, mentionUserName)),
-            new UTCDateTime(Instant.now())
-        );
+        Publication publication4 = Publication.createWithId(publicationId4, userId, username, new Description("Look at this landscape !"),
+            List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")), new Url("pictures/" + userId + "/" + publicationId4 + ".jpg"),
+            List.of(Mention.createNew(mentionUserId, mentionUserName)), new UTCDateTime(Instant.now()));
 
         publicationRepository.create(publication1);
         publicationRepository.create(publication2);
@@ -131,52 +89,24 @@ public class AppServer {
         UserName userName = new UserName("nyxthara.veilkeeper");
 
         UUID publicationId1 = UUID.fromString("de8defaf-36f5-4df6-80a1-53d82f12540d");
-        Publication publication1 = Publication.createWithId(
-            publicationId1,
-            userId,
-            userName,
-            new Description("Look at this cute creature !"),
-            List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")),
-            new Url("pictures/" + userId + "/" + publicationId1 + ".jpg"),
-            List.of(Mention.createNew(mentionUserId, mentionUserName)),
-            new UTCDateTime(Instant.now())
-        );
+        Publication publication1 = Publication.createWithId(publicationId1, userId, userName, new Description("Look at this cute creature !"),
+            List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")), new Url("pictures/" + userId + "/" + publicationId1 + ".jpg"),
+            List.of(Mention.createNew(mentionUserId, mentionUserName)), new UTCDateTime(Instant.now()));
 
         UUID publicationId2 = UUID.fromString("7ffa8d2d-d512-49c1-b5d3-4e31f8c0d691");
-        Publication publication2 = Publication.createWithId(
-            publicationId2,
-            userId,
-            userName,
-            new Description("Look at this car !"),
-            List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")),
-            new Url("pictures/" + userId + "/" + publicationId2 + ".jpg"),
-            List.of(Mention.createNew(mentionUserId, mentionUserName)),
-            new UTCDateTime(Instant.now())
-        );
+        Publication publication2 = Publication.createWithId(publicationId2, userId, userName, new Description("Look at this car !"),
+            List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")), new Url("pictures/" + userId + "/" + publicationId2 + ".jpg"),
+            List.of(Mention.createNew(mentionUserId, mentionUserName)), new UTCDateTime(Instant.now()));
 
         UUID publicationId3 = UUID.fromString("9aa64f48-64b5-432d-aa8d-443a7a9bc1c7");
-        Publication publication3 = Publication.createWithId(
-            publicationId3,
-            userId,
-            userName,
-            new Description("Look at wow !"),
-            List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")),
-            new Url("pictures/" + userId + "/" + publicationId3 + ".jpg"),
-            List.of(Mention.createNew(mentionUserId, mentionUserName)),
-            new UTCDateTime(Instant.now())
-        );
+        Publication publication3 = Publication.createWithId(publicationId3, userId, userName, new Description("Look at wow !"),
+            List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")), new Url("pictures/" + userId + "/" + publicationId3 + ".jpg"),
+            List.of(Mention.createNew(mentionUserId, mentionUserName)), new UTCDateTime(Instant.now()));
 
         UUID publicationId4 = UUID.fromString("63d0e4a3-1dfc-4c51-9130-54ed14aa9033");
-        Publication publication4 = Publication.createWithId(
-            publicationId4,
-            userId,
-            userName,
-            new Description("Imagine !"),
-            List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")),
-            new Url("pictures/" + userId + "/" + publicationId4 + ".jpg"),
-            List.of(Mention.createNew(mentionUserId, mentionUserName)),
-            new UTCDateTime(Instant.now())
-        );
+        Publication publication4 = Publication.createWithId(publicationId4, userId, userName, new Description("Imagine !"),
+            List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")), new Url("pictures/" + userId + "/" + publicationId4 + ".jpg"),
+            List.of(Mention.createNew(mentionUserId, mentionUserName)), new UTCDateTime(Instant.now()));
 
         publicationRepository.create(publication1);
         publicationRepository.create(publication2);
