@@ -7,5 +7,6 @@ import org.springframework.stereotype.Repository;
 
 @Repository
 public interface PostgresUserClient extends JpaRepository<UserModel, String> {
-    Slice<UserModel> findByUserNameContaining(String username, Pageable pageable);
+
+    Slice<UserModel> findByUserNameContainingIgnoreCase(String username, Pageable pageable);
 }
