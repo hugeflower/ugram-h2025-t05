@@ -16,6 +16,7 @@ async function CreatePublication(publication: CreatePublicationInput, picture: F
   const response = await fetch(`${host}/${publications}`, {
     method: "POST",
     body: formDataPublication,
+    credentials: "include",
   });
   if (!response.ok) {
     throw new Error("An error occured while creating this publication");

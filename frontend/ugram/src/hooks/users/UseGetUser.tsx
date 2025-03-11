@@ -4,7 +4,10 @@ import { useQuery } from "@tanstack/react-query";
 import { getUserQueryKey } from "@/hooks/users/queryKeys.ts";
 
 async function fetchUser(userId: string): Promise<UserSchema> {
-  const response = await fetch(`${host}/${users}/${userId}`);
+  const response = await fetch(`${host}/${users}/${userId}`, {
+    method: "GET",
+    credentials: "include",
+  });
   if (!response.ok) {
     throw new Error("An error occurred while fetching user");
   }

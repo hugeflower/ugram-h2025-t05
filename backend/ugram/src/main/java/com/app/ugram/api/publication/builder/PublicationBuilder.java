@@ -8,20 +8,20 @@ import com.app.ugram.domain.publication.Description;
 import com.app.ugram.domain.publication.Publication;
 import com.app.ugram.domain.tag.Tag;
 import com.app.ugram.domain.time.UTCDateTime;
+import com.app.ugram.domain.user.UserName;
 
 import java.time.Instant;
 import java.util.List;
 import java.util.UUID;
 
 public class PublicationBuilder {
-    public static Publication build(PublicationRequest request) {
-        UUID userId = UUID.fromString("e2894a7a-a125-4826-8902-0b3557c3326f"); // nyxthara
+    public static Publication build(PublicationRequest request, UUID userId, UserName userName) {
         Description description = new Description(request.description());
         UTCDateTime creationDate = new UTCDateTime(Instant.now());
         List<Tag> tags = buildTags(request.tags());
         List<Mention> mentions = buildMentions(request.mentions());
 
-        return Publication.createNew(userId, description, tags, null, mentions, creationDate);
+        return Publication.createNew(userId, userName, description, tags, null, mentions, creationDate);
     }
 
     public static void updateFields(Publication publication, PublicationRequest request) {

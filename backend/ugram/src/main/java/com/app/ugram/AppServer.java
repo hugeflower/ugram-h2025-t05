@@ -68,11 +68,13 @@ public class AppServer {
         UUID userId = UUID.fromString("e2894a7a-a125-4826-8902-0b3557c3326f");
         UUID mentionUserId = UUID.fromString("44902741-915a-4af0-a0e0-ffdd9b41a572");
         UserName mentionUserName = new UserName("nyxthara.veilkeeper");
+        UserName userName = new UserName("carl.sanford");
 
         UUID publicationId1 = UUID.fromString("24dcea56-d529-4e82-8dbb-fcac568a65cd");
         Publication publication1 = Publication.createWithId(
             publicationId1,
             userId,
+            userName,
             new Description("Look at this!"),
             List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")),
             new Url("pictures/" + userId + "/" + publicationId1 + ".jpg"),
@@ -84,6 +86,7 @@ public class AppServer {
         Publication publication2 = Publication.createWithId(
             publicationId2,
             userId,
+            userName,
             new Description("Look at this creature !"),
             List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")),
             new Url("pictures/" + userId + "/" + publicationId2 + ".jpg"),
@@ -95,6 +98,7 @@ public class AppServer {
         Publication publication3 = Publication.createWithId(
             publicationId3,
             userId,
+            userName,
             new Description("Wow !"),
             List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")),
             new Url("pictures/" + userId + "/" + publicationId3 + ".jpg"),
@@ -106,6 +110,7 @@ public class AppServer {
         Publication publication4 = Publication.createWithId(
             publicationId4,
             userId,
+            userName,
             new Description("Look at this landscape !"),
             List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")),
             new Url("pictures/" + userId + "/" + publicationId4 + ".jpg"),
@@ -123,11 +128,13 @@ public class AppServer {
         UUID userId = UUID.fromString("44902741-915a-4af0-a0e0-ffdd9b41a572");
         UUID mentionUserId = UUID.fromString("e2894a7a-a125-4826-8902-0b3557c3326f");
         UserName mentionUserName = new UserName("carl.sanford");
+        UserName userName = new UserName("nyxthara.veilkeeper");
 
         UUID publicationId1 = UUID.fromString("de8defaf-36f5-4df6-80a1-53d82f12540d");
         Publication publication1 = Publication.createWithId(
             publicationId1,
             userId,
+            userName,
             new Description("Look at this cute creature !"),
             List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")),
             new Url("pictures/" + userId + "/" + publicationId1 + ".jpg"),
@@ -139,6 +146,7 @@ public class AppServer {
         Publication publication2 = Publication.createWithId(
             publicationId2,
             userId,
+            userName,
             new Description("Look at this car !"),
             List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")),
             new Url("pictures/" + userId + "/" + publicationId2 + ".jpg"),
@@ -150,6 +158,7 @@ public class AppServer {
         Publication publication3 = Publication.createWithId(
             publicationId3,
             userId,
+            userName,
             new Description("Look at wow !"),
             List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")),
             new Url("pictures/" + userId + "/" + publicationId3 + ".jpg"),
@@ -161,6 +170,7 @@ public class AppServer {
         Publication publication4 = Publication.createWithId(
             publicationId4,
             userId,
+            userName,
             new Description("Imagine !"),
             List.of(Tag.createNew("creature"), Tag.createNew("cute"), Tag.createNew("demonic")),
             new Url("pictures/" + userId + "/" + publicationId4 + ".jpg"),

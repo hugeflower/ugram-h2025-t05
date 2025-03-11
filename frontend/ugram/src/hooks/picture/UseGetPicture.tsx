@@ -3,7 +3,10 @@ import { useQuery } from "@tanstack/react-query";
 import { getPictureQueryKey } from "@/hooks/picture/queryKeys.ts";
 
 async function fetchPicture(pictureUrl: string) {
-  const response = await fetch(`${host}/${pictureUrl}`);
+  const response = await fetch(`${host}/${pictureUrl}`, {
+    method: "GET",
+    credentials: "include",
+  });
   if (!response.ok) {
     throw new Error("An error occurred while fetching publications");
   }
