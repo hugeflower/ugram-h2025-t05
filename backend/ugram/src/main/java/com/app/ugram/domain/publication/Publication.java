@@ -19,7 +19,8 @@ public class Publication {
     private List<Tag> tags;
     private List<Mention> mentions;
 
-    private Publication(UUID id, UUID userId, UserName userName, Description description, List<Tag> tags, Url pictureUrl, List<Mention> mentions, UTCDateTime creationDate) {
+    private Publication(UUID id, UUID userId, UserName userName, Description description,
+                        List<Tag> tags, Url pictureUrl, List<Mention> mentions, UTCDateTime creationDate) {
         this.id = id;
         this.userId = userId;
         this.userName = userName;
@@ -36,7 +37,8 @@ public class Publication {
         return new Publication(id, userId, userName, description, tags, pictureUrl, mentions, creationDate);
     }
 
-    public static Publication createWithId(UUID id, UUID userId, UserName userName, Description description, List<Tag> tags, Url pictureUrl, List<Mention> mentions,
+    public static Publication createWithId(UUID id, UUID userId, UserName userName, Description description,
+                                           List<Tag> tags, Url pictureUrl, List<Mention> mentions,
                                            UTCDateTime creationDate) {
         return new Publication(id, userId, userName, description, tags, pictureUrl, mentions, creationDate);
     }

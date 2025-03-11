@@ -10,8 +10,6 @@ import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseCookie;
 import org.springframework.security.core.Authentication;
-import org.springframework.security.oauth2.client.OAuth2AuthorizedClient;
-import org.springframework.security.oauth2.client.OAuth2AuthorizedClientService;
 import org.springframework.security.oauth2.client.authentication.OAuth2AuthenticationToken;
 import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.security.oauth2.core.user.OAuth2User;
@@ -25,13 +23,11 @@ public class OAuth2LoginSuccessHandler implements AuthenticationSuccessHandler {
 
     private final UserService userService;
     private final CookieFactory cookieFactory;
-    private final OAuth2AuthorizedClientService clientService;
 
     @Autowired
-    public OAuth2LoginSuccessHandler(UserService userService, CookieFactory cookieFactory, OAuth2AuthorizedClientService clientService) {
+    public OAuth2LoginSuccessHandler(UserService userService, CookieFactory cookieFactory) {
         this.userService = userService;
         this.cookieFactory = cookieFactory;
-        this.clientService = clientService;
     }
 
     @Override
