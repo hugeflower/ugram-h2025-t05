@@ -4,6 +4,8 @@ import com.app.ugram.domain.user.User;
 import com.app.ugram.domain.user.UserRepository;
 import com.app.ugram.domain.utils.Email;
 import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.security.core.context.SecurityContextHolder;
+import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.stereotype.Service;
 
 import java.util.List;
@@ -28,6 +30,12 @@ public class UserService {
 
     public User getUserByEmail(Email email) {
         return userRepository.findByEmail(email.toString());
+    }
+
+    public User getCurrentUser() {
+        Jwt jwt = (Jwt) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
+        String email = jwt.getClaim("email");
+        return userRepository.findByEmail(email);
     }
 
     public User getUserById(UUID id) {

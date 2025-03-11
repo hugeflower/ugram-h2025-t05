@@ -6,13 +6,10 @@ import com.app.ugram.api.publication.request.PublicationRequest;
 import com.app.ugram.api.publication.response.PublicationResponse;
 import com.app.ugram.domain.publication.Publication;
 import com.app.ugram.domain.user.User;
-import com.app.ugram.domain.utils.Email;
 import com.app.ugram.service.PublicationService;
 import com.app.ugram.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
-import org.springframework.security.core.context.SecurityContextHolder;
-import org.springframework.security.oauth2.jwt.Jwt;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -91,9 +88,7 @@ public class PublicationResource {
     @PostMapping()
     public ResponseEntity<String> createPublication(@RequestPart(name = "publicationPicture") MultipartFile publicationPicture,
                                                     @RequestPart PublicationRequest request) throws IOException {
-        Jwt jwt = (Jwt) SecurityContextHolder.getContext().getAuthentication().getPrincipal();
-        String email = jwt.getClaimAsString("email");
-        User currentUser = userService.getUserByEmail(new Email(email));
+        User currentUser = userService.getCurrentUser();
         Publication publication = PublicationBuilder.build(request, currentUser.getId(), currentUser.getUserName());
         service.create(publication, publicationPicture);
         URI location = URI.create(String.format("/publications/%s", publication.getId().toString()));

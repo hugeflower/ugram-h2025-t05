@@ -42,14 +42,18 @@ public class SecretsManagerService {
     }
 
     public String getDbUsername() {
-        return getSecretValue("username");
+        return getSecretDbValue("username");
     }
 
     public String getDbPassword() {
-        return getSecretValue("password");
+        return getSecretDbValue("password");
     }
 
-    private String getSecretValue(String key) {
+    public String getFrontendUrl() {
+        return getSecretValue("frontendUrl");
+    }
+
+    private String getSecretDbValue(String key) {
         SecretsManagerClient client = SecretsManagerClient.builder()
             .region(Region.of(region))
             .build();
@@ -57,6 +61,24 @@ public class SecretsManagerService {
         GetSecretValueRequest getSecretValueRequest = GetSecretValueRequest.builder()
             .secretId(databaseSecrets)
             .build();
+
+        GetSecretValueResponse getSecretValueResponse = client.getSecretValue(getSecretValueRequest);
+        String secretString = getSecretValueResponse.secretString();
+        try {
+            ObjectMapper objectMapper = new ObjectMapper();
+            JsonNode secretJson = objectMapper.readTree(secretString);
+            return secretJson.get(key).asText();
+        } catch (Exception e) {
+            throw new RuntimeException("Failed to retrieve secret: " + key, e);
+        }
+    }
+
+    private String getSecretValue(String key) {
+        SecretsManagerClient client = SecretsManagerClient.builder()
+            .region(Region.of(region))
+            .build();
+
+        GetSecretValueRequest getSecretValueRequest = GetSecretValueRequest.builder().build();
 
         GetSecretValueResponse getSecretValueResponse = client.getSecretValue(getSecretValueRequest);
         String secretString = getSecretValueResponse.secretString();

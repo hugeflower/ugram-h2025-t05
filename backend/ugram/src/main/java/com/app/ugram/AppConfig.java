@@ -35,4 +35,9 @@ public class AppConfig {
     public String datasourcePassword() {
         return secretsManagerService.getDbPassword();
     }
+
+    @Bean
+    public String frontendUrl() {
+        return secretsManagerService.getFrontendUrl();
+    }
 }

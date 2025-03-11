@@ -6,8 +6,8 @@ import org.springframework.stereotype.Component;
 @Component
 public class CookieFactory {
 
-    public ResponseCookie createAccessTokenCookie(String accessToken) {
-        return ResponseCookie.from("id_token", accessToken)
+    public ResponseCookie createIdTokenCookie(String idToken) {
+        return ResponseCookie.from("id_token", idToken)
             .httpOnly(true)
             .secure(true)
             .path("/")
