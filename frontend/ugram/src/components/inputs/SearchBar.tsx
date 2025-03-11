@@ -5,11 +5,16 @@ interface Props {
   searchResult: string;
   onSearch: (query: string) => void;
   validation: RegExp;
-  maxLength: number;
+  maxLength?: number;
+  placeholder?: string;
+  errorMessage?: string;
 }
 
 function SearchBar(props: Props) {
-  const validationSchema: ZodString = z.string().regex(props.validation, "Invalid username format").max(props.maxLength);
+  const validationSchema: ZodString = z
+    .string()
+    .regex(props.validation, props.errorMessage)
+    .max(props.maxLength ?? 30);
   const [inputError, setInputError] = useState("");
 
   function emitSearchParam(param: string) {
@@ -41,7 +46,7 @@ function SearchBar(props: Props) {
         </div>
         <input
           className="peer h-full w-full rounded-[7px] border border-amber-50 border-t-transparent bg-transparent px-3 py-2.5 !pr-9 font-sans text-sm font-normal text-amber-50 outline outline-0 transition-all placeholder-shown:border placeholder-shown:border-amber-50 placeholder-shown:border-t-amber-50 focus:border-2 focus:border-amber-50 focus:border-t-transparent focus:outline-0 disabled:border-0 disabled:bg-amber-50"
-          placeholder="Search for a username : @user.name"
+          placeholder={props.placeholder ?? "Type here..."}
           defaultValue={props.searchResult}
           onChange={(e) => emitSearchParam(e.target.value)}
         />

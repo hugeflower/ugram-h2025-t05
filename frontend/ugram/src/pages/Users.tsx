@@ -49,7 +49,14 @@ function Users() {
           <span className={"flex flex-col items-center"}>
             <h1 className={"pb-36 font-sans font-black text-5xl text-amber-50 drop-shadow"}>Users list</h1>
           </span>
-          <SearchBar searchResult={searchResult} onSearch={setSearchResult} validation={/@[a-z]+(.?)[a-z0-9]+$/} maxLength={30} />
+          <SearchBar
+            searchResult={searchResult}
+            onSearch={setSearchResult}
+            validation={/@[a-z]+(.?)[a-z0-9]+$/}
+            maxLength={30}
+            placeholder={"Search for a username : @user.name"}
+            errorMessage={"Invalid username format"}
+          />
           {searchResult != "" ? (
             <UsersList users={usersAll?.pages.flatMap((page) => page.data) ?? []} />
           ) : (

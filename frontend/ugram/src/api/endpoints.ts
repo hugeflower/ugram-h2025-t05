@@ -3,6 +3,7 @@ const users = "users";
 const searchByUsername = "searchByUsername";
 const publications = "publications";
 const feed = "feed";
+const tag = "tag";
 const pictures = "pictures";
 
-export { host, users, publications, feed, pictures, searchByUsername };
+export { host, users, publications, feed, pictures, searchByUsername, tag };
