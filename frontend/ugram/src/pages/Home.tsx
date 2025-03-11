@@ -4,7 +4,7 @@ import { LegacyRef, useEffect, useState } from "react";
 import { useInView } from "react-intersection-observer";
 import { SearchBar } from "@/components/inputs/SearchBar.tsx";
 import { useGetPublicationsByTag } from "@/hooks/publications/useGetPublicationsByTag.tsx";
-import {useGetPublicationsByDesc} from "@/hooks/publications/useGetPublicationsByDesc.tsx";
+import { useGetPublicationsByDesc } from "@/hooks/publications/useGetPublicationsByDesc.tsx";
 
 function Home() {
   const [searchResult, setSearchResult] = useState("");
