@@ -15,6 +15,7 @@ async function UpdatePublication({ body, publicationId }: Props): Promise<void> 
       "Content-Type": "application/json",
     },
     body: JSON.stringify(body),
+    credentials: "include",
   });
   if (!response.ok) {
     throw new Error("An error occured while creating this publication");

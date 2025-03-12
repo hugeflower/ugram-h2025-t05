@@ -39,6 +39,12 @@ public class PostgresUserRepository implements UserRepository {
     }
 
     @Override
+    public User findByEmail(String email) {
+        UserModel model = client.findByEmail(email);
+        return UserModelMapper.from(model);
+    }
+
+    @Override
     public User findById(UUID id) {
         Optional<UserModel> model = client.findById(id.toString());
         return model.map(UserModelMapper::from)
