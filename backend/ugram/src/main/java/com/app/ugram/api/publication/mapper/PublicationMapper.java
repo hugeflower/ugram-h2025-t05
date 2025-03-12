@@ -16,6 +16,7 @@ public class PublicationMapper {
         return new PublicationResponse(
             publication.getId().toString(),
             publication.getUserId().toString(),
+            publication.getUserName().toString(),
             publication.getDescription().toString(),
             publication.getPictureUrl().toString(),
             tags,

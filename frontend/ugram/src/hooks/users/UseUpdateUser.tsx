@@ -28,6 +28,7 @@ function useUpdateUser() {
         "Content-Type": "application/json",
       },
       body: JSON.stringify(body),
+      credentials: "include",
     });
     if (!response.ok) {
       throw new Error("An error occurred while updating the user");

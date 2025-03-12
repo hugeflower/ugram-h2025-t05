@@ -3,5 +3,7 @@ const users = "users";
 const publications = "publications";
 const feed = "feed";
 const pictures = "pictures";
+const login = "oauth2/authorization/google-client";
+const logout = "logout";
 
-export { host, users, publications, feed, pictures };
+export { host, users, publications, feed, pictures, login, logout };

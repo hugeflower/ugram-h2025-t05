@@ -8,6 +8,8 @@ public interface UserRepository {
 
     List<User> findByUsername(String username, int page, int limit);
 
+    User findByEmail(String email);
+
     User findById(UUID id);
 
     void create(User user);

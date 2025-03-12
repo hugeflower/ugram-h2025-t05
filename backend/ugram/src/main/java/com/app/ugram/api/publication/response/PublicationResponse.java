@@ -5,6 +5,7 @@ import java.util.List;
 public record PublicationResponse(
     String id,
     String userId,
+    String username,
     String description,
     String pictureUrl,
     List<TagResponse> tags,

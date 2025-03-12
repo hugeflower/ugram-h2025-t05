@@ -11,6 +11,10 @@ const routes = {
     path: "/users",
     name: "Users",
   },
+  login: {
+    path: "/login",
+    name: "Login",
+  },
 };
 
 export { routes };

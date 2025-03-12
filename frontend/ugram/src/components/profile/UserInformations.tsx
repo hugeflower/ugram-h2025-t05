@@ -3,6 +3,7 @@ import { UpdateUserInput, UserSchema } from "@/api/schemas/users/userSchema.ts";
 import { UModal } from "@/components/system/modal/UModal.tsx";
 import { UpdateUserForm } from "@/components/profile/UpdateUserForm.tsx";
 import { useUser } from "@/contexts/UserContext.tsx";
+import { useLogoutUser } from "@/hooks/users/UseLogoutUser.tsx";
 
 interface Props {
   user: UserSchema;
@@ -18,6 +19,13 @@ function UserInformations({ user }: Props) {
           phoneNumber: user.phoneNumber,
         }
       : ({} as UpdateUserInput);
+  }
+
+  const { mutate } = useLogoutUser();
+  function handleClick(event: React.MouseEvent<HTMLButtonElement>) {
+    event.preventDefault();
+    console.log("user clicked");
+    mutate();
   }
 
   return (
@@ -44,6 +52,11 @@ function UserInformations({ user }: Props) {
           <span className={"userInformation"}>
             <CalendarIcon className="userInformationIcons" />
             {user.registrationDate.split("T")[0]}
+          </span>
+        </li>
+        <li>
+          <span className={"userInformation"}>
+            <button onClick={handleClick}>{"Place holder logout"}</button>
           </span>
         </li>
       </ul>
