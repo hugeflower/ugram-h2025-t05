@@ -106,4 +106,11 @@ public class PublicationResource {
 
         return ResponseEntity.noContent().build();
     }
+
+    @DeleteMapping("/user/{userId}")
+    public ResponseEntity<Void> deletePublicationByUserId(@PathVariable UUID userId) {
+        service.deletePublicationByUserId(userId);
+
+        return ResponseEntity.noContent().build();
+    }
 }

@@ -3,6 +3,7 @@ import { UpdateUserInput, UserSchema } from "@/api/schemas/users/userSchema.ts";
 import { UModal } from "@/components/system/modal/UModal.tsx";
 import { UpdateUserForm } from "@/components/profile/UpdateUserForm.tsx";
 import { useUser } from "@/contexts/UserContext.tsx";
+import { UButton } from "@/components/system/UButton.tsx";
 
 interface Props {
   user: UserSchema;
@@ -45,6 +46,9 @@ function UserInformations({ user }: Props) {
             <CalendarIcon className="userInformationIcons" />
             {user.registrationDate.split("T")[0]}
           </span>
+        </li>
+        <li>
+          <UButton text={"Delete account"} size={"md"} className="mt-10 bg-transparent text-red-500 border-solid border-2 border-red-500 hover:bg-red-500 hover:text-white" />
         </li>
       </ul>
     </div>

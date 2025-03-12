@@ -53,6 +53,14 @@ public class PostgresPublicationRepository implements PublicationRepository {
         client.deleteById(id.toString());
     }
 
+    public void deleteByUserId(UUID userId) {
+        Pageable pageable = PageRequest.of(0, 10);
+        if (client.findByUserId(userId.toString(), pageable).isEmpty()) {
+            throw new PublicationNotFoundException(userId);
+        }
+        client.deleteById(userId.toString());
+    }
+
     @Override
     public List<Publication> findByUserId(UUID userId, int page, int limit) {
         Pageable pageable = PageRequest.of(page, limit, Sort.by("creationDate").descending());

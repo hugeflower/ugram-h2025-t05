@@ -47,6 +47,7 @@ public class PublicationService {
     public void deletePublicationById(UUID id) {
         publicationRepository.deleteById(id);
     }
+    public void deletePublicationByUserId(UUID userId) { publicationRepository.deleteByUserId(userId); }
 
     public List<Publication> getPublicationsByUserId(UUID userId, int page, int limit) {
         return publicationRepository.findByUserId(userId, page, limit);
@@ -63,4 +64,5 @@ public class PublicationService {
     public List<Publication> getPublicationFeed(int page, int limit) {
         return publicationRepository.findLatest(page, limit);
     }
+
 }
