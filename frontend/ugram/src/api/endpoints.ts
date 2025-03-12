@@ -9,15 +9,4 @@ const pictures = "pictures";
 const login = "oauth2/authorization/google-client";
 const logout = "logout";
 
-export {
-  host,
-  users,
-  publications,
-  feed,
-  pictures,
-  searchByUsername,
-  tag,
-  description,
-  login,
-  logout,
-};
+export { host, users, publications, feed, pictures, searchByUsername, tag, description, login, logout };

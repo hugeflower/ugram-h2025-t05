@@ -6,7 +6,10 @@ import { getUsersQueryKey } from "@/hooks/users/queryKeys.ts";
 async function fetchUsers(username: string, pageParam: number, limit: number): Promise<{ data: UserSchema[]; nextPage: number | null }> {
   const defaultPage = 0;
   const defaultLimit = 20;
-  const response = await fetch(`${host}/${users}/${searchByUsername}?username=${username}&page=${pageParam ?? defaultPage}&limit=${limit ?? defaultLimit}`);
+  const response = await fetch(`${host}/${users}/${searchByUsername}?username=${username}&page=${pageParam ?? defaultPage}&limit=${limit ?? defaultLimit}`, {
+    method: "GET",
+    credentials: "include",
+  });
   if (!response.ok) {
     throw new Error("An error occurred while fetching users by username");
   }
