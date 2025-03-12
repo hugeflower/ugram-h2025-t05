@@ -34,7 +34,7 @@ function Users() {
   }, [inView, hasNextPageAll, fetchNextPageAll, fetchNextPageSearch, hasNextPageSearch]);
 
   useEffect(() => {
-    if (searchResult != "") {
+    if (searchResult != "" && searchResult.length > 3) {
       refetchSearch();
     } else {
       refetchAll();
