@@ -23,13 +23,11 @@ public class OAuth2LoginSuccessHandler implements AuthenticationSuccessHandler {
 
     private final UserService userService;
     private final CookieFactory cookieFactory;
-    private final String frontendUrl;
 
     @Autowired
-    public OAuth2LoginSuccessHandler(UserService userService, CookieFactory cookieFactory, String frontendUrl) {
+    public OAuth2LoginSuccessHandler(UserService userService, CookieFactory cookieFactory) {
         this.userService = userService;
         this.cookieFactory = cookieFactory;
-        this.frontendUrl = frontendUrl;
     }
 
     @Override
@@ -52,6 +50,6 @@ public class OAuth2LoginSuccessHandler implements AuthenticationSuccessHandler {
         }
         ResponseCookie cookie = cookieFactory.createIdTokenCookie(idToken);
         response.addHeader("Set-Cookie", cookie.toString());
-        response.sendRedirect(frontendUrl + "/login?userAuthenticated=" + userId);
+        response.sendRedirect("http://localhost:5173" + "/login?userAuthenticated=" + userId);
     }
 }
