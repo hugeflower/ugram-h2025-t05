@@ -54,22 +54,34 @@ function Home() {
     }
   }, [inView, hasNextPageFeed, fetchNextPageFeed, hasNextPageTag, fetchNextPageTag, hasNextPageDesc, fetchNextPageDesc]);
 
+  function reloadTagSearch() {
+    refetchTag();
+    setIsRenderingTag(true);
+    setIsRenderingFeed(false);
+    setIsRenderingDesc(false);
+  }
+
+  function reloadDescSearch() {
+    refetchDesc();
+    setIsRenderingDesc(true);
+    setIsRenderingFeed(false);
+    setIsRenderingTag(false);
+  }
+
+  function reloadAll() {
+    refetchFeed();
+    setIsRenderingFeed(true);
+    setIsRenderingTag(false);
+    setIsRenderingDesc(false);
+  }
+
   useEffect(() => {
     if (searchResult.startsWith("#")) {
-      refetchTag();
-      setIsRenderingFeed(false);
-      setIsRenderingTag(true);
-      setIsRenderingDesc(false);
+      reloadTagSearch();
     } else if (searchResult) {
-      refetchDesc();
-      setIsRenderingFeed(false);
-      setIsRenderingTag(false);
-      setIsRenderingDesc(true);
+      reloadDescSearch();
     } else {
-      refetchFeed();
-      setIsRenderingFeed(true);
-      setIsRenderingTag(false);
-      setIsRenderingDesc(false);
+      reloadAll();
     }
   }, [searchResult, refetchTag, refetchDesc, refetchFeed]);
 

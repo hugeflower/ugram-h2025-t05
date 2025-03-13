@@ -15,7 +15,7 @@ async function fetchPublicationsByTag(tagName: string, pageParam: number, limit:
     const data = await response.json();
     return {
       data,
-      nextPage: data.length < limit ? null : pageParam + 1, // If we get less than `limit`, there are no more pages
+      nextPage: data.length < limit ? null : pageParam + 1,
     };
   } catch {
     throw new Error("Failed to parse publication data");

@@ -17,7 +17,7 @@ async function fetchUsers(username: string, pageParam: number, limit: number): P
     const data = await response.json();
     return {
       data,
-      nextPage: data.length < limit ? null : pageParam + 1, // If we get less than `limit`, there are no more pages
+      nextPage: data.length < limit ? null : pageParam + 1,
     };
   } catch {
     throw new Error("Failed to parse users data");

@@ -13,7 +13,7 @@ const CreateMentionSchema = z.object({
     .max(30, "Username cannot exceed 30 characters")
     .optional()
     .refine((value) => {
-      return /^[a-z0-9]+\.[a-z0-9]+$/.test(<string>value);
+      return /^[a-z][a-zA-Z0-9._-]+$/.test(<string>value);
     }, "Username can only contain alphanumerical characters (ex.: sebastian.shaw"),
 });
 

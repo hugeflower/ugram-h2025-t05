@@ -52,7 +52,7 @@ function Users() {
           <SearchBar
             searchResult={searchResult}
             onSearch={setSearchResult}
-            validation={/@+[a-z][a-zA-Z0-9._-]+$/}
+            validation={/@[a-z][a-zA-Z0-9._-]+$/}
             maxLength={30}
             placeholder={"Search for a username : @user.name"}
             errorMessage={"Invalid username format"}
