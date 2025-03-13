@@ -6,10 +6,14 @@ import { resolve } from "path";
 
 // https://vite.dev/config/
 export default defineConfig({
-  plugins: [react(), tailwindcss(), sentryVitePlugin({
-    org: "ugram-ct",
-    project: "javascript-react"
-  })],
+  plugins: [
+    react(),
+    tailwindcss(),
+    sentryVitePlugin({
+      org: "ugram-ct",
+      project: "javascript-react",
+    }),
+  ],
 
   resolve: {
     alias: {
@@ -18,6 +22,6 @@ export default defineConfig({
   },
 
   build: {
-    sourcemap: true
-  }
+    sourcemap: true,
+  },
 });
