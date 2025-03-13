@@ -1,9 +1,4 @@
-import {
-  AtSymbolIcon,
-  CalendarIcon,
-  PencilSquareIcon,
-  PhoneIcon,
-} from "@heroicons/react/24/outline";
+import { AtSymbolIcon, CalendarIcon, PencilSquareIcon, PhoneIcon } from "@heroicons/react/24/outline";
 import { UpdateUserInput, UserSchema } from "@/api/schemas/users/userSchema.ts";
 import { UModal } from "@/components/system/modal/UModal.tsx";
 import { UpdateUserForm } from "@/components/profile/UpdateUserForm.tsx";
@@ -28,21 +23,14 @@ function UserInformations({ user }: Props) {
   }
 
   const { mutate } = useLogoutUser();
-  function handleClick(event: React.MouseEvent<HTMLButtonElement>) {
-    event.preventDefault();
-    console.log("user clicked");
+  function handleLogout() {
     mutate();
   }
 
   return (
     <div className={"flex-col"}>
       {user.id === useUser().userId && (
-        <UModal
-          icon={
-            <PencilSquareIcon className="userInformationIcons cursor-pointer" />
-          }
-          title={"Profile information"}
-        >
+        <UModal icon={<PencilSquareIcon className="userInformationIcons cursor-pointer" />} title={"Profile information"}>
           <UpdateUserForm defaultValues={defaultValues()} />
         </UModal>
       )}
@@ -66,14 +54,10 @@ function UserInformations({ user }: Props) {
           </span>
         </li>
         <li>
-          <UButton
-            text={"Delete account"}
-            size={"md"}
-            className="mt-10 bg-transparent text-red-500 border-solid border-2 border-red-500 hover:bg-red-500 hover:text-white"
-          />
-          <span className={"userInformation"}>
-            <button onClick={handleClick}>{"Place holder logout"}</button>
-          </span>
+          <div className={"flex gap-5"}>
+            <UButton text={"Disconnect"} size={"md"} onClick={handleLogout} className="mt-10" />
+            <UButton text={"Delete account"} size={"md"} className="mt-10 bg-transparent text-red-500 border-solid hover:text-white" />
+          </div>
         </li>
       </ul>
     </div>
