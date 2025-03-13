@@ -5,7 +5,9 @@ import com.app.ugram.api.publication.mapper.PublicationMapper;
 import com.app.ugram.api.publication.request.PublicationRequest;
 import com.app.ugram.api.publication.response.PublicationResponse;
 import com.app.ugram.domain.publication.Publication;
+import com.app.ugram.domain.user.User;
 import com.app.ugram.service.PublicationService;
+import com.app.ugram.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -20,10 +22,12 @@ import java.util.UUID;
 @RequestMapping("/publications")
 public class PublicationResource {
     private final PublicationService service;
+    private final UserService userService;
 
     @Autowired
-    public PublicationResource(PublicationService service) {
+    public PublicationResource(PublicationService service, UserService userService) {
         this.service = service;
+        this.userService = userService;
     }
 
     @GetMapping("/{id}")
@@ -84,7 +88,8 @@ public class PublicationResource {
     @PostMapping()
     public ResponseEntity<String> createPublication(@RequestPart(name = "publicationPicture") MultipartFile publicationPicture,
                                                     @RequestPart PublicationRequest request) throws IOException {
-        Publication publication = PublicationBuilder.build(request);
+        User currentUser = userService.getCurrentUser();
+        Publication publication = PublicationBuilder.build(request, currentUser.getId(), currentUser.getUserName());
         service.create(publication, publicationPicture);
         URI location = URI.create(String.format("/publications/%s", publication.getId().toString()));
 

@@ -5,6 +5,7 @@ import { z } from "zod";
 type PublicationSchema = {
   id: string;
   userId: string;
+  username: string;
   description: string;
   pictureUrl: string;
   tags: TagSchema[];

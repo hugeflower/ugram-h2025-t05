@@ -4,7 +4,10 @@ import { getPublicationsQueryKey } from "@/hooks/publications/queryKeys.ts";
 import { PublicationSchema } from "@/api/schemas/publications/publicationSchema.ts";
 
 async function fetchPublications(pageParam: number, limit: number): Promise<{ data: PublicationSchema[]; nextPage: number | null }> {
-  const response = await fetch(`${host}/${publications}/${feed}?page=${pageParam}&limit=${limit}`);
+  const response = await fetch(`${host}/${publications}/${feed}?page=${pageParam}&limit=${limit}`, {
+    method: "GET",
+    credentials: "include",
+  });
   if (!response.ok) {
     throw new Error("An error occurred while fetching publications");
   }

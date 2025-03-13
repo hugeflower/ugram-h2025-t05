@@ -12,6 +12,7 @@ public class PublicationModel {
     @Id
     private String id;
     private String userId;
+    private String username;
     private String description;
     private String pictureUrl;
     private String creationDate;
@@ -21,10 +22,11 @@ public class PublicationModel {
     @OneToMany(mappedBy = "publication", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     private List<TagModel> tags;
 
-    public PublicationModel(String id, String userId, String description, String pictureUrl, String creationDate, List<TagModel> tags,
+    public PublicationModel(String id, String userId, String username, String description, String pictureUrl, String creationDate, List<TagModel> tags,
                             List<MentionModel> mentions) {
         this.id = id;
         this.userId = userId;
+        this.username = username;
         this.description = description;
         this.pictureUrl = pictureUrl;
         this.creationDate = creationDate;
@@ -41,6 +43,10 @@ public class PublicationModel {
 
     public String getUserId() {
         return userId;
+    }
+
+    public String getUsername() {
+        return username;
     }
 
     public String getDescription() {

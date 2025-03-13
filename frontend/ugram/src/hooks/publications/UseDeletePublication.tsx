@@ -19,6 +19,7 @@ function useDeletePublication() {
   async function deletePublication(publicationId: string): Promise<void> {
     const response = await fetch(`${host}/${publications}/${publicationId ?? ""}`, {
       method: "DELETE",
+      credentials: "include",
     });
     if (!response.ok) {
       throw new Error("An error occurred while deleting the publication");

@@ -34,7 +34,7 @@ function Publication(props: Props) {
           <img src={pictureData} alt={props.publication.description} className={"rounded-3xl w-full h-full object-cover"} />
         </div>
         <div className={"flex justify-between text-amber-50 font-[Roboto] font-normal text-xs p-1"}>
-          <span>Carson Sinclair</span>
+          <span>{props.publication.username}</span>
           <span>{props.publication.creationDate.split("T")[0]}</span>
         </div>
         <div className={"pl-1 text-amber-50 font-[Roboto] font-normal text-md "}>{props.publication.description}</div>

@@ -5,6 +5,7 @@ import com.app.ugram.domain.publication.Description;
 import com.app.ugram.domain.publication.Publication;
 import com.app.ugram.domain.tag.Tag;
 import com.app.ugram.domain.time.UTCDateTime;
+import com.app.ugram.domain.user.UserName;
 import com.app.ugram.domain.utils.Url;
 import com.app.ugram.infrastructure.mention.MentionModel;
 import com.app.ugram.infrastructure.mention.MentionModelMapper;
@@ -20,6 +21,7 @@ public class PublicationModelMapper {
         PublicationModel publicationModel = new PublicationModel(
             publication.getId().toString(),
             publication.getUserId().toString(),
+            publication.getUserName().toString(),
             publication.getDescription().toString(),
             publication.getPictureUrl().toString(),
             publication.getCreationDate().toString(),
@@ -42,6 +44,7 @@ public class PublicationModelMapper {
     public static Publication from(PublicationModel model) {
         UUID id = UUID.fromString(model.getId());
         UUID userId = UUID.fromString(model.getUserId());
+        UserName userName = new UserName(model.getUsername());
         Description description = new Description(model.getDescription());
         Url pictureUrl = new Url(model.getPictureUrl());
         UTCDateTime creationDate = new UTCDateTime(Instant.parse(model.getCreationDate()));
@@ -51,6 +54,7 @@ public class PublicationModelMapper {
         return Publication.createWithId(
             id,
             userId,
+            userName,
             description,
             tags,
             pictureUrl,
