@@ -10,12 +10,14 @@ function UAvatar(props: Props) {
   return (
     <>
       <Avatar
-        src={props.user.profilePictureUrl ? props.user.profilePictureUrl : "https://docs.material-tailwind.com/img/face-2.jpg"}
-        alt="https://docs.material-tailwind.com/img/face-2.jpg"
+        src={props.user.profilePictureUrl}
         size={props.size ? props.size : "xxl"}
         variant="rounded"
         withBorder={true}
         color="purple"
+        onError={(e) => {
+          e.currentTarget.src = "https://docs.material-tailwind.com/img/face-2.jpg";
+        }}
       />
     </>
   );
