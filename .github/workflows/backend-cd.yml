@@ -24,6 +24,10 @@ jobs:
         run: mvn clean package
         working-directory: backend/ugram
 
+      - name: Run Flyway Migrations
+        run: mvn flyway:migrate -Dflyway.url=${{ secrets.AWS_POSTGRES_DATABASE_URL }} -Dflyway.user=${{ secrets.AWS_DATABASE_USER }} -Dflyway.password=${{ secrets.AWS_DATABASE_PASSWORD }}
+        working-directory: backend/ugram
+
       - name: Zip the build artifacts
         run: zip -j -r app.zip backend/ugram/target/*.jar
 
