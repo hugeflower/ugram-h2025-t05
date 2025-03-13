@@ -28,7 +28,7 @@ function useCreatePublication() {
   return useMutation({
     mutationFn: ({ body, picture }: { body: CreatePublicationInput; picture: File }) => CreatePublication(body, picture),
     onError: (error) => {
-      console.log("do something with the error", error); // alert success
+      throw new Error("do something with the error : " + error);
     },
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [getPublicationsQueryKey] });
