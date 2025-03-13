@@ -22,8 +22,8 @@ function UModal(props: Props) {
         <div className={props.className}>
           <span onClick={switchModal}>{props.icon}</span>
           <Dialog size="sm" handler={switchModal} open={isModalOpen} className={"backdrop-blur bg-transparent"}>
-            <Card className="mx-auto w-full">
-              <CardBody className="flex flex-col">
+            <Card className="mx-auto w-full max-h-[90vh] overflow-hidden">
+              <CardBody className="flex flex-col overflow-y-scroll">
                 <UModalHeader title={props.title ?? ""} />
                 {props.children}
               </CardBody>
