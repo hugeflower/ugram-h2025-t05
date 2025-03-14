@@ -9,6 +9,7 @@ import com.app.ugram.domain.publication.Publication;
 import com.app.ugram.domain.tag.Tag;
 import com.app.ugram.domain.time.UTCDateTime;
 import com.app.ugram.domain.user.UserName;
+import com.app.ugram.domain.utils.Url;
 
 import java.time.Instant;
 import java.util.List;
@@ -21,7 +22,7 @@ public class PublicationBuilder {
         List<Tag> tags = buildTags(request.tags());
         List<Mention> mentions = buildMentions(request.mentions());
 
-        return Publication.createNew(userId, userName, description, tags, null, mentions, creationDate);
+        return Publication.createNew(userId, userName, description, tags, new Url(""), mentions, creationDate);
     }
 
     public static void updateFields(Publication publication, PublicationRequest request) {
