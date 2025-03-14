@@ -21,5 +21,6 @@ public class AppServer {
         // clears old database data
         appServer.publicationRepository.deleteAll();
         appServer.userRepository.deleteAll();
+        System.out.println(" @@@@@@@@@@@@@@@@@@@@@@@@@@@ Server started");
     }
 }
