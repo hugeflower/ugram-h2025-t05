@@ -63,9 +63,13 @@ function UserInformations({ user }: Props) {
         {user.id === useUser().userId && (
           <li>
             <div className={"flex gap-5"}>
-              <div onClick={deleteAllPost}>delete all post</div>
               <UButton text={"Disconnect"} size={"md"} onClick={handleLogout} className="mt-10" />
-              <UButton text={"Delete account"} size={"md"} className="mt-10 bg-transparent text-red-500 border-solid hover:text-white" onClick={deleteAccount} />
+              <UButton
+                text={"Delete account"}
+                size={"md"}
+                className="mt-10 bg-transparent text-red-500 border-solid hover:text-white"
+                onClick={deleteAccount}
+              />
             </div>
           </li>
         )}
