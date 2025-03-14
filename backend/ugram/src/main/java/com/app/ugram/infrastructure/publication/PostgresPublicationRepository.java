@@ -58,7 +58,7 @@ public class PostgresPublicationRepository implements PublicationRepository {
         if (client.findByUserId(userId.toString(), pageable).isEmpty()) {
             throw new PublicationNotFoundException(userId);
         }
-        client.deleteById(userId.toString());
+        client.deleteByUserId(userId.toString());
     }
 
     @Override

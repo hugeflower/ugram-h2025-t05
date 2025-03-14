@@ -5,6 +5,7 @@ import { UpdateUserForm } from "@/components/profile/UpdateUserForm.tsx";
 import { useUser } from "@/contexts/UserContext.tsx";
 import { UButton } from "@/components/system/UButton.tsx";
 import { useLogoutUser } from "@/hooks/users/UseLogoutUser.tsx";
+import { useDeletePublicationsByUser } from "@/hooks/publications/UseDeletePublicationsByUser.tsx";
 
 interface Props {
   user: UserSchema;
@@ -23,8 +24,13 @@ function UserInformations({ user }: Props) {
   }
 
   const { mutate } = useLogoutUser();
+  const { mutate: deletePublications } = useDeletePublicationsByUser();
   function handleLogout() {
     mutate();
+  }
+
+  function deleteAccount() {
+    deletePublications();
   }
 
   return (
@@ -53,12 +59,16 @@ function UserInformations({ user }: Props) {
             {user.registrationDate.split("T")[0]}
           </span>
         </li>
-        <li>
-          <div className={"flex gap-5"}>
-            <UButton text={"Disconnect"} size={"md"} onClick={handleLogout} className="mt-10" />
-            <UButton text={"Delete account"} size={"md"} className="mt-10 bg-transparent text-red-500 border-solid hover:text-white" />
-          </div>
-        </li>
+
+        {user.id === useUser().userId && (
+          <li>
+            <div className={"flex gap-5"}>
+              <div onClick={deleteAllPost}>delete all post</div>
+              <UButton text={"Disconnect"} size={"md"} onClick={handleLogout} className="mt-10" />
+              <UButton text={"Delete account"} size={"md"} className="mt-10 bg-transparent text-red-500 border-solid hover:text-white" onClick={deleteAccount} />
+            </div>
+          </li>
+        )}
       </ul>
     </div>
   );

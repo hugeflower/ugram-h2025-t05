@@ -15,4 +15,6 @@ public interface UserRepository {
     void create(User user);
 
     void update(User user);
+
+    void delete(UUID userId);
 }

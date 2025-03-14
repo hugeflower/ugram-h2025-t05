@@ -39,14 +39,15 @@ public class PublicationService {
     }
 
     @Transactional
-
     public void updatePublication(Publication publication) {
         publicationRepository.update(publication);
     }
 
+    @Transactional
     public void deletePublicationById(UUID id) {
         publicationRepository.deleteById(id);
     }
+    @Transactional
     public void deletePublicationByUserId(UUID userId) { publicationRepository.deleteByUserId(userId); }
 
     public List<Publication> getPublicationsByUserId(UUID userId, int page, int limit) {

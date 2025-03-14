@@ -61,4 +61,9 @@ public class PostgresUserRepository implements UserRepository {
         UserModel model = UserModelMapper.from(user);
         client.save(model);
     }
+
+    @Override
+    public void delete(UUID id) {
+        client.deleteById(id.toString());
+    }
 }

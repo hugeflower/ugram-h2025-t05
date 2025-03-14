@@ -49,4 +49,8 @@ public class UserService {
     public void updateUser(User user) {
         userRepository.update(user);
     }
+
+    public void deleteUser(UUID userId) {
+        userRepository.delete(userId);
+    }
 }

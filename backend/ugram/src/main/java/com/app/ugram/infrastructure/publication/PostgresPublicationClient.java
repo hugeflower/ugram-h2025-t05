@@ -13,4 +13,6 @@ public interface PostgresPublicationClient extends JpaRepository<PublicationMode
     List<PublicationModel> findByDescriptionContaining(String description, Pageable pageable);
 
     List<PublicationModel> findByTagsName(String tagsName, Pageable pageable);
+
+    void deleteByUserId(String string);
 }
