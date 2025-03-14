@@ -50,6 +50,6 @@ public class OAuth2LoginSuccessHandler implements AuthenticationSuccessHandler {
         }
         ResponseCookie cookie = cookieFactory.createIdTokenCookie(idToken);
         response.addHeader("Set-Cookie", cookie.toString());
-        response.sendRedirect("http://localhost:5173" + "/login?userAuthenticated=" + userId);
+        response.sendRedirect("http://ugram05-frontend.s3-website.ca-central-1.amazonaws.com" + "/login?userAuthenticated=" + userId);
     }
 }
