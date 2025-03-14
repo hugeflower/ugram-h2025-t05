@@ -90,7 +90,8 @@ public class PublicationResource {
                                                     @RequestPart PublicationRequest request) throws IOException {
         User currentUser = userService.getCurrentUser();
         Publication publication = PublicationBuilder.build(request, currentUser.getId(), currentUser.getUserName());
-        service.create(publication, publicationPicture);
+//        service.create(publication, publicationPicture);
+        service.create(publication);
         URI location = URI.create(String.format("/publications/%s", publication.getId().toString()));
 
         return ResponseEntity.created(location).build();
