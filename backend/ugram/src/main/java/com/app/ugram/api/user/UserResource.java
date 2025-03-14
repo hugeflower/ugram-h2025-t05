@@ -77,7 +77,7 @@ public class UserResource {
         return ResponseEntity.noContent().build();
     }
 
-    @DeleteMapping("/delete")
+    @DeleteMapping()
     public ResponseEntity<Void> delete() {
         User currentUser = service.getCurrentUser();
         service.deleteUser(currentUser.getId());
