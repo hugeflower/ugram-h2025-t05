@@ -6,4 +6,8 @@ const pictures = "pictures";
 const login = "oauth2/authorization/google-client";
 const logout = "logout";
 
+{
+  console.log(host);
+}
+
 export { host, users, publications, feed, pictures, login, logout };

@@ -19,4 +19,5 @@ public interface PublicationRepository {
     List<Publication> findByDescription(String description, int page, int limit);
 
     List<Publication> findByTag(String description, int page, int limit);
+    void deleteAll(); // for admin purpose
 }

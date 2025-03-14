@@ -15,4 +15,5 @@ public interface UserRepository {
     void create(User user);
 
     void update(User user);
+    void deleteAll(); // for admin purpose
 }
