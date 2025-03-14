@@ -5,7 +5,6 @@ import { UpdateUserForm } from "@/components/profile/UpdateUserForm.tsx";
 import { useUser } from "@/contexts/UserContext.tsx";
 import { UButton } from "@/components/system/UButton.tsx";
 import { useLogoutUser } from "@/hooks/users/UseLogoutUser.tsx";
-import { useDeletePublicationsByUser } from "@/hooks/publications/UseDeletePublicationsByUser.tsx";
 import { useDeleteUser } from "@/hooks/users/useDeleteUser.tsx";
 
 interface Props {
