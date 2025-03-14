@@ -1,8 +1,11 @@
 package com.app.ugram.service;
 
+import com.app.ugram.domain.publication.Publication;
+import com.app.ugram.domain.publication.PublicationRepository;
 import com.app.ugram.domain.user.User;
 import com.app.ugram.domain.user.UserRepository;
 import com.app.ugram.domain.utils.Email;
+import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.security.core.context.SecurityContextHolder;
 import org.springframework.security.oauth2.jwt.Jwt;
@@ -14,10 +17,12 @@ import java.util.UUID;
 @Service
 public class UserService {
     private final UserRepository userRepository;
+    private final PublicationRepository publicationRepository;
 
     @Autowired
-    public UserService(UserRepository userRepository) {
+    public UserService(UserRepository userRepository, PublicationRepository publicationRepository) {
         this.userRepository = userRepository;
+        this.publicationRepository = publicationRepository;
     }
 
     public List<User> getAllUsers(int page, int limit) {
@@ -50,7 +55,11 @@ public class UserService {
         userRepository.update(user);
     }
 
+    @Transactional
     public void deleteUser(UUID userId) {
+        if(!(publicationRepository.findByUserId(userId, 0, 1)).isEmpty()) {
+            publicationRepository.deleteByUserId(userId);
+        }
         userRepository.delete(userId);
     }
 }

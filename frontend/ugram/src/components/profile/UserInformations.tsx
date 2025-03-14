@@ -6,7 +6,7 @@ import { useUser } from "@/contexts/UserContext.tsx";
 import { UButton } from "@/components/system/UButton.tsx";
 import { useLogoutUser } from "@/hooks/users/UseLogoutUser.tsx";
 import { useDeletePublicationsByUser } from "@/hooks/publications/UseDeletePublicationsByUser.tsx";
-import {useDeleteUser} from "@/hooks/users/useDeleteUser.tsx";
+import { useDeleteUser } from "@/hooks/users/useDeleteUser.tsx";
 
 interface Props {
   user: UserSchema;
@@ -25,7 +25,6 @@ function UserInformations({ user }: Props) {
   }
 
   const { mutate } = useLogoutUser();
-  const { mutateAsync: deletePublications } = useDeletePublicationsByUser();
   const { mutateAsync: deleteUser } = useDeleteUser();
   function handleLogout() {
     mutate();
@@ -33,7 +32,6 @@ function UserInformations({ user }: Props) {
 
   async function deleteAccount() {
     try {
-      await deletePublications();
       await deleteUser();
     } catch (e) {
       console.error("Failed to delete account:", e);
