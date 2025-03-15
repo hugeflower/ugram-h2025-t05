@@ -1,6 +1,5 @@
 package com.app.ugram.service;
 
-import com.app.ugram.domain.publication.Publication;
 import com.app.ugram.domain.publication.PublicationRepository;
 import com.app.ugram.domain.user.User;
 import com.app.ugram.domain.user.UserRepository;
@@ -57,7 +56,7 @@ public class UserService {
 
     @Transactional
     public void deleteUser(UUID userId) {
-        if(!(publicationRepository.findByUserId(userId, 0, 1)).isEmpty()) {
+        if (!(publicationRepository.findByUserId(userId, 0, 1)).isEmpty()) {
             publicationRepository.deleteByUserId(userId);
         }
         userRepository.delete(userId);
