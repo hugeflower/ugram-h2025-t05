@@ -12,5 +12,6 @@ public interface PostgresPublicationClient extends JpaRepository<PublicationMode
 
     List<PublicationModel> findByDescriptionContainingIgnoreCase(String description, Pageable pageable);
 
+    void deleteByUserId(String string);
     List<PublicationModel> findByTagsNameIgnoreCase(String tagname, Pageable pageable);
 }

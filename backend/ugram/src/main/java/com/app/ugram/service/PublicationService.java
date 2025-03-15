@@ -40,13 +40,17 @@ public class PublicationService {
     }
 
     @Transactional
-
     public void updatePublication(Publication publication) {
         publicationRepository.update(publication);
     }
 
+    @Transactional
     public void deletePublicationById(UUID id) {
         publicationRepository.deleteById(id);
+    }
+    @Transactional
+    public void deletePublicationsByUserId(UUID userId) {
+        publicationRepository.deleteByUserId(userId);
     }
 
     public List<Publication> getPublicationsByUserId(UUID userId, int page, int limit) {
@@ -64,4 +68,5 @@ public class PublicationService {
     public List<Publication> getPublicationFeed(int page, int limit) {
         return publicationRepository.findLatest(page, limit);
     }
+
 }

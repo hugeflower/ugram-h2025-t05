@@ -3,7 +3,9 @@ import { UpdateUserInput, UserSchema } from "@/api/schemas/users/userSchema.ts";
 import { UModal } from "@/components/system/modal/UModal.tsx";
 import { UpdateUserForm } from "@/components/profile/UpdateUserForm.tsx";
 import { useUser } from "@/contexts/UserContext.tsx";
+import { UButton } from "@/components/system/UButton.tsx";
 import { useLogoutUser } from "@/hooks/users/UseLogoutUser.tsx";
+import { UserDeleteConfirmation } from "@/components/profile/UserDeleteConfirmation.tsx";
 
 interface Props {
   user: UserSchema;
@@ -22,45 +24,49 @@ function UserInformations({ user }: Props) {
   }
 
   const { mutate } = useLogoutUser();
-  function handleClick(event: React.MouseEvent<HTMLButtonElement>) {
-    event.preventDefault();
-    console.log("user clicked");
+  function handleLogout() {
     mutate();
   }
 
   return (
-    <div className={"flex-col"}>
-      {user.id === useUser().userId && (
-        <UModal icon={<PencilSquareIcon className="userInformationIcons cursor-pointer" />} title={"Profile information"}>
-          <UpdateUserForm defaultValues={defaultValues()} />
-        </UModal>
-      )}
-      <ul>
-        <li>
-          <span className={"userInformation"}>
-            <AtSymbolIcon className="userInformationIcons" />
-            {user.email}
-          </span>
-        </li>
-        <li>
-          <span className={"userInformation"}>
-            <PhoneIcon className="userInformationIcons" />
-            {user.phoneNumber}
-          </span>
-        </li>
-        <li>
-          <span className={"userInformation"}>
-            <CalendarIcon className="userInformationIcons" />
-            {user.registrationDate.split("T")[0]}
-          </span>
-        </li>
-        <li>
-          <span className={"userInformation"}>
-            <button onClick={handleClick}>{"Place holder logout"}</button>
-          </span>
-        </li>
-      </ul>
-    </div>
+    <>
+      <div className={"flex-col"}>
+        {user.id === useUser().userId && (
+          <UModal icon={<PencilSquareIcon className="userInformationIcons cursor-pointer" />} title={"Profile information"}>
+            <UpdateUserForm defaultValues={defaultValues()} />
+          </UModal>
+        )}
+        <ul>
+          <li>
+            <span className={"userInformation"}>
+              <AtSymbolIcon className="userInformationIcons" />
+              {user.email}
+            </span>
+          </li>
+          <li>
+            <span className={"userInformation"}>
+              <PhoneIcon className="userInformationIcons" />
+              {user.phoneNumber}
+            </span>
+          </li>
+          <li>
+            <span className={"userInformation"}>
+              <CalendarIcon className="userInformationIcons" />
+              {user.registrationDate.split("T")[0]}
+            </span>
+          </li>
+
+          {user.id === useUser().userId && (
+            <li>
+              <div className={"flex gap-5"}>
+                <UButton text={"Disconnect"} size={"md"} onClick={handleLogout} className="mt-10" />
+                <UserDeleteConfirmation />
+              </div>
+            </li>
+          )}
+        </ul>
+      </div>
+    </>
   );
 }
 

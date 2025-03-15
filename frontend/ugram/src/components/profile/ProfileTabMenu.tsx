@@ -13,12 +13,12 @@ function ProfileTabMenu(props: Props) {
   const [activeTab, setActiveTab] = useState("posts");
   const labels = [
     {
-      label: "Informations",
-      value: "informations",
-    },
-    {
       label: "Posts",
       value: "posts",
+    },
+    {
+      label: "Informations",
+      value: "informations",
     },
   ];
 
