@@ -54,11 +54,9 @@ public class PostgresPublicationRepository implements PublicationRepository {
     }
 
     public void deleteByUserId(UUID userId) {
-        Pageable pageable = PageRequest.of(0, 10);
-        if (client.findByUserId(userId.toString(), pageable).isEmpty()) {
-            throw new PublicationNotFoundException(userId);
-        }
         client.deleteByUserId(userId.toString());
+        var a = client.findAll();
+        var b = 2;
     }
 
     @Override

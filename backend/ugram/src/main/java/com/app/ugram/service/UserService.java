@@ -56,9 +56,7 @@ public class UserService {
 
     @Transactional
     public void deleteUser(UUID userId) {
-        if (!(publicationRepository.findByUserId(userId, 0, 1)).isEmpty()) {
-            publicationRepository.deleteByUserId(userId);
-        }
+        publicationRepository.deleteByUserId(userId);
         userRepository.delete(userId);
     }
 }
