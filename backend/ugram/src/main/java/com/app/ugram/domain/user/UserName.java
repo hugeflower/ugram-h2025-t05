@@ -3,7 +3,7 @@ package com.app.ugram.domain.user;
 import java.util.regex.Pattern;
 
 public class UserName {
-    private static final String USERNAME_REGEX = "^[a-z0-9]+\\.[a-z0-9]+$";
+    private static final String USERNAME_REGEX = "^[a-z][a-zA-Z0-9._-]+$";
     private static final Pattern USERNAME_PATTERN = Pattern.compile(USERNAME_REGEX);
     private final String username;
 
