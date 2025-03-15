@@ -5,7 +5,7 @@ import { routes } from "@/router/routes.ts";
 import { Profile } from "@/pages/Profile.tsx";
 import { Users } from "@/pages/Users.tsx";
 import { ProtectedRoute } from "@/router/ProtectedRoute.tsx";
-import { LoginPage } from "@/pages/LoginPage.tsx";
+import { Login } from "@/pages/Login.tsx";
 
 function Router() {
   return (
@@ -17,7 +17,7 @@ function Router() {
             <Route path={routes.users.path} element={<Users />} />
             <Route path={routes.profile.path} element={<Profile />} />
           </Route>
-          <Route path={routes.login.path} element={<LoginPage />} />
+          <Route path={routes.login.path} element={<Login />} />
           <Route path="*" element={<Navigate to={routes.home.path} replace />} />
         </Routes>
       </Navigation>

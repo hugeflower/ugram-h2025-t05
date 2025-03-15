@@ -4,7 +4,7 @@ import { useUser } from "@/contexts/UserContext.tsx";
 import { useEffect } from "react";
 import { routes } from "@/router/routes.ts";
 
-function LoginPage() {
+function Login() {
   const location = useLocation();
   const { setAuthenticated, setUserId } = useUser();
   const navigate = useNavigate();
@@ -32,4 +32,4 @@ function LoginPage() {
   );
 }
 
-export { LoginPage };
+export { Login };
