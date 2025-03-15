@@ -51,8 +51,6 @@ public class OAuth2LoginSuccessHandler implements AuthenticationSuccessHandler {
         ResponseCookie cookie = cookieFactory.createIdTokenCookie(idToken);
         System.out.println("cookie @@@@: " + cookie.toString());
         response.addHeader("Set-Cookie", cookie.toString());
-        response.setHeader("Access-Control-Allow-Origin", "https://d2ot6lpz34r7nx.cloudfront.net/");
-        response.setHeader("Access-Control-Allow-Credentials", "true");
         response.sendRedirect("https://d2ot6lpz34r7nx.cloudfront.net" + "/login?userAuthenticated=" + userId);
 //        response.sendRedirect("http://localhost:5173" + "/login?userAuthenticated=" + userId);
     }
