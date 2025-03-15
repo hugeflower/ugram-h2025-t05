@@ -2,9 +2,11 @@ import { useMutation } from "@tanstack/react-query";
 import { host, users } from "@/api/endpoints.ts";
 import { routes } from "@/router/routes.ts";
 import { useNavigate } from "react-router";
+import { useUser } from "@/contexts/UserContext.tsx";
 
 function useDeleteUser() {
   const navigate = useNavigate();
+  const { setUserId, setAuthenticated } = useUser();
 
   return useMutation({
     mutationFn: () => deleteUser(),
@@ -12,6 +14,9 @@ function useDeleteUser() {
       console.log("An ERROR occur while deleting the user account.", error); // alert success
     },
     onSuccess: () => {
+      setUserId(null);
+      setAuthenticated(false);
+      localStorage.removeItem("userAuthenticated");
       navigate(routes.login.path);
     },
   });
