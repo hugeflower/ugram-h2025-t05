@@ -78,7 +78,7 @@ public class PostgresPublicationRepository implements PublicationRepository {
     @Override
     public List<Publication> findByDescription(String description, int page, int limit) {
         Pageable pageable = PageRequest.of(page, limit, Sort.by("creationDate").descending());
-        List<PublicationModel> models = client.findByDescriptionContaining(description, pageable);
+        List<PublicationModel> models = client.findByDescriptionContainingIgnoreCase(description, pageable);
         if (models.isEmpty()) {
             return List.of();
         }
@@ -89,7 +89,7 @@ public class PostgresPublicationRepository implements PublicationRepository {
     @Override
     public List<Publication> findByTag(String tagname, int page, int limit) {
         Pageable pageable = PageRequest.of(page, limit, Sort.by("creationDate").descending());
-        List<PublicationModel> models = client.findByTagsName(tagname, pageable);
+        List<PublicationModel> models = client.findByTagsNameIgnoreCase(tagname, pageable);
         if (models.isEmpty()) {
             return List.of();
         }
