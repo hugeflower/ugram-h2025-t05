@@ -15,8 +15,11 @@ import org.springframework.security.oauth2.core.oidc.user.OidcUser;
 import org.springframework.security.oauth2.core.user.OAuth2User;
 import org.springframework.security.web.authentication.AuthenticationSuccessHandler;
 import org.springframework.stereotype.Component;
+import com.fasterxml.jackson.databind.ObjectMapper;
 
 import java.io.IOException;
+import java.util.HashMap;
+import java.util.Map;
 
 @Component
 public class OAuth2LoginSuccessHandler implements AuthenticationSuccessHandler {
@@ -49,7 +52,9 @@ public class OAuth2LoginSuccessHandler implements AuthenticationSuccessHandler {
             userId = createdUser.getId().toString();
         }
         ResponseCookie cookie = cookieFactory.createIdTokenCookie(idToken);
+        System.out.println("cookie @@@@: " + cookie.toString());
         response.addHeader("Set-Cookie", cookie.toString());
         response.sendRedirect("https://d2ot6lpz34r7nx.cloudfront.net" + "/login?userAuthenticated=" + userId);
+//        response.sendRedirect("http://localhost:5173" + "/login?userAuthenticated=" + userId);
     }
 }
