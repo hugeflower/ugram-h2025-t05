@@ -1,7 +1,7 @@
 import { UButton } from "@/components/system/UButton.tsx";
 import { useDeleteUser } from "@/hooks/users/useDeleteUser.tsx";
 import { useState } from "react";
-import { Button, Dialog, DialogBody, DialogFooter, DialogHeader } from "@material-tailwind/react";
+import { Dialog, DialogBody, DialogFooter, DialogHeader } from "@material-tailwind/react";
 
 function UserDeleteConfirmation() {
   const [open, setOpen] = useState(false);

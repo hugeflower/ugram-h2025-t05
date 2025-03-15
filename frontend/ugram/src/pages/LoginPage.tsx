@@ -3,7 +3,7 @@ import { useLocation, useNavigate } from "react-router";
 import { useUser } from "@/contexts/UserContext.tsx";
 import { useEffect } from "react";
 import { routes } from "@/router/routes.ts";
-import {GoogleSignIn} from "@/components/system/GoogleSignIn.tsx";
+import { GoogleSignIn } from "@/components/system/GoogleSignIn.tsx";
 
 function LoginPage() {
   const location = useLocation();
