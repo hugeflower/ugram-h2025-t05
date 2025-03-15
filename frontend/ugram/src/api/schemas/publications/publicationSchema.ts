@@ -29,8 +29,15 @@ const CreatePublicationSchema = z.object({
   mentions: z.array(CreateMentionSchema),
 });
 
+const SearchPublicationSchema = z
+  .string()
+  .regex(/^#?\w+$/, "Only # and alphanumeric characters  (max 20 characters).")
+  .max(20)
+  .min(0);
+
 type UpdatePublicationInput = z.infer<typeof UpdatePublicationSchema>;
 type CreatePublicationInput = z.infer<typeof CreatePublicationSchema>;
+type SearchPublicationInput = z.infer<typeof SearchPublicationSchema>;
 
-export type { PublicationSchema, UpdatePublicationInput, CreatePublicationInput };
-export { UpdatePublicationSchema, CreatePublicationSchema };
+export type { PublicationSchema, UpdatePublicationInput, CreatePublicationInput, SearchPublicationInput };
+export { UpdatePublicationSchema, CreatePublicationSchema, SearchPublicationSchema };
