@@ -116,7 +116,7 @@ public class PublicationResource {
     @DeleteMapping()
     public ResponseEntity<Void> deletePublicationByUserId() {
         User currentUser = userService.getCurrentUser();
-        service.deletePublicationByUserId(currentUser.getId());
+        service.deletePublicationsByUserId(currentUser.getId());
 
         return ResponseEntity.noContent().build();
     }

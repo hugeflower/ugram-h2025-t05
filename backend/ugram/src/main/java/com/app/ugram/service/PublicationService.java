@@ -49,7 +49,7 @@ public class PublicationService {
         publicationRepository.deleteById(id);
     }
     @Transactional
-    public void deletePublicationByUserId(UUID userId) { publicationRepository.deleteByUserId(userId); }
+    public void deletePublicationsByUserId(UUID userId) { publicationRepository.deleteByUserId(userId); }
 
     public List<Publication> getPublicationsByUserId(UUID userId, int page, int limit) {
         return publicationRepository.findByUserId(userId, page, limit);
