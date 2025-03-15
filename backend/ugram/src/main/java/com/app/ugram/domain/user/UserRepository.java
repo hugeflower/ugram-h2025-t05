@@ -16,5 +16,8 @@ public interface UserRepository {
 
     void update(User user);
 
+    void deleteAll(); // for admin purpose
+
     void delete(UUID userId);
+
 }

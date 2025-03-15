@@ -13,6 +13,12 @@ import software.amazon.awssdk.services.secretsmanager.model.GetSecretValueRespon
 public class SecretsManagerService {
     @Value("${aws.databaseSecrets}")
     private String databaseSecrets;
+    @Value("${google.clientId}")
+    private String googleClientId;
+    @Value("${google.clientSecret}")
+    private String googleClientSecret;
+    @Value("${google.redirectUri}")
+    private String googleRedirectUri;
     @Value("${aws.region}")
     private String region;
 
@@ -49,8 +55,23 @@ public class SecretsManagerService {
         return getSecretDbValue("password");
     }
 
-    public String getFrontendUrl() {
-        return getSecretValue("frontendUrl");
+    public String getGoogleClientSecret() {
+        var a = getSecretValue(googleClientSecret, googleClientSecret);
+        System.out.println("googleClientSecret: " + a);
+
+        return getSecretValue(googleClientSecret, googleClientSecret);
+    }
+
+    public String getGoogleRedirectUri() {
+        var a = getSecretValue(googleRedirectUri, googleRedirectUri);
+        System.out.println("googleRedirectUri: " + a);
+        return getSecretValue(googleRedirectUri, googleRedirectUri);
+    }
+
+    public String getGoogleClientId() {
+        var a = getSecretValue(googleClientId, googleClientId);
+        System.out.println("googleClientId: " + a);
+        return getSecretValue(googleClientId, googleClientId);
     }
 
     private String getSecretDbValue(String key) {
@@ -73,12 +94,14 @@ public class SecretsManagerService {
         }
     }
 
-    private String getSecretValue(String key) {
+    private String getSecretValue(String key, String secretId) {
         SecretsManagerClient client = SecretsManagerClient.builder()
             .region(Region.of(region))
             .build();
 
-        GetSecretValueRequest getSecretValueRequest = GetSecretValueRequest.builder().build();
+        GetSecretValueRequest getSecretValueRequest = GetSecretValueRequest.builder()
+            .secretId(secretId)
+            .build();
 
         GetSecretValueResponse getSecretValueResponse = client.getSecretValue(getSecretValueRequest);
         String secretString = getSecretValueResponse.secretString();

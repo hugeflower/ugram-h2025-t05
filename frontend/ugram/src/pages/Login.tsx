@@ -5,7 +5,7 @@ import { useEffect } from "react";
 import { routes } from "@/router/routes.ts";
 import { GoogleSignIn } from "@/components/system/GoogleSignIn.tsx";
 
-function LoginPage() {
+function Login() {
   const location = useLocation();
   const { setAuthenticated, setUserId } = useUser();
   const navigate = useNavigate();
@@ -33,4 +33,4 @@ function LoginPage() {
   );
 }
 
-export { LoginPage };
+export { Login };

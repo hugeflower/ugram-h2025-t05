@@ -1,8 +1,8 @@
 package com.app.ugram.infrastructure.user;
 
+import com.app.ugram.domain.exceptions.user.UserNotFoundException;
 import com.app.ugram.domain.user.User;
 import com.app.ugram.domain.user.UserRepository;
-import com.app.ugram.domain.exceptions.user.UserNotFoundException;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -64,6 +64,10 @@ public class PostgresUserRepository implements UserRepository {
     }
 
     @Override
+    public void deleteAll() {
+        client.deleteAll();
+    }
+
     public void delete(UUID id) {
         client.deleteById(id.toString());
     }

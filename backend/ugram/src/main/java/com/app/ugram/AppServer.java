@@ -17,5 +17,14 @@ public class AppServer {
 
     public static void main(String[] args) {
         ApplicationContext context = SpringApplication.run(AppServer.class, args);
+        AppServer appServer = context.getBean(AppServer.class);
+        AppConfig appConfig = context.getBean(AppConfig.class);
+        // clears old database data
+        appServer.publicationRepository.deleteAll();
+        appServer.userRepository.deleteAll();
+        System.out.println(" @@@@@@@@@@@@@@@@@@@@@@@@@@@ Server started");
+        System.out.println(" @@@@@@@@@@@@@@@@@@@@@@@@@@@" + appConfig.googleClientId());
+        System.out.println(" @@@@@@@@@@@@@@@@@@@@@@@@@@@" + appConfig.googleRedirectUri());
+        System.out.println(" @@@@@@@@@@@@@@@@@@@@@@@@@@@" + appConfig.googleClientSecret());
     }
 }
