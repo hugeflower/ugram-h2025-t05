@@ -1,9 +1,12 @@
 const host: string = import.meta.env.VITE_API_BASE_URL;
 const users = "users";
+const searchByUsername = "searchByUsername";
 const publications = "publications";
 const feed = "feed";
+const tag = "tag";
+const description = "description";
 const pictures = "pictures";
 const login = "oauth2/authorization/google-client";
 const logout = "logout";
 
-export { host, users, publications, feed, pictures, login, logout };
+export { host, users, publications, feed, pictures, searchByUsername, tag, description, login, logout };

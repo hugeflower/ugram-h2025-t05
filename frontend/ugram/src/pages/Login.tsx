@@ -3,6 +3,7 @@ import { useLocation, useNavigate } from "react-router";
 import { useUser } from "@/contexts/UserContext.tsx";
 import { useEffect } from "react";
 import { routes } from "@/router/routes.ts";
+import { GoogleSignIn } from "@/components/system/GoogleSignIn.tsx";
 
 function Login() {
   const location = useLocation();
@@ -25,7 +26,7 @@ function Login() {
       <span className={"flex flex-col items-center w-full"}>
         <h1 className={"pb-25 font-sans font-white text-5xl text-amber-50 drop-shadow"}>Login</h1>
         <a href={`${host}/${login}`}>
-          <button>Login with Google</button>
+          <GoogleSignIn />
         </a>
       </span>
     </div>
