@@ -12,7 +12,7 @@ function SearchBar(props: Props) {
   const [inputError, setInputError] = useState("");
 
   function emitSearchParam(param: string) {
-    const result = props.schema?.safeParse(param);
+    const result = props.schema.safeParse(param);
     if (result?.success || param == "") {
       props.onSearch(param);
       setInputError("");
