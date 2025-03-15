@@ -17,7 +17,14 @@ const CreateMentionSchema = z.object({
     }, "Username can only contain alphanumerical characters (ex.: sebastian.shaw"),
 });
 
-type CreateMentionInput = z.infer<typeof CreateMentionSchema>;
+const SearchMentionSchema = z
+  .string()
+  .regex(/^@[a-z][a-zA-Z0-9._-]+$/, "Invalid username format (min 3 characters)")
+  .max(30)
+  .min(0);
 
-export type { MentionSchema, CreateMentionInput };
-export { CreateMentionSchema };
+type CreateMentionInput = z.infer<typeof CreateMentionSchema>;
+type SearchMentionInput = z.infer<typeof SearchMentionSchema>;
+
+export type { MentionSchema, CreateMentionInput, SearchMentionInput };
+export { CreateMentionSchema, SearchMentionSchema };

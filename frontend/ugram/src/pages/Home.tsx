@@ -5,6 +5,7 @@ import { useInView } from "react-intersection-observer";
 import { SearchBar } from "@/components/inputs/SearchBar.tsx";
 import { useGetPublicationsByTag } from "@/hooks/publications/useGetPublicationsByTag.tsx";
 import { useGetPublicationsByDesc } from "@/hooks/publications/useGetPublicationsByDesc.tsx";
+import { SearchPublicationSchema } from "@/api/schemas/publications/publicationSchema.ts";
 
 function Home() {
   const [searchResult, setSearchResult] = useState("");
@@ -92,14 +93,7 @@ function Home() {
           <h1 className={"pb-36 font-sans font-black text-5xl text-amber-50 drop-shadow"}>Home feed</h1>
         </span>
         <div className={"w-full flex justify-center"}>
-          <SearchBar
-            searchResult={searchResult}
-            onSearch={setSearchResult}
-            validation={/^#?\w+$/}
-            maxLength={30}
-            placeholder="Search by keyword or #tag"
-            errorMessage={"Only alphanumeric characters allowed."}
-          />
+          <SearchBar searchResult={searchResult} onSearch={setSearchResult} placeholder="Search by keyword or #tag" schema={SearchPublicationSchema} />
         </div>
         {isRenderingFeed && <PublicationsGallery publications={dataFeed?.pages.flatMap((page) => page.data) ?? []} />}
         {isRenderingTag && <PublicationsGallery publications={dataTag?.pages.flatMap((page) => page.data) ?? []} />}

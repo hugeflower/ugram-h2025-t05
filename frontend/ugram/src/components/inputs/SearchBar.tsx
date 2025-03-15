@@ -1,25 +1,19 @@
-import { z, ZodString } from "zod";
+import { ZodString } from "zod";
 import { useState } from "react";
 
 interface Props {
   searchResult: string;
   onSearch: (query: string) => void;
-  validation: RegExp;
-  maxLength?: number;
+  schema: ZodString;
   placeholder?: string;
-  errorMessage?: string;
 }
 
 function SearchBar(props: Props) {
-  const validationSchema: ZodString = z
-    .string()
-    .regex(props.validation, props.errorMessage)
-    .max(props.maxLength ?? 30);
   const [inputError, setInputError] = useState("");
 
   function emitSearchParam(param: string) {
-    const result = validationSchema.safeParse(param);
-    if (result.success || param == "") {
+    const result = props.schema?.safeParse(param);
+    if (result?.success || param == "") {
       props.onSearch(param);
       setInputError("");
     } else {

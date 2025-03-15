@@ -4,6 +4,7 @@ import { SearchBar } from "@/components/inputs/SearchBar.tsx";
 import { useInView } from "react-intersection-observer";
 import { LegacyRef, useEffect, useState } from "react";
 import { useGetUsersByUsername } from "@/hooks/users/UseGetUsersByUsername.tsx";
+import { SearchMentionSchema } from "@/api/schemas/publications/mentionSchema.ts";
 
 function Users() {
   const [searchResult, setSearchResult] = useState("");
@@ -34,7 +35,7 @@ function Users() {
   }, [inView, hasNextPageAll, fetchNextPageAll, fetchNextPageSearch, hasNextPageSearch]);
 
   useEffect(() => {
-    if (searchResult != "" && searchResult.length > 3) {
+    if (searchResult != "" && searchResult.length > 2) {
       refetchSearch();
     } else {
       refetchAll();
@@ -49,14 +50,7 @@ function Users() {
           <span className={"flex flex-col items-center"}>
             <h1 className={"pb-36 font-sans font-black text-5xl text-amber-50 drop-shadow"}>Users list</h1>
           </span>
-          <SearchBar
-            searchResult={searchResult}
-            onSearch={setSearchResult}
-            validation={/@[a-z][a-zA-Z0-9._-]+$/}
-            maxLength={30}
-            placeholder={"Search for a username : @user.name"}
-            errorMessage={"Invalid username format"}
-          />
+          <SearchBar searchResult={searchResult} onSearch={setSearchResult} placeholder={"Search for a username : @user.name"} schema={SearchMentionSchema} />
           {searchResult != "" ? (
             <UsersList users={usersAll?.pages.flatMap((page) => page.data) ?? []} />
           ) : (
