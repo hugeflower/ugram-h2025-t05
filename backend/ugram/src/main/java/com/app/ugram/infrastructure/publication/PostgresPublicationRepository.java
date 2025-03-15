@@ -55,8 +55,6 @@ public class PostgresPublicationRepository implements PublicationRepository {
 
     public void deleteByUserId(UUID userId) {
         client.deleteByUserId(userId.toString());
-        var a = client.findAll();
-        var b = 2;
     }
 
     @Override

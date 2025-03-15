@@ -19,7 +19,7 @@ const CreateMentionSchema = z.object({
 
 const SearchMentionSchema = z
   .string()
-  .regex(/^@[a-z][a-zA-Z0-9._-]+$/, "Invalid username format (min 3 characters)")
+  .regex(/^@[a-z][a-zA-Z0-9._-]+$/, "Invalid format (min 3 characters starting with @)")
   .max(30)
   .min(0);
 
