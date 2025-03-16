@@ -6,10 +6,6 @@ import { useNavigate } from "react-router";
 import { createBearerToken } from "@/api/TokenUtils.ts";
 
 async function logoutUser(setUserId: { (id: string | null): void }, setAuthenticated: { (authenticated: boolean): void }) {
-  setUserId(null);
-  setAuthenticated(false);
-  localStorage.removeItem("userAuthenticated");
-  localStorage.removeItem("idToken");
   try {
     await fetch(`${host}/${logout}`, {
       method: "POST",
@@ -17,6 +13,10 @@ async function logoutUser(setUserId: { (id: string | null): void }, setAuthentic
         Authorization: createBearerToken(),
       },
     });
+    setUserId(null);
+    setAuthenticated(false);
+    localStorage.removeItem("userAuthenticated");
+    localStorage.removeItem("idToken");
   } catch (error) {
     console.error("do something with the error ", error);
   }
