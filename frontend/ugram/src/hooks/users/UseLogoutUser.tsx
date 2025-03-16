@@ -29,7 +29,7 @@ function useLogoutUser() {
   return useMutation({
     mutationFn: () => logoutUser(setUserId, setAuthenticated),
     onError: (error) => {
-      console.log("do something with the error", error); // alert success
+      throw new Error(error.message); // alert success
     },
     onSuccess: () => {
       navigate(routes.login.path);
