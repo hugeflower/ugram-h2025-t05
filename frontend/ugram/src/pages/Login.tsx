@@ -24,7 +24,7 @@ function Login() {
   return (
     <div className={"mainContainer pt-10"}>
       <span className={"flex flex-col items-center w-full"}>
-        <h1 className={"pb-25 font-sans font-white text-5xl text-amber-50 drop-shadow"}>Login</h1>
+        <h1 className={"pb-25 font-sans font-white text-5xl text-amber-50 drop-shadow"}>La Quete des biscuits disparus... 🍪 ??? 🍪</h1>
         <a href={`${host}/${login}`}>
           <GoogleSignIn />
         </a>
