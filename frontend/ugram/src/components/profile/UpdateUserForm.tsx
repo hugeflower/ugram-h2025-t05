@@ -11,7 +11,7 @@ interface Props {
   defaultValues?: UpdateUserInput;
 }
 function UpdateUserForm({ defaultValues }: Props) {
-  defaultValues = defaultValues ?? { firstName: "", lastName: "", email: "", phoneNumber: "" };
+  defaultValues = defaultValues ?? { firstName: "", lastName: "", phoneNumber: "" };
   const [formData, setFormData] = useState(defaultValues);
   const [errors, setErrors] = useState<Partial<Record<keyof UpdateUserInput, string>>>({});
   const { mutate } = useUpdateUser();
