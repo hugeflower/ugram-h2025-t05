@@ -41,7 +41,7 @@ public class UserModelMapper {
         Name lastName = new Name(userModel.getLastName());
         Name firstName = new Name(userModel.getFirstName());
         PhoneNumber phoneNumber = new PhoneNumber(userModel.getPhoneNumber());
-        Instant instant = Instant.parse(userModel.getRegistrationDate()); // todo : extract to factory
+        Instant instant = Instant.parse(userModel.getRegistrationDate());
         UTCDateTime registrationDate = new UTCDateTime(instant);
         Url profilePictureUrl = new Url(userModel.getProfilePictureUrl());
 
