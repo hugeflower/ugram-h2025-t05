@@ -9,6 +9,7 @@ async function logoutUser(setUserId: { (id: string | null): void }, setAuthentic
   setUserId(null);
   setAuthenticated(false);
   localStorage.removeItem("userAuthenticated");
+  localStorage.removeItem("idToken");
   try {
     await fetch(`${host}/${logout}`, {
       method: "POST",
