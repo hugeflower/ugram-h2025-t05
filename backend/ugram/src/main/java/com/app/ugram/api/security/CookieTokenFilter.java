@@ -3,7 +3,6 @@ package com.app.ugram.api.security;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
-import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -24,25 +23,17 @@ public class CookieTokenFilter extends OncePerRequestFilter {
 
     @Override
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain) throws ServletException, IOException {
-        Cookie[] cookies = request.getCookies();
-        String idToken = "";
-        if (cookies != null) {
-            for (Cookie cookie : cookies) {
-                if (cookie.getName().equals("id_token")) {
-                    idToken = cookie.getValue();
-                    break;
-                }
-            }
-            if (idToken != null) {
-                try {
-                    Jwt jwt = jwtDecoder.decode(idToken);
-                    JwtAuthenticationToken jwtAuthenticationToken = new JwtAuthenticationToken(jwt);
-                    jwtAuthenticationToken.setAuthenticated(true);
-                    SecurityContextHolder.getContext().setAuthentication(jwtAuthenticationToken);
-                } catch (JwtException e) {
-                    SecurityContextHolder.clearContext();
-                    response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Invalid access token");
-                }
+        String bearerToken = request.getHeader("Authorization");
+        if (bearerToken != null) {
+            String idToken = bearerToken.substring(7);
+            try {
+                Jwt jwt = jwtDecoder.decode(idToken);
+                JwtAuthenticationToken jwtAuthenticationToken = new JwtAuthenticationToken(jwt);
+                jwtAuthenticationToken.setAuthenticated(true);
+                SecurityContextHolder.getContext().setAuthentication(jwtAuthenticationToken);
+            } catch (JwtException e) {
+                SecurityContextHolder.clearContext();
+                response.sendError(HttpServletResponse.SC_UNAUTHORIZED, "Invalid access token");
             }
         }
 
