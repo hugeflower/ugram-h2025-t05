@@ -106,8 +106,16 @@ public class PublicationResource {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletePublicationById(@PathVariable UUID id) {
+    public ResponseEntity<Void> deletePublicationById(@PathVariable UUID id) throws IOException {
         service.deletePublicationById(id);
+
+        return ResponseEntity.noContent().build();
+    }
+
+    @DeleteMapping()
+    public ResponseEntity<Void> deletePublicationByUserId() {
+        User currentUser = userService.getCurrentUser();
+        service.deletePublicationsByUserId(currentUser.getId());
 
         return ResponseEntity.noContent().build();
     }

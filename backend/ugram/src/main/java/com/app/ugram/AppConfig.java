@@ -16,6 +16,7 @@ public class AppConfig {
 
     @Autowired
     private Environment env;
+
     @Bean
     public HikariDataSource dataSourceUrl() {
         HikariDataSource dataSource = new HikariDataSource();
@@ -30,9 +31,20 @@ public class AppConfig {
     public String datasourceUsername() {
         return secretsManagerService.getDbUsername();
     }
-
     @Bean
     public String datasourcePassword() {
         return secretsManagerService.getDbPassword();
+    }
+    @Bean
+    public String googleClientId() {
+        return secretsManagerService.getGoogleClientId();
+    }
+    @Bean
+    public String googleClientSecret() {
+        return secretsManagerService.getGoogleClientSecret();
+    }
+    @Bean
+    public String googleRedirectUri() {
+        return secretsManagerService.getGoogleRedirectUri();
     }
 }

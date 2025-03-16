@@ -1,4 +1,4 @@
-import { Navigate, Outlet } from "react-router-dom";
+import { Navigate, Outlet } from "react-router";
 import { routes } from "./routes.ts";
 import { useUser } from "@/contexts/UserContext.tsx";
 

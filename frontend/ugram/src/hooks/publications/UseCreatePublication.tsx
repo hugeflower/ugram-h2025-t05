@@ -3,6 +3,7 @@ import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { getUserPublicationsQueryKey } from "@/hooks/publications/queryKeys.ts";
 import { CreatePublicationInput } from "@/api/schemas/publications/publicationSchema.ts";
 import { getPublicationsQueryKey } from "@/hooks/publications/queryKeys.ts";
+import { createBearerToken } from "@/api/TokenUtils.ts";
 
 async function CreatePublication(publication: CreatePublicationInput, picture: File): Promise<void> {
   const formDataPublication = new FormData();
@@ -16,7 +17,9 @@ async function CreatePublication(publication: CreatePublicationInput, picture: F
   const response = await fetch(`${host}/${publications}`, {
     method: "POST",
     body: formDataPublication,
-    credentials: "include",
+    headers: {
+      Authorization: createBearerToken(),
+    },
   });
   if (!response.ok) {
     throw new Error("An error occured while creating this publication");

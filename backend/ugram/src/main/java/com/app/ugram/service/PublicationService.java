@@ -1,6 +1,5 @@
 package com.app.ugram.service;
 
-import com.app.ugram.domain.picture.PictureUploadClient;
 import com.app.ugram.domain.picture.PublicationPictureData;
 import com.app.ugram.domain.publication.Publication;
 import com.app.ugram.domain.publication.PublicationRepository;
@@ -10,26 +9,26 @@ import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
-import java.util.List;
 import java.io.IOException;
+import java.util.List;
 import java.util.UUID;
 
 @Service
 public class PublicationService {
     private final PublicationRepository publicationRepository;
-    private final PictureUploadClient pictureUploadClient;
+    private final S3PictureService s3PictureService;
 
     @Autowired
-    public PublicationService(PublicationRepository publicationRepository, PictureUploadClient pictureUploadClient) {
+    public PublicationService(PublicationRepository publicationRepository, S3PictureService s3PictureService) {
         this.publicationRepository = publicationRepository;
-        this.pictureUploadClient = pictureUploadClient;
+        this.s3PictureService = s3PictureService;
     }
 
     @Transactional
     public void create(Publication publication, MultipartFile publicationPicture) throws IOException {
         PublicationPictureData pictureData = new PublicationPictureData(publicationPicture.getBytes(), publication.getId(), publication.getUserId());
-        Url publicationPictureUrl = pictureUploadClient.uploadPublicationPicture(pictureData);
-        publication.setPictureUrl(publicationPictureUrl);
+        Url resourceUrl = s3PictureService.uploadFile(pictureData);
+        publication.setPictureUrl(resourceUrl);
         publicationRepository.create(publication);
     }
 
@@ -39,14 +38,21 @@ public class PublicationService {
     }
 
     @Transactional
-
     public void updatePublication(Publication publication) {
         publicationRepository.update(publication);
     }
 
-    public void deletePublicationById(UUID id) {
+    @Transactional
+    public void deletePublicationById(UUID id) throws IOException {
+        Publication publication = publicationRepository.findById(id);
+        s3PictureService.deleteFile(publication.getPictureUrl());
         publicationRepository.deleteById(id);
     }
+
+    @Transactional
+    public void deletePublicationsByUserId(UUID userId) {
+        publicationRepository.deleteByUserId(userId);
+    } // todo delete picture from s3
 
     public List<Publication> getPublicationsByUserId(UUID userId, int page, int limit) {
         return publicationRepository.findByUserId(userId, page, limit);
@@ -63,4 +69,5 @@ public class PublicationService {
     public List<Publication> getPublicationFeed(int page, int limit) {
         return publicationRepository.findLatest(page, limit);
     }
+
 }

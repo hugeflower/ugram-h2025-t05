@@ -3,8 +3,9 @@ import { useLocation, useNavigate } from "react-router";
 import { useUser } from "@/contexts/UserContext.tsx";
 import { useEffect } from "react";
 import { routes } from "@/router/routes.ts";
+import { GoogleSignIn } from "@/components/system/GoogleSignIn.tsx";
 
-function LoginPage() {
+function Login() {
   const location = useLocation();
   const { setAuthenticated, setUserId } = useUser();
   const navigate = useNavigate();
@@ -12,8 +13,10 @@ function LoginPage() {
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const userAuthenticated = params.get("userAuthenticated");
-    if (userAuthenticated) {
+    const idToken = params.get("idToken");
+    if (userAuthenticated && idToken) {
       localStorage.setItem("userAuthenticated", userAuthenticated);
+      localStorage.setItem("idToken", idToken);
       setAuthenticated(true);
       setUserId(userAuthenticated);
       navigate(routes.home.path, { replace: true });
@@ -23,13 +26,13 @@ function LoginPage() {
   return (
     <div className={"mainContainer pt-10"}>
       <span className={"flex flex-col items-center w-full"}>
-        <h1 className={"pb-25 font-sans font-white text-5xl text-amber-50 drop-shadow"}>Login</h1>
+        <h1 className={"pb-25 font-sans font-white text-5xl text-amber-50 drop-shadow"}>La Quete des biscuits disparus... 🍪 ??? 🍪</h1>
         <a href={`${host}/${login}`}>
-          <button>Login with Google</button>
+          <GoogleSignIn />
         </a>
       </span>
     </div>
   );
 }
 
-export { LoginPage };
+export { Login };

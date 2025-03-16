@@ -26,12 +26,10 @@ public class UserBuilder {
     }
 
     public static void updateFields(User user, UpdateUserRequest request) {
-        Email email = new Email(request.email());
         Name lastName = new Name(request.lastName());
         Name firstName = new Name(request.firstName());
         PhoneNumber phoneNumber = new PhoneNumber(request.phoneNumber());
 
-        user.setEmail(email);
         user.setPhoneNumber(phoneNumber);
         user.setLastName(lastName);
         user.setFirstName(firstName);
