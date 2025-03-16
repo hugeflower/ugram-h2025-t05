@@ -14,10 +14,6 @@ const routes = {
   login: {
     path: "/login",
     name: "Login",
-    withQuery: (params: Record<string, string>) => {
-      const query = new URLSearchParams(params).toString();
-      return `/login?${query}`;
-    },
   },
 };
 
