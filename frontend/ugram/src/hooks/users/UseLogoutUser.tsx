@@ -3,6 +3,7 @@ import { useUser } from "@/contexts/UserContext.tsx";
 import { useMutation } from "@tanstack/react-query";
 import { routes } from "@/router/routes.ts";
 import { useNavigate } from "react-router";
+import { createBearerToken } from "@/api/TokenUtils.ts";
 
 async function logoutUser(setUserId: { (id: string | null): void }, setAuthenticated: { (authenticated: boolean): void }) {
   setUserId(null);
@@ -11,7 +12,9 @@ async function logoutUser(setUserId: { (id: string | null): void }, setAuthentic
   try {
     await fetch(`${host}/${logout}`, {
       method: "POST",
-      credentials: "include",
+      headers: {
+        Authorization: createBearerToken(),
+      },
     });
   } catch (error) {
     console.error("do something with the error ", error);

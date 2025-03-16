@@ -11,7 +11,7 @@ const UserContext = createContext<UserContextType | undefined>(undefined);
 
 const UserProvider = ({ children }: { children: ReactNode }) => {
   const [userId, setUserId] = useState<string | null>(localStorage.getItem("userAuthenticated"));
-  const [authenticated, setAuthenticated] = useState<boolean>(!!localStorage.getItem("userAuthenticated"));
+  const [authenticated, setAuthenticated] = useState<boolean>(!!localStorage.getItem("idToken"));
 
   return <UserContext.Provider value={{ userId, setUserId, authenticated, setAuthenticated }}>{children}</UserContext.Provider>;
 };

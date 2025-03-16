@@ -2,13 +2,16 @@ import { UserSchema } from "@/api/schemas/users/userSchema.ts";
 import { host, users } from "@/api/endpoints.ts";
 import { useInfiniteQuery } from "@tanstack/react-query";
 import { getUsersQueryKey } from "@/hooks/users/queryKeys.ts";
+import { createBearerToken } from "@/api/TokenUtils.ts";
 
 async function fetchUsers(pageParam: number, limit: number): Promise<{ data: UserSchema[]; nextPage: number | null }> {
   const defaultPage = 0;
   const defaultLimit = 20;
   const response = await fetch(`${host}/${users}?page=${pageParam ?? defaultPage}&limit=${limit ?? defaultLimit}`, {
     method: "GET",
-    credentials: "include",
+    headers: {
+      Authorization: createBearerToken(),
+    },
   });
   if (!response.ok) {
     throw new Error("An error occurred while fetching users");

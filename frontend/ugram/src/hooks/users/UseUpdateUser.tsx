@@ -3,6 +3,7 @@ import { host, users } from "@/api/endpoints.ts";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { useUser } from "@/contexts/UserContext.tsx";
 import { getUserQueryKey } from "@/hooks/users/queryKeys.ts";
+import { createBearerToken } from "@/api/TokenUtils.ts";
 interface Props {
   body: UpdateUserInput;
 }
@@ -26,6 +27,7 @@ function useUpdateUser() {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
+        Authorization: createBearerToken(),
       },
       body: JSON.stringify(body),
       credentials: "include",

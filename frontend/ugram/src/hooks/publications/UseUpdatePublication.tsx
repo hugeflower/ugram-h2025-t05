@@ -2,6 +2,7 @@ import { host, publications } from "@/api/endpoints.ts";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { UpdatePublicationInput } from "@/api/schemas/publications/publicationSchema.ts";
 import { getPublicationsQueryKey, getUserPublicationsQueryKey } from "@/hooks/publications/queryKeys.ts";
+import { createBearerToken } from "@/api/TokenUtils.ts";
 
 interface Props {
   body: UpdatePublicationInput;
@@ -13,9 +14,9 @@ async function UpdatePublication({ body, publicationId }: Props): Promise<void> 
     method: "PUT",
     headers: {
       "Content-Type": "application/json",
+      Authorization: createBearerToken(),
     },
     body: JSON.stringify(body),
-    credentials: "include",
   });
   if (!response.ok) {
     throw new Error("An error occured while creating this publication");

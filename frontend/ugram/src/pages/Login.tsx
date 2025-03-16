@@ -13,8 +13,10 @@ function Login() {
   useEffect(() => {
     const params = new URLSearchParams(location.search);
     const userAuthenticated = params.get("userAuthenticated");
-    if (userAuthenticated) {
+    const idToken = params.get("idToken");
+    if (userAuthenticated && idToken) {
       localStorage.setItem("userAuthenticated", userAuthenticated);
+      localStorage.setItem("idToken", idToken);
       setAuthenticated(true);
       setUserId(userAuthenticated);
       navigate(routes.home.path, { replace: true });

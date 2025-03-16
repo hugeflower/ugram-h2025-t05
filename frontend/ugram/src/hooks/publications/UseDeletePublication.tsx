@@ -1,6 +1,7 @@
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { host, publications } from "@/api/endpoints.ts";
 import { getPublicationsQueryKey, getUserPublicationsQueryKey } from "@/hooks/publications/queryKeys.ts";
+import { createBearerToken } from "@/api/TokenUtils.ts";
 
 function useDeletePublication() {
   const queryClient = useQueryClient();
@@ -19,7 +20,9 @@ function useDeletePublication() {
   async function deletePublication(publicationId: string): Promise<void> {
     const response = await fetch(`${host}/${publications}/${publicationId ?? ""}`, {
       method: "DELETE",
-      credentials: "include",
+      headers: {
+        Authorization: createBearerToken(),
+      },
     });
     if (!response.ok) {
       throw new Error("An error occurred while deleting the publication");

@@ -2,11 +2,14 @@ import { useInfiniteQuery } from "@tanstack/react-query";
 import { host, publications } from "@/api/endpoints.ts";
 import { PublicationSchema } from "@/api/schemas/publications/publicationSchema.ts";
 import { getUserPublicationsQueryKey } from "@/hooks/publications/queryKeys.ts";
+import { createBearerToken } from "@/api/TokenUtils.ts";
 
 async function fetchUserPublications(userId: string, pageParam: number, limit: number): Promise<{ data: PublicationSchema[]; nextPage: number | null }> {
   const response = await fetch(`${host}/${publications}?userId=${userId}&page=${pageParam}&limit=${limit}`, {
     method: "GET",
-    credentials: "include",
+    headers: {
+      Authorization: createBearerToken(),
+    },
   });
   if (!response.ok) {
     throw new Error("An error occurred while fetching user's publications");

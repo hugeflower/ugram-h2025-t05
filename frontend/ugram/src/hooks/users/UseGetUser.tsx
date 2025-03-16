@@ -2,11 +2,14 @@ import { UserSchema } from "@/api/schemas/users/userSchema.ts";
 import { host, users } from "@/api/endpoints.ts";
 import { useQuery } from "@tanstack/react-query";
 import { getUserQueryKey } from "@/hooks/users/queryKeys.ts";
+import { createBearerToken } from "@/api/TokenUtils.ts";
 
 async function fetchUser(userId: string): Promise<UserSchema> {
   const response = await fetch(`${host}/${users}/${userId}`, {
     method: "GET",
-    credentials: "include",
+    headers: {
+      Authorization: createBearerToken(),
+    },
   });
   if (!response.ok) {
     throw new Error("An error occurred while fetching user");
