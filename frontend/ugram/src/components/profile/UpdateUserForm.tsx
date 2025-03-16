@@ -1,6 +1,5 @@
 import { Card } from "@material-tailwind/react";
 import { TextInput } from "@/components/inputs/TextInput.tsx";
-import { EmailInput } from "@/components/inputs/EmailInput.tsx";
 import { PhoneInput } from "@/components/inputs/PhoneInput.tsx";
 import { UpdateUserInput, UpdateUserSchema } from "@/api/schemas/users/userSchema.ts";
 import { useEffect, useState } from "react";
@@ -66,7 +65,6 @@ function UpdateUserForm({ defaultValues }: Props) {
         <div className="mb-1 flex flex-col gap-4 w-3/4">
           <TextInput value={formData.firstName} name="firstName" label="First Name" placeholder="Carl" onChange={handleChange} error={errors.firstName} />
           <TextInput value={formData.lastName} name="lastName" label="lastName" placeholder="Sanford" onChange={handleChange} error={errors.lastName} />
-          <EmailInput value={formData.email} name="email" label="Email" onChange={handleChange} error={errors.email} />
           <PhoneInput value={formData.phoneNumber} name="phoneNumber" label="Phone" onChange={handleChange} error={errors.phoneNumber} />
         </div>
         <div className={"flex justify-end gap-3 p-3 mt-6"}>
