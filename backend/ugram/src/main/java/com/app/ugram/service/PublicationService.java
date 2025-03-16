@@ -26,7 +26,6 @@ public class PublicationService {
 
     @Transactional
     public void create(Publication publication, MultipartFile publicationPicture) throws IOException {
-        // upload to S3
         PublicationPictureData pictureData = new PublicationPictureData(publicationPicture.getBytes(), publication.getId(), publication.getUserId());
         Url resourceUrl = s3PictureService.uploadFile(pictureData);
         publication.setPictureUrl(resourceUrl);
@@ -53,7 +52,7 @@ public class PublicationService {
     @Transactional
     public void deletePublicationsByUserId(UUID userId) {
         publicationRepository.deleteByUserId(userId);
-    }
+    } // todo delete picture from s3
 
     public List<Publication> getPublicationsByUserId(UUID userId, int page, int limit) {
         return publicationRepository.findByUserId(userId, page, limit);
