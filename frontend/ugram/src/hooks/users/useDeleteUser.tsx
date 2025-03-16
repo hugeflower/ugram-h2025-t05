@@ -18,6 +18,7 @@ function useDeleteUser() {
       setUserId(null);
       setAuthenticated(false);
       localStorage.removeItem("userAuthenticated");
+      localStorage.removeItem("idToken");
       navigate(routes.login.path);
     },
   });

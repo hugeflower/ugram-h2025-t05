@@ -30,8 +30,8 @@ function UPictureDropZone(props: Props) {
                   </g>
                 </svg>
               </div>
-              <h2 className="text-center text-gray-400   text-xs font-normal leading-4 mb-1">JPG only, smaller than 15MB</h2>
-              <h4 className="text-center text-gray-900 text-sm font-medium leading-snug">Drag and Drop your file here</h4>
+              <h2 className="text-center text-gray-400   text-xs font-normal leading-4 mb-1">JPG only, smaller than 1MB</h2>
+              <h4 className="text-center text-gray-900 text-sm font-medium leading-snug">Load your file here</h4>
             </label>
           )}
         </div>
