@@ -2,7 +2,6 @@ import { PublicationMentions } from "@/components/publication/PublicationMention
 import { PublicationTags } from "@/components/publication/PublicationTags.tsx";
 import "@/assets/styles/publication.css";
 import { PublicationSchema } from "@/api/schemas/publications/publicationSchema.ts";
-import { useGetPicture } from "@/hooks/picture/UseGetPicture.tsx";
 import { PublicationOptionsMenu } from "@/components/publication/PublicationOptionsMenu.tsx";
 import { Dialog, DialogBody } from "@material-tailwind/react";
 import { useState } from "react";
@@ -13,7 +12,6 @@ interface Props {
 }
 
 function Publication(props: Props) {
-  const { data: pictureData } = useGetPicture(props.publication.pictureUrl);
   const [open, setOpen] = useState(false);
   const handleOpen = () => setOpen(!open);
 
@@ -22,7 +20,7 @@ function Publication(props: Props) {
       <Dialog open={open} handler={handleOpen}>
         <DialogBody>
           <div>
-            <img src={pictureData} alt={props.publication.description} className={"rounded-3xl w-full h-auto lg:max-h-screen object-cover"} />
+            <img src={props.publication.pictureUrl} alt={props.publication.description} className={"rounded-3xl w-full h-auto lg:max-h-screen object-cover"} />
           </div>
         </DialogBody>
       </Dialog>
@@ -31,7 +29,7 @@ function Publication(props: Props) {
           <div className="float-end">{props.publication.userId === useUser().userId && <PublicationOptionsMenu publication={props.publication} />}</div>
         </div>
         <div onClick={handleOpen} className={"aspect-square"}>
-          <img src={pictureData} alt={props.publication.description} className={"rounded-3xl w-full h-full object-cover"} />
+          <img src={props.publication.pictureUrl} alt={props.publication.description} className={"rounded-3xl w-full h-full object-cover"} />
         </div>
         <div className={"flex justify-between text-amber-50 font-[Roboto] font-normal text-xs p-1"}>
           <span>{props.publication.username}</span>

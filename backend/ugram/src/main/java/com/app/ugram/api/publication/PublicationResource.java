@@ -90,8 +90,7 @@ public class PublicationResource {
                                                     @RequestPart PublicationRequest request) throws IOException {
         User currentUser = userService.getCurrentUser();
         Publication publication = PublicationBuilder.build(request, currentUser.getId(), currentUser.getUserName());
-//        service.create(publication, publicationPicture);
-        service.create(publication);
+        service.create(publication, publicationPicture);
         URI location = URI.create(String.format("/publications/%s", publication.getId().toString()));
 
         return ResponseEntity.created(location).build();
@@ -107,7 +106,7 @@ public class PublicationResource {
     }
 
     @DeleteMapping("/{id}")
-    public ResponseEntity<Void> deletePublicationById(@PathVariable UUID id) {
+    public ResponseEntity<Void> deletePublicationById(@PathVariable UUID id) throws IOException {
         service.deletePublicationById(id);
 
         return ResponseEntity.noContent().build();
