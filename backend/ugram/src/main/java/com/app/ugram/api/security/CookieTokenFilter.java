@@ -3,7 +3,6 @@ package com.app.ugram.api.security;
 import io.jsonwebtoken.JwtException;
 import jakarta.servlet.FilterChain;
 import jakarta.servlet.ServletException;
-import jakarta.servlet.http.Cookie;
 import jakarta.servlet.http.HttpServletRequest;
 import jakarta.servlet.http.HttpServletResponse;
 import org.springframework.security.core.context.SecurityContextHolder;
@@ -26,7 +25,7 @@ public class CookieTokenFilter extends OncePerRequestFilter {
     protected void doFilterInternal(HttpServletRequest request, HttpServletResponse response, FilterChain chain) throws ServletException, IOException {
         String bearerToken = request.getHeader("Authorization");
         if (bearerToken != null) {
-                String idToken = bearerToken.substring(7);
+            String idToken = bearerToken.substring(7);
             try {
                 Jwt jwt = jwtDecoder.decode(idToken);
                 JwtAuthenticationToken jwtAuthenticationToken = new JwtAuthenticationToken(jwt);
