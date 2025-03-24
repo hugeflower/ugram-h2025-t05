@@ -1,11 +1,13 @@
 package com.app.ugram.domain.publication;
 
 import com.app.ugram.domain.mention.Mention;
+import com.app.ugram.domain.reaction.Reaction;
 import com.app.ugram.domain.tag.Tag;
 import com.app.ugram.domain.time.UTCDateTime;
 import com.app.ugram.domain.user.UserName;
 import com.app.ugram.domain.utils.Url;
 
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -18,9 +20,10 @@ public class Publication {
     private Description description;
     private List<Tag> tags;
     private List<Mention> mentions;
+    private List<Reaction> reactions;
 
     private Publication(UUID id, UUID userId, UserName userName, Description description,
-                        List<Tag> tags, Url pictureUrl, List<Mention> mentions, UTCDateTime creationDate) {
+                        List<Tag> tags, Url pictureUrl, List<Mention> mentions, List<Reaction> reactions, UTCDateTime creationDate) {
         this.id = id;
         this.userId = userId;
         this.userName = userName;
@@ -28,19 +31,21 @@ public class Publication {
         this.tags = tags;
         this.pictureUrl = pictureUrl;
         this.mentions = mentions;
+        this.reactions = reactions;
         this.creationDate = creationDate;
     }
 
     public static Publication createNew(UUID userId, UserName userName, Description description, List<Tag> tags, Url pictureUrl, List<Mention> mentions,
                                         UTCDateTime creationDate) {
         UUID id = UUID.randomUUID();
-        return new Publication(id, userId, userName, description, tags, pictureUrl, mentions, creationDate);
+        List<Reaction> noReactions = List.of();
+        return new Publication(id, userId, userName, description, tags, pictureUrl, mentions, noReactions, creationDate);
     }
 
     public static Publication createWithId(UUID id, UUID userId, UserName userName, Description description,
-                                           List<Tag> tags, Url pictureUrl, List<Mention> mentions,
+                                           List<Tag> tags, Url pictureUrl, List<Mention> mentions, List<Reaction> reactions,
                                            UTCDateTime creationDate) {
-        return new Publication(id, userId, userName, description, tags, pictureUrl, mentions, creationDate);
+        return new Publication(id, userId, userName, description, tags, pictureUrl, mentions, reactions, creationDate);
     }
 
     public UUID getId() {
@@ -89,5 +94,9 @@ public class Publication {
 
     public void setPictureUrl(Url pictureUrl) {
         this.pictureUrl = pictureUrl;
+    }
+
+    public List<Reaction> getReactions() {
+        return reactions;
     }
 }

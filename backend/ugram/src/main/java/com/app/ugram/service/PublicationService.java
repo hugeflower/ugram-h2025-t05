@@ -3,6 +3,7 @@ package com.app.ugram.service;
 import com.app.ugram.domain.picture.PublicationPictureData;
 import com.app.ugram.domain.publication.Publication;
 import com.app.ugram.domain.publication.PublicationRepository;
+import com.app.ugram.domain.reaction.Reaction;
 import com.app.ugram.domain.utils.Url;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -68,6 +69,11 @@ public class PublicationService {
 
     public List<Publication> getPublicationFeed(int page, int limit) {
         return publicationRepository.findLatest(page, limit);
+    }
+
+    @Transactional
+    public void addReaction(Reaction reaction, UUID publicationId) {
+        publicationRepository.addReaction(reaction, publicationId);
     }
 
 }

@@ -1,5 +1,7 @@
 package com.app.ugram.domain.publication;
 
+import com.app.ugram.domain.reaction.Reaction;
+
 import java.util.List;
 import java.util.UUID;
 
@@ -21,5 +23,8 @@ public interface PublicationRepository {
     List<Publication> findByDescription(String description, int page, int limit);
 
     List<Publication> findByTag(String description, int page, int limit);
+
     void deleteAll(); // for admin purpose
+
+    void addReaction(Reaction reaction, UUID publicationId);
 }

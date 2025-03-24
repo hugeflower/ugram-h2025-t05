@@ -1,6 +1,7 @@
 package com.app.ugram.infrastructure.publication;
 
 import com.app.ugram.infrastructure.mention.MentionModel;
+import com.app.ugram.infrastructure.reaction.ReactionModel;
 import com.app.ugram.infrastructure.tag.TagModel;
 import jakarta.persistence.*;
 
@@ -21,9 +22,11 @@ public class PublicationModel {
     private List<MentionModel> mentions;
     @OneToMany(mappedBy = "publication", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     private List<TagModel> tags;
+    @OneToMany(mappedBy = "publication", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
+    private List<ReactionModel> reactions;
 
     public PublicationModel(String id, String userId, String username, String description, String pictureUrl, String creationDate, List<TagModel> tags,
-                            List<MentionModel> mentions) {
+                            List<MentionModel> mentions, List<ReactionModel> reactions) {
         this.id = id;
         this.userId = userId;
         this.username = username;
@@ -32,6 +35,7 @@ public class PublicationModel {
         this.creationDate = creationDate;
         this.tags = tags;
         this.mentions = mentions;
+        this.reactions = reactions;
     }
 
     public PublicationModel() {
@@ -75,5 +79,13 @@ public class PublicationModel {
 
     public void setTags(List<TagModel> tags) {
         this.tags = tags;
+    }
+
+    public List<ReactionModel> getReactions() {
+        return reactions;
+    }
+
+    public void setReactions(List<ReactionModel> reactions) {
+        this.reactions = reactions;
     }
 }

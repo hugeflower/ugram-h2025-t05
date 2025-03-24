@@ -12,6 +12,7 @@ async function logoutUser(setUserId: { (id: string | null): void }, setAuthentic
       headers: {
         Authorization: createBearerToken(),
       },
+      
     });
     setUserId(null);
     setAuthenticated(false);

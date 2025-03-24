@@ -3,6 +3,9 @@ package com.app.ugram.infrastructure.publication;
 import com.app.ugram.domain.exceptions.publication.PublicationNotFoundException;
 import com.app.ugram.domain.publication.Publication;
 import com.app.ugram.domain.publication.PublicationRepository;
+import com.app.ugram.domain.reaction.Reaction;
+import com.app.ugram.infrastructure.reaction.ReactionModel;
+import com.app.ugram.infrastructure.reaction.ReactionModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.data.domain.PageRequest;
 import org.springframework.data.domain.Pageable;
@@ -104,5 +107,16 @@ public class PostgresPublicationRepository implements PublicationRepository {
     @Override
     public void deleteAll() {
         client.deleteAll();
+    }
+
+    @Override
+    public void addReaction(Reaction reaction, UUID publicationId) {
+        ReactionModel reactionModel = ReactionModelMapper.from(reaction);
+        PublicationModel publicationModel = client.findById(publicationId.toString())
+            .orElseThrow(() -> new PublicationNotFoundException(publicationId));
+        reactionModel.setPublication(publicationModel);
+        publicationModel.getReactions().add(reactionModel);
+
+        client.save(publicationModel);
     }
 }
