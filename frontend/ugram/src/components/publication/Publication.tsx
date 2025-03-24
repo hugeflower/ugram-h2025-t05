@@ -52,7 +52,7 @@ function Publication(props: Props) {
         </div>
         <div className={"pl-1 text-amber-50 font-[Roboto] font-normal text-md "}>{props.publication.description}</div>
         <div className={"flex flex-row gap-2 pt-3"}>
-          <CommentButton onClick={handleCommentButton} publicationId={props.publication.id} />
+          <CommentButton onClick={handleCommentButton} />
           <ReactionButton />
         </div>
 
