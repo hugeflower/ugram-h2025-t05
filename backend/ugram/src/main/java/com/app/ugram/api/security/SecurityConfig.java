@@ -47,8 +47,6 @@ public class SecurityConfig {
             //.logoutSuccessUrl("https://d2ot6lpz34r7nx.cloudfront.net/login")
             .invalidateHttpSession(true)
             .clearAuthentication(true)
-            .deleteCookies("JSESSIONID")
-            .deleteCookies("id_token")
             .permitAll());
         return http.build();
     }

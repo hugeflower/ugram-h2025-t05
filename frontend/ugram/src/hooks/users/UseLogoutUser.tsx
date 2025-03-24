@@ -12,7 +12,7 @@ async function logoutUser(setUserId: { (id: string | null): void }, setAuthentic
       headers: {
         Authorization: createBearerToken(),
       },
-      
+      mode: "no-cors",
     });
     setUserId(null);
     setAuthenticated(false);
