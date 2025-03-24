@@ -22,7 +22,6 @@ public class ReactionModel {
     }
 
     public ReactionModel() {
-
     }
 
     public String getId() {

@@ -7,7 +7,6 @@ import com.app.ugram.domain.time.UTCDateTime;
 import com.app.ugram.domain.user.UserName;
 import com.app.ugram.domain.utils.Url;
 
-import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
