@@ -3,6 +3,7 @@ import { z } from "zod";
 type CommentSchema = {
   id: string;
   ownerId: string;
+  userName: string;
   content: string;
   creationDateTime: string;
 };

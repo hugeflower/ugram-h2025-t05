@@ -13,7 +13,7 @@ public class PublicationMapper {
     public static PublicationResponse from(Publication publication) {
         List<MentionResponse> mentions = MentionMapper.from(publication.getMentions());
         List<TagResponse> tags = TagMapper.from(publication.getTags());
-        List<CommentResponse> comments = CommentMapper.from(publication.getComments());
+        List<CommentResponse> comments = CommentMapper.from(publication.getComments(), publication.getUserName());
 
         return new PublicationResponse(
             publication.getId().toString(),
