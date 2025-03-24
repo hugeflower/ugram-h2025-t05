@@ -12,7 +12,8 @@ public class CookieFactory {
             .secure(true)
             .path("/")
             .sameSite("None")
-            .domain("d2ot6lpz34r7nx.cloudfront.net")
+//            .domain("d2ot6lpz34r7nx.cloudfront.net")
+//            .domain("http://localhost")
             .maxAge(3600)
             .build();
     }

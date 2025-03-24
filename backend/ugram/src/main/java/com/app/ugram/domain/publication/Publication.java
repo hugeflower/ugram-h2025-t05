@@ -1,5 +1,6 @@
 package com.app.ugram.domain.publication;
 
+import com.app.ugram.domain.comment.Comment;
 import com.app.ugram.domain.mention.Mention;
 import com.app.ugram.domain.tag.Tag;
 import com.app.ugram.domain.time.UTCDateTime;
@@ -13,14 +14,15 @@ public class Publication {
     private final UUID id;
     private final UUID userId;
     private final UserName userName;
-    private Url pictureUrl;
     private final UTCDateTime creationDate;
+    private Url pictureUrl;
     private Description description;
     private List<Tag> tags;
     private List<Mention> mentions;
+    private List<Comment> comments;
 
     private Publication(UUID id, UUID userId, UserName userName, Description description,
-                        List<Tag> tags, Url pictureUrl, List<Mention> mentions, UTCDateTime creationDate) {
+                        List<Tag> tags, Url pictureUrl, List<Mention> mentions, List<Comment> comments, UTCDateTime creationDate) {
         this.id = id;
         this.userId = userId;
         this.userName = userName;
@@ -28,19 +30,23 @@ public class Publication {
         this.tags = tags;
         this.pictureUrl = pictureUrl;
         this.mentions = mentions;
+        this.comments = comments;
         this.creationDate = creationDate;
     }
 
     public static Publication createNew(UUID userId, UserName userName, Description description, List<Tag> tags, Url pictureUrl, List<Mention> mentions,
                                         UTCDateTime creationDate) {
         UUID id = UUID.randomUUID();
-        return new Publication(id, userId, userName, description, tags, pictureUrl, mentions, creationDate);
+        List<Comment> emptyComments = List.of();
+
+        return new Publication(id, userId, userName, description, tags, pictureUrl, mentions, emptyComments, creationDate);
     }
 
     public static Publication createWithId(UUID id, UUID userId, UserName userName, Description description,
                                            List<Tag> tags, Url pictureUrl, List<Mention> mentions,
+                                           List<Comment> comments,
                                            UTCDateTime creationDate) {
-        return new Publication(id, userId, userName, description, tags, pictureUrl, mentions, creationDate);
+        return new Publication(id, userId, userName, description, tags, pictureUrl, mentions, comments, creationDate);
     }
 
     public UUID getId() {
@@ -75,6 +81,10 @@ public class Publication {
         return pictureUrl;
     }
 
+    public void setPictureUrl(Url pictureUrl) {
+        this.pictureUrl = pictureUrl;
+    }
+
     public List<Mention> getMentions() {
         return mentions;
     }
@@ -83,11 +93,15 @@ public class Publication {
         this.mentions = mentions;
     }
 
-    public UTCDateTime getCreationDate() {
-        return creationDate;
+    public List<Comment> getComments() {
+        return comments;
     }
 
-    public void setPictureUrl(Url pictureUrl) {
-        this.pictureUrl = pictureUrl;
+    public void setComments(List<Comment> comments) {
+        this.comments = comments;
+    }
+
+    public UTCDateTime getCreationDate() {
+        return creationDate;
     }
 }
