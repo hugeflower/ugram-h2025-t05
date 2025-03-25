@@ -73,7 +73,10 @@ public class PublicationService {
 
     @Transactional
     public void addReaction(Reaction reaction, UUID publicationId) {
-        publicationRepository.addReaction(reaction, publicationId);
+        Publication publication = getPublicationById(publicationId);
+        if (!publication.getReactions().contains(reaction)) {
+            publicationRepository.addReaction(reaction, publicationId);
+        }
     }
 
 }

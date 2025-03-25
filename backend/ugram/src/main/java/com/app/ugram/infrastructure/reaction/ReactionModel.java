@@ -9,15 +9,17 @@ public class ReactionModel {
     @Id
     private String id;
     private String ownerId;
+    private String ownerUsername;
     private String creationDateTime;
 
     @ManyToOne(fetch = FetchType.LAZY)
     @JoinColumn(name = "publication_id")
     private PublicationModel publication;
 
-    public ReactionModel(String id, String ownerId, String creationDateTime) {
+    public ReactionModel(String id, String ownerId, String ownerUsername, String creationDateTime) {
         this.id = id;
         this.ownerId = ownerId;
+        this.ownerUsername = ownerUsername;
         this.creationDateTime = creationDateTime;
     }
 
@@ -30,6 +32,10 @@ public class ReactionModel {
 
     public String getOwnerId() {
         return ownerId;
+    }
+
+    public String getOwnerUsername() {
+        return ownerUsername;
     }
 
     public String getCreationDateTime() {

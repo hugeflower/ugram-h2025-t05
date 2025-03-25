@@ -40,6 +40,7 @@ public class PublicationModelMapper {
         // sets database relationships
         tagModels.forEach(tagModel -> tagModel.setPublication(publicationModel));
         mentionModels.forEach(mentionModel -> mentionModel.setPublication(publicationModel));
+        reactionModels.forEach(reactionModel -> reactionModel.setPublication(publicationModel));
         publicationModel.setTags(tagModels);
         publicationModel.setMentions(mentionModels);
         publicationModel.setReactions(reactionModels);

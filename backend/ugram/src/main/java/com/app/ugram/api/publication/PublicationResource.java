@@ -102,7 +102,7 @@ public class PublicationResource {
     @PostMapping("/reactions")
     public ResponseEntity<String> addReactionToPublication(@RequestBody ReactionRequest request) {
         User currentUser = userService.getCurrentUser();
-        Reaction reaction = ReactionBuilder.build(currentUser.getId());
+        Reaction reaction = ReactionBuilder.build(currentUser.getId(), currentUser.getUserName().toString());
         UUID publicationId = UUID.fromString(request.publicationId());
 
         service.addReaction(reaction, publicationId);

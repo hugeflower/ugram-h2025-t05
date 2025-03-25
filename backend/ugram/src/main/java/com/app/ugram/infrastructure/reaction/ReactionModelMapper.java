@@ -11,6 +11,7 @@ public class ReactionModelMapper {
         return new ReactionModel(
             reaction.getId().toString(),
             reaction.getOwnerId().toString(),
+            reaction.getOwnerUsername(),
             reaction.getCreationDateTime().toString());
     }
 
@@ -19,6 +20,6 @@ public class ReactionModelMapper {
         UUID ownerId = UUID.fromString(reactionModel.getOwnerId());
         UTCDateTime creationDateTime = new UTCDateTime(Instant.parse(reactionModel.getCreationDateTime()));
 
-        return Reaction.createWithId(id, ownerId, creationDateTime);
+        return Reaction.createWithId(id, ownerId, reactionModel.getOwnerUsername(), creationDateTime);
     }
 }
