@@ -1,4 +1,4 @@
 package com.app.ugram.api.publication.response;
 
-public record ReactionResponse(String id, String userId, String username, String creationDateTime) {
+public record ReactionResponse(String id, String userId, String userName, String creationDateTime) {
 }

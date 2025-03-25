@@ -1,6 +1,7 @@
 import { MentionSchema, CreateMentionSchema } from "@/api/schemas/publications/mentionSchema.ts";
 import { TagSchema, CreateTagSchema } from "@/api/schemas/publications/tagSchema.ts";
 import { z } from "zod";
+import { ReactionSchema } from "@/api/schemas/publications/reactionSchema.ts";
 
 type PublicationSchema = {
   id: string;
@@ -10,6 +11,7 @@ type PublicationSchema = {
   pictureUrl: string;
   tags: TagSchema[];
   mentions: MentionSchema[];
+  reactions: ReactionSchema[];
   creationDate: string;
 };
 

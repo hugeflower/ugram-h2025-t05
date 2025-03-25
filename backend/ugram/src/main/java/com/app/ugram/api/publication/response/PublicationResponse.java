@@ -10,6 +10,6 @@ public record PublicationResponse(
     String pictureUrl,
     List<TagResponse> tags,
     List<MentionResponse> mentions,
-    List<ReactionResponse> responses,
+    List<ReactionResponse> reactions,
     String creationDate) {
 }
