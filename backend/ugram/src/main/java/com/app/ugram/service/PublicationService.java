@@ -74,7 +74,8 @@ public class PublicationService {
     @Transactional
     public void addReaction(Reaction reaction, UUID publicationId, UUID userId) {
         Publication publication = getPublicationById(publicationId);
-        boolean alreadyLikedByCurrentUser = publication.getReactions().stream().anyMatch(publicationReaction -> publicationReaction.getOwnerId().equals(userId));
+        boolean alreadyLikedByCurrentUser = publication.getReactions().stream()
+            .anyMatch(publicationReaction -> publicationReaction.getOwnerId().equals(userId));
         if (!alreadyLikedByCurrentUser) {
             publicationRepository.addReaction(reaction, publicationId);
         }
