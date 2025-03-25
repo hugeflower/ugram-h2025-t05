@@ -102,7 +102,7 @@ public class PublicationResource {
     @PostMapping("/comments")
     public ResponseEntity<String> addCommentToPublication(@RequestBody CommentRequest request) {
         User currentUser = userService.getCurrentUser();
-        Comment comment = CommentBuilder.build(request, currentUser.getId());
+        Comment comment = CommentBuilder.build(request, currentUser.getUserName());
         UUID publicationId = UUID.fromString(request.publicationId());
 
         service.addComment(comment, publicationId);

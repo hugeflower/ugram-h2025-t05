@@ -8,7 +8,7 @@ import jakarta.persistence.*;
 public class CommentModel {
     @Id
     private String id;
-    private String ownerId;
+    private String userName;
     private String content;
     private String creationDateTime;
 
@@ -16,9 +16,9 @@ public class CommentModel {
     @JoinColumn(name = "publication_id")
     private PublicationModel publication;
 
-    public CommentModel(String id, String ownerId, String content, String creationDateTime) {
+    public CommentModel(String id, String userName, String content, String creationDateTime) {
         this.id = id;
-        this.ownerId = ownerId;
+        this.userName = userName;
         this.content = content;
         this.creationDateTime = creationDateTime;
     }
@@ -30,8 +30,8 @@ public class CommentModel {
         return id;
     }
 
-    public String getOwnerId() {
-        return ownerId;
+    public String getUserName() {
+        return userName;
     }
 
     public String getContent() {

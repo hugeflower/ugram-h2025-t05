@@ -7,16 +7,15 @@ import com.app.ugram.domain.user.UserName;
 import java.util.List;
 
 public class CommentMapper {
-    public static CommentResponse from(Comment comment, UserName userName) {
+    public static CommentResponse from(Comment comment) {
         return new CommentResponse(
             comment.getId().toString(),
-            comment.getOwnerId().toString(),
+            comment.getUserName().toString(),
             comment.getContent().toString(),
-            userName.toString(),
             comment.getCreationDateTime().toString());
     }
 
     public static List<CommentResponse> from(List<Comment> comments, UserName userName) {
-        return comments.stream().map(comment -> CommentMapper.from(comment, userName)).toList();
+        return comments.stream().map(CommentMapper::from).toList();
     }
 }
