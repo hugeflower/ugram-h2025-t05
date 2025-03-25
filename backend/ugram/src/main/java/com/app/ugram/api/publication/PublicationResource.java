@@ -105,7 +105,7 @@ public class PublicationResource {
         Reaction reaction = ReactionBuilder.build(currentUser.getId(), currentUser.getUserName().toString());
         UUID publicationId = UUID.fromString(request.publicationId());
 
-        service.addReaction(reaction, publicationId);
+        service.addReaction(reaction, publicationId, currentUser.getId());
         URI location = URI.create(String.format("/publications/reactions/%s", reaction.getId().toString()));
 
         return ResponseEntity.created(location).build();
