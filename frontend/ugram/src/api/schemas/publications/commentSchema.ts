@@ -9,7 +9,7 @@ type CommentSchema = {
 
 const CreateCommentSchema = z.object({
   publicationId: z.string(),
-  content: z.string().max(100, "Comment cannot exceed 100 characters"),
+  content: z.string().min(1).max(100, "Comment cannot exceed 100 characters"),
 });
 
 type CreateCommentInput = z.infer<typeof CreateCommentSchema>;
