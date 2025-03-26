@@ -6,6 +6,8 @@ import { PublicationOptionsMenu } from "@/components/publication/PublicationOpti
 import { Dialog, DialogBody } from "@material-tailwind/react";
 import { useState } from "react";
 import { useUser } from "@/contexts/UserContext.tsx";
+import {UButton} from "@/components/system/UButton.tsx";
+import {redirect, useNavigate} from "react-router";
 
 interface Props {
   publication: PublicationSchema;
@@ -14,6 +16,7 @@ interface Props {
 function Publication(props: Props) {
   const [open, setOpen] = useState(false);
   const handleOpen = () => setOpen(!open);
+  const navigate = useNavigate();
 
   return (
     <>
@@ -24,6 +27,7 @@ function Publication(props: Props) {
           </div>
         </DialogBody>
       </Dialog>
+      <UButton text={"Click me!"} onClick={() => navigate(`/publication?id=${props.publication.id}`)} />
       <div>
         <div className={"p-1 h-10"}>
           <div className="float-end">{props.publication.userId === useUser().userId && <PublicationOptionsMenu publication={props.publication} />}</div>
