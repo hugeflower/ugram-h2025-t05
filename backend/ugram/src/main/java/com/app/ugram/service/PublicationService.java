@@ -1,5 +1,6 @@
 package com.app.ugram.service;
 
+import com.app.ugram.domain.comment.Comment;
 import com.app.ugram.domain.picture.PublicationPictureData;
 import com.app.ugram.domain.publication.Publication;
 import com.app.ugram.domain.publication.PublicationRepository;
@@ -70,4 +71,8 @@ public class PublicationService {
         return publicationRepository.findLatest(page, limit);
     }
 
+    @Transactional
+    public void addComment(Comment comment, UUID publicationId) {
+        publicationRepository.addComment(comment, publicationId);
+    }
 }

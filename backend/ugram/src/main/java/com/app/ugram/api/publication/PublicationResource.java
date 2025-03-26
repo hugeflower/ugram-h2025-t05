@@ -1,9 +1,12 @@
 package com.app.ugram.api.publication;
 
+import com.app.ugram.api.publication.builder.CommentBuilder;
 import com.app.ugram.api.publication.builder.PublicationBuilder;
 import com.app.ugram.api.publication.mapper.PublicationMapper;
+import com.app.ugram.api.publication.request.CommentRequest;
 import com.app.ugram.api.publication.request.PublicationRequest;
 import com.app.ugram.api.publication.response.PublicationResponse;
+import com.app.ugram.domain.comment.Comment;
 import com.app.ugram.domain.publication.Publication;
 import com.app.ugram.domain.user.User;
 import com.app.ugram.service.PublicationService;
@@ -92,6 +95,18 @@ public class PublicationResource {
         Publication publication = PublicationBuilder.build(request, currentUser.getId(), currentUser.getUserName());
         service.create(publication, publicationPicture);
         URI location = URI.create(String.format("/publications/%s", publication.getId().toString()));
+
+        return ResponseEntity.created(location).build();
+    }
+
+    @PostMapping("/comments")
+    public ResponseEntity<String> addCommentToPublication(@RequestBody CommentRequest request) {
+        User currentUser = userService.getCurrentUser();
+        Comment comment = CommentBuilder.build(request, currentUser.getUserName());
+        UUID publicationId = UUID.fromString(request.publicationId());
+
+        service.addComment(comment, publicationId);
+        URI location = URI.create(String.format("/publications/comments/%s", comment.getId().toString()));
 
         return ResponseEntity.created(location).build();
     }
