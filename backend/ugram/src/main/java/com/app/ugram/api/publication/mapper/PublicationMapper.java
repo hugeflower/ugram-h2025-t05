@@ -1,5 +1,6 @@
 package com.app.ugram.api.publication.mapper;
 
+import com.app.ugram.api.publication.response.CommentResponse;
 import com.app.ugram.api.publication.response.MentionResponse;
 import com.app.ugram.api.publication.response.PublicationResponse;
 import com.app.ugram.api.publication.response.TagResponse;
@@ -12,6 +13,7 @@ public class PublicationMapper {
     public static PublicationResponse from(Publication publication) {
         List<MentionResponse> mentions = MentionMapper.from(publication.getMentions());
         List<TagResponse> tags = TagMapper.from(publication.getTags());
+        List<CommentResponse> comments = CommentMapper.from(publication.getComments(), publication.getUserName());
 
         return new PublicationResponse(
             publication.getId().toString(),
@@ -21,6 +23,7 @@ public class PublicationMapper {
             publication.getPictureUrl().toString(),
             tags,
             mentions,
+            comments,
             publication.getCreationDate().toString(DateTimeFormatter.ISO_ZONED_DATE_TIME));
     }
 

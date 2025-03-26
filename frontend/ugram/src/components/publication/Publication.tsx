@@ -6,6 +6,10 @@ import { PublicationOptionsMenu } from "@/components/publication/PublicationOpti
 import { Dialog, DialogBody } from "@material-tailwind/react";
 import { useState } from "react";
 import { useUser } from "@/contexts/UserContext.tsx";
+import { CommentButton } from "@/components/publication/CommentButton.tsx";
+import { ReactionButton } from "@/components/publication/ReactionButton.tsx";
+import { useCreatePublicationComment } from "@/hooks/publications/UseCreatePublicationComment.tsx";
+import { CreateCommentInput } from "@/api/schemas/publications/commentSchema.ts";
 
 interface Props {
   publication: PublicationSchema;
@@ -13,7 +17,18 @@ interface Props {
 
 function Publication(props: Props) {
   const [open, setOpen] = useState(false);
+  const { mutate } = useCreatePublicationComment();
+
   const handleOpen = () => setOpen(!open);
+
+  function handleCommentButton() {
+    const body: CreateCommentInput = {
+      publicationId: props.publication.id,
+      content: "J'aime les Ghoules",
+    };
+
+    mutate(body);
+  }
 
   return (
     <>
@@ -36,6 +51,11 @@ function Publication(props: Props) {
           <span>{props.publication.creationDate.split("T")[0]}</span>
         </div>
         <div className={"pl-1 text-amber-50 font-[Roboto] font-normal text-md "}>{props.publication.description}</div>
+        <div className={"flex flex-row gap-2 pt-3"}>
+          <CommentButton onClick={handleCommentButton} />
+          <ReactionButton />
+        </div>
+
         <div className={"pl-1"}>
           <PublicationMentions mentions={props.publication.mentions} />
         </div>
