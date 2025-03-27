@@ -44,7 +44,8 @@ public class SecurityConfig {
         );
         http.logout(logout -> logout
             .logoutUrl("/logout")
-            //.logoutSuccessUrl("https://d2ot6lpz34r7nx.cloudfront.net/login")
+//            .logoutSuccessUrl("https://d2ot6lpz34r7nx.cloudfront.net/")
+            .logoutSuccessUrl("http://localhost:5173")
             .invalidateHttpSession(true)
             .clearAuthentication(true)
             .permitAll());
@@ -54,6 +55,7 @@ public class SecurityConfig {
     @Bean
     CorsConfigurationSource corsConfigurationSource() {
         CorsConfiguration configuration = new CorsConfiguration();
+//        configuration.setAllowedOrigins(List.of("https://d2ot6lpz34r7nx.cloudfront.net"));
         configuration.setAllowedOrigins(List.of("http://localhost:5173"));
         configuration.setAllowedMethods(List.of("GET", "POST", "PUT", "DELETE", "OPTIONS", "HEAD"));
         configuration.setAllowedHeaders(List.of("*", "Origin", "Content-Type", "Accept", "Authorization"));

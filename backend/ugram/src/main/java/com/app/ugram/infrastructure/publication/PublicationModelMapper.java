@@ -1,5 +1,6 @@
 package com.app.ugram.infrastructure.publication;
 
+import com.app.ugram.domain.comment.Comment;
 import com.app.ugram.domain.mention.Mention;
 import com.app.ugram.domain.publication.Description;
 import com.app.ugram.domain.publication.Publication;
@@ -8,6 +9,8 @@ import com.app.ugram.domain.tag.Tag;
 import com.app.ugram.domain.time.UTCDateTime;
 import com.app.ugram.domain.user.UserName;
 import com.app.ugram.domain.utils.Url;
+import com.app.ugram.infrastructure.comment.CommentModel;
+import com.app.ugram.infrastructure.comment.CommentModelMapper;
 import com.app.ugram.infrastructure.mention.MentionModel;
 import com.app.ugram.infrastructure.mention.MentionModelMapper;
 import com.app.ugram.infrastructure.reaction.ReactionModel;
@@ -35,14 +38,17 @@ public class PublicationModelMapper {
 
         List<TagModel> tagModels = publication.getTags().stream().map(TagModelMapper::from).toList();
         List<MentionModel> mentionModels = publication.getMentions().stream().map(MentionModelMapper::from).toList();
+        List<CommentModel> commentModels = publication.getComments().stream().map(CommentModelMapper::from).toList();
         List<ReactionModel> reactionModels = publication.getReactions().stream().map(ReactionModelMapper::from).toList();
 
         // sets database relationships
         tagModels.forEach(tagModel -> tagModel.setPublication(publicationModel));
         mentionModels.forEach(mentionModel -> mentionModel.setPublication(publicationModel));
+        commentModels.forEach(commentModel -> commentModel.setPublication(publicationModel));
         reactionModels.forEach(reactionModel -> reactionModel.setPublication(publicationModel));
         publicationModel.setTags(tagModels);
         publicationModel.setMentions(mentionModels);
+        publicationModel.setComments(commentModels);
         publicationModel.setReactions(reactionModels);
 
         return publicationModel;
@@ -57,6 +63,7 @@ public class PublicationModelMapper {
         UTCDateTime creationDate = new UTCDateTime(Instant.parse(model.getCreationDate()));
         List<Tag> tags = model.getTags().stream().map(TagModelMapper::from).toList();
         List<Mention> mentions = model.getMentions().stream().map(MentionModelMapper::from).toList();
+        List<Comment> comments = model.getComments().stream().map(CommentModelMapper::from).toList();
         List<Reaction> reactions = model.getReactions().stream().map(ReactionModelMapper::from).toList();
 
         return Publication.createWithId(
@@ -67,6 +74,7 @@ public class PublicationModelMapper {
             tags,
             pictureUrl,
             mentions,
+            comments,
             reactions,
             creationDate
         );

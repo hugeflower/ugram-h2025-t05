@@ -1,5 +1,6 @@
 package com.app.ugram.domain.publication;
 
+import com.app.ugram.domain.comment.Comment;
 import com.app.ugram.domain.reaction.Reaction;
 
 import java.util.List;
@@ -25,6 +26,8 @@ public interface PublicationRepository {
     List<Publication> findByTag(String description, int page, int limit);
 
     void deleteAll(); // for admin purpose
+
+    void addComment(Comment comment, UUID publicationId);
 
     void addReaction(Reaction reaction, UUID publicationId);
 }
