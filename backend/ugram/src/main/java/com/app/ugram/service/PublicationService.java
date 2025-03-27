@@ -4,6 +4,7 @@ import com.app.ugram.domain.comment.Comment;
 import com.app.ugram.domain.picture.PublicationPictureData;
 import com.app.ugram.domain.publication.Publication;
 import com.app.ugram.domain.publication.PublicationRepository;
+import com.app.ugram.domain.reaction.Reaction;
 import com.app.ugram.domain.utils.Url;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -75,4 +76,15 @@ public class PublicationService {
     public void addComment(Comment comment, UUID publicationId) {
         publicationRepository.addComment(comment, publicationId);
     }
+
+    @Transactional
+    public void addReaction(Reaction reaction, UUID publicationId, UUID userId) {
+        Publication publication = getPublicationById(publicationId);
+        boolean alreadyLikedByCurrentUser = publication.getReactions().stream()
+            .anyMatch(publicationReaction -> publicationReaction.getOwnerId().equals(userId));
+        if (!alreadyLikedByCurrentUser) {
+            publicationRepository.addReaction(reaction, publicationId);
+        }
+    }
+
 }

@@ -2,6 +2,7 @@ package com.app.ugram.domain.publication;
 
 import com.app.ugram.domain.comment.Comment;
 import com.app.ugram.domain.mention.Mention;
+import com.app.ugram.domain.reaction.Reaction;
 import com.app.ugram.domain.tag.Tag;
 import com.app.ugram.domain.time.UTCDateTime;
 import com.app.ugram.domain.user.UserName;
@@ -20,9 +21,10 @@ public class Publication {
     private List<Tag> tags;
     private List<Mention> mentions;
     private List<Comment> comments;
+    private List<Reaction> reactions;
 
     private Publication(UUID id, UUID userId, UserName userName, Description description,
-                        List<Tag> tags, Url pictureUrl, List<Mention> mentions, List<Comment> comments, UTCDateTime creationDate) {
+                        List<Tag> tags, Url pictureUrl, List<Mention> mentions, List<Comment> comments, List<Reaction> reactions, UTCDateTime creationDate) {
         this.id = id;
         this.userId = userId;
         this.userName = userName;
@@ -31,6 +33,7 @@ public class Publication {
         this.pictureUrl = pictureUrl;
         this.mentions = mentions;
         this.comments = comments;
+        this.reactions = reactions;
         this.creationDate = creationDate;
     }
 
@@ -38,15 +41,15 @@ public class Publication {
                                         UTCDateTime creationDate) {
         UUID id = UUID.randomUUID();
         List<Comment> emptyComments = List.of();
-
-        return new Publication(id, userId, userName, description, tags, pictureUrl, mentions, emptyComments, creationDate);
+        List<Reaction> noReactions = List.of();
+        return new Publication(id, userId, userName, description, tags, pictureUrl, mentions, emptyComments, noReactions, creationDate);
     }
 
     public static Publication createWithId(UUID id, UUID userId, UserName userName, Description description,
                                            List<Tag> tags, Url pictureUrl, List<Mention> mentions,
-                                           List<Comment> comments,
+                                           List<Comment> comments, List<Reaction> reactions,
                                            UTCDateTime creationDate) {
-        return new Publication(id, userId, userName, description, tags, pictureUrl, mentions, comments, creationDate);
+        return new Publication(id, userId, userName, description, tags, pictureUrl, mentions, comments, reactions, creationDate);
     }
 
     public UUID getId() {
@@ -103,5 +106,9 @@ public class Publication {
 
     public UTCDateTime getCreationDate() {
         return creationDate;
+    }
+
+    public List<Reaction> getReactions() {
+        return reactions;
     }
 }
