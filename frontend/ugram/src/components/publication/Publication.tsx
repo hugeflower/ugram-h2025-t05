@@ -6,8 +6,8 @@ import { PublicationOptionsMenu } from "@/components/publication/PublicationOpti
 import { Dialog, DialogBody } from "@material-tailwind/react";
 import { useState } from "react";
 import { useUser } from "@/contexts/UserContext.tsx";
-import {UButton} from "@/components/system/UButton.tsx";
-import {redirect, useNavigate} from "react-router";
+import { UButton } from "@/components/system/UButton.tsx";
+import { useNavigate } from "react-router";
 import { CommentButton } from "@/components/publication/CommentButton.tsx";
 import { ReactionButton } from "@/components/publication/ReactionButton.tsx";
 import { useCreatePublicationComment } from "@/hooks/publications/UseCreatePublicationComment.tsx";
