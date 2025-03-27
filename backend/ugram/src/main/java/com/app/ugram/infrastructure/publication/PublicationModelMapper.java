@@ -33,6 +33,7 @@ public class PublicationModelMapper {
             publication.getCreationDate().toString(),
             null,
             null,
+            null,
             null
         );
 

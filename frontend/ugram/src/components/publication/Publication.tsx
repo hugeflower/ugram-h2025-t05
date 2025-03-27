@@ -10,7 +10,6 @@ import { CommentButton } from "@/components/publication/CommentButton.tsx";
 import { ReactionButton } from "@/components/publication/ReactionButton.tsx";
 import { useCreatePublicationComment } from "@/hooks/publications/UseCreatePublicationComment.tsx";
 import { CreateCommentInput } from "@/api/schemas/publications/commentSchema.ts";
-import { HeartIcon } from "@heroicons/react/16/solid";
 import { useAddPublicationReaction } from "@/hooks/publications/UseAddPublicationReaction.tsx";
 
 interface Props {
@@ -19,14 +18,14 @@ interface Props {
 
 function Publication(props: Props) {
   const [open, setOpen] = useState(false);
-  const { mutate } = useCreatePublicationComment();
   const handleOpen = () => setOpen(!open);
   const [reacted, setReacted] = useState(false);
-  const { mutate } = useAddPublicationReaction();
+  const { mutate: mutateReaction } = useAddPublicationReaction();
+  const { mutate: mutateComment } = useCreatePublicationComment();
   const { userId } = useUser();
 
   function handleReaction() {
-    mutate(props.publication.id);
+    mutateReaction(props.publication.id);
   }
 
   useEffect(() => {
@@ -43,7 +42,7 @@ function Publication(props: Props) {
       content: "J'aime les Ghoules",
     };
 
-    mutate(body);
+    mutateComment(body);
   }
 
   return (
@@ -69,16 +68,12 @@ function Publication(props: Props) {
         <div className={"pl-1 text-amber-50 font-[Roboto] font-normal text-md "}>{props.publication.description}</div>
         <div className={"flex flex-row gap-2 pt-3"}>
           <CommentButton onClick={handleCommentButton} />
-          <ReactionButton />
+          <span>{props.publication.comments.length}</span>
+          <ReactionButton onClick={handleReaction} reacted={reacted} />
+          <span>{props.publication.reactions.length}</span>
         </div>
-
         <div className={"pl-1"}>
           <PublicationMentions mentions={props.publication.mentions} />
-        </div>
-        <div className={"flex flex-row gap-2 pt-3"}>
-          <div className={"cursor-pointer"} onClick={handleReaction}>
-            <HeartIcon className="size-6" color={reacted ? "red" : "white"} />
-          </div>
         </div>
         <div className={"pl-1"}>
           <PublicationTags tags={props.publication.tags} />
