@@ -1,0 +1,56 @@
+package com.app.ugram.api.notification;
+
+import com.app.ugram.api.notification.builder.NotificationBuilder;
+import com.app.ugram.api.notification.mapper.NotificationMapper;
+import com.app.ugram.api.notification.request.NotificationRequest;
+import com.app.ugram.api.notification.response.NotificationResponse;
+import com.app.ugram.domain.notification.Notification;
+import com.app.ugram.service.NotificationService;
+import org.springframework.beans.factory.annotation.Autowired;
+import org.springframework.http.ResponseEntity;
+import org.springframework.web.bind.annotation.*;
+
+import java.net.URI;
+import java.util.List;
+import java.util.UUID;
+
+@RestController
+@RequestMapping("/notifications")
+public class NotificationResource {
+    private final NotificationService service;
+
+    @Autowired
+    public NotificationResource(NotificationService notificationService) {
+        this.service = notificationService;
+    }
+
+    @PostMapping("")
+    public ResponseEntity<String> createNotification(@RequestBody NotificationRequest request) {
+        Notification notification = NotificationBuilder.build(request);
+        service.createNotification(notification);
+        URI location = URI.create(String.format("/notification/%s", notification.getId().toString()));
+
+        return ResponseEntity.created(location).build();
+    }
+
+    @PutMapping("/{id}/seen")
+    public ResponseEntity<Void> setSeenNotification(@PathVariable UUID id) {
+        Notification notification = service.getNotificationById(id);
+        notification.setSeen(true);
+        service.updateNotification(notification);
+
+        return ResponseEntity.noContent().build();
+    }
+
+    @GetMapping("/unseen/{userId}")
+    public ResponseEntity<List<NotificationResponse>> getUnseenNotificationsByUserId(
+        @PathVariable UUID userId,
+        @RequestParam(value = "page", defaultValue = "0") int page,
+        @RequestParam(value = "limit", defaultValue = "20") int limit
+    ) {
+        List<Notification> notifications = service.getUnseenNotificationsByUserId(userId, page, limit);
+        List<NotificationResponse> response = NotificationMapper.from(notifications);
+
+        return ResponseEntity.ok(response);
+    }
+}
