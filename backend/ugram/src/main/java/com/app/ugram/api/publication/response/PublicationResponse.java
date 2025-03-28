@@ -11,5 +11,6 @@ public record PublicationResponse(
     List<TagResponse> tags,
     List<MentionResponse> mentions,
     List<CommentResponse> comments,
+    List<ReactionResponse> reactions,
     String creationDate) {
 }

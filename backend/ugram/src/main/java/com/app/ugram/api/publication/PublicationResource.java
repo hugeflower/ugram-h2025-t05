@@ -2,12 +2,15 @@ package com.app.ugram.api.publication;
 
 import com.app.ugram.api.publication.builder.CommentBuilder;
 import com.app.ugram.api.publication.builder.PublicationBuilder;
+import com.app.ugram.api.publication.builder.ReactionBuilder;
 import com.app.ugram.api.publication.mapper.PublicationMapper;
 import com.app.ugram.api.publication.request.CommentRequest;
 import com.app.ugram.api.publication.request.PublicationRequest;
+import com.app.ugram.api.publication.request.ReactionRequest;
 import com.app.ugram.api.publication.response.PublicationResponse;
 import com.app.ugram.domain.comment.Comment;
 import com.app.ugram.domain.publication.Publication;
+import com.app.ugram.domain.reaction.Reaction;
 import com.app.ugram.domain.user.User;
 import com.app.ugram.service.PublicationService;
 import com.app.ugram.service.UserService;
@@ -107,6 +110,18 @@ public class PublicationResource {
 
         service.addComment(comment, publicationId);
         URI location = URI.create(String.format("/publications/comments/%s", comment.getId().toString()));
+
+        return ResponseEntity.created(location).build();
+    }
+
+    @PostMapping("/reactions")
+    public ResponseEntity<String> addReactionToPublication(@RequestBody ReactionRequest request) {
+        User currentUser = userService.getCurrentUser();
+        Reaction reaction = ReactionBuilder.build(currentUser.getId(), currentUser.getUserName().toString());
+        UUID publicationId = UUID.fromString(request.publicationId());
+
+        service.addReaction(reaction, publicationId, currentUser.getId());
+        URI location = URI.create(String.format("/publications/reactions/%s", reaction.getId().toString()));
 
         return ResponseEntity.created(location).build();
     }
