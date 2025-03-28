@@ -2,7 +2,7 @@ import { Menu } from "@/router/Menu";
 import { Logo } from "@/components/system/Logo.tsx";
 import { UModal } from "@/components/system/modal/UModal.tsx";
 import { UPlusRoundButton } from "@/components/system/UPlusRoundButton.tsx";
-import { PublicationCreationForm } from "@/components/publication/PublicationCreationForm.tsx";
+import { PublicationCreationForm } from "@/components/publication/inputs/PublicationCreationForm.tsx";
 import { useUser } from "@/contexts/UserContext.tsx";
 
 function Navigation({ children }: { children: React.ReactElement }) {

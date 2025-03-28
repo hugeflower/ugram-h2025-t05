@@ -1,5 +1,5 @@
 import { MentionSchema } from "@/api/schemas/publications/mentionSchema.ts";
-import { PublicationMention } from "@/components/publication/PublicationMention.tsx";
+import { PublicationMention } from "@/components/publication/mentions/PublicationMention.tsx";
 
 interface Props {
   mentions: MentionSchema[];
