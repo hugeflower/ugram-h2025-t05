@@ -8,10 +8,7 @@ import { useEffect, useState } from "react";
 import { useAddPublicationReaction } from "@/hooks/publications/UseAddPublicationReaction.tsx";
 import { useUser } from "@/contexts/UserContext.tsx";
 import { PaperAirplaneIcon } from "@heroicons/react/24/outline";
-import {
-  CreateCommentContentSchema,
-  CreateCommentInput,
-} from "@/api/schemas/publications/commentSchema.ts";
+import { CreateCommentContentSchema, CreateCommentInput } from "@/api/schemas/publications/commentSchema.ts";
 import { useCreatePublicationComment } from "@/hooks/publications/UseCreatePublicationComment.tsx";
 
 function PublicationInteraction() {
@@ -21,12 +18,12 @@ function PublicationInteraction() {
   const [inputError, setInputError] = useState("");
   const [reacted, setReacted] = useState(false);
   const { mutate: mutateReaction } = useAddPublicationReaction();
-  const { data: publication, isLoading } = useGetPublicationById(publicationId ?? "");
+  const { data: publication, isLoading } = useGetPublicationById(publicationId);
   const { mutate: mutateComment } = useCreatePublicationComment();
   const { userId } = useUser();
 
   function handleReaction() {
-    if (!reacted) {
+    if (!reacted && publication) {
       mutateReaction(publication.id);
     } else {
       setReacted(true);
@@ -35,30 +32,32 @@ function PublicationInteraction() {
 
   function handleCommentButton(e: React.FormEvent<HTMLFormElement>) {
     e.preventDefault();
-    const body: CreateCommentInput = {
-      publicationId: publication.id,
-      content: commentInput,
-    };
+    if (publication) {
+      const body: CreateCommentInput = {
+        publicationId: publication.id,
+        content: commentInput,
+      };
 
-    const validation = CreateCommentContentSchema.safeParse(commentInput);
-    if(!validation.success) {
-      setInputError(validation.error.issues[0].message);
-    }
-    else{
-      mutateComment(body);
-      setInputError("");
-      setCommentInput("");
+      const validation = CreateCommentContentSchema.safeParse(commentInput);
+      if (!validation.success) {
+        setInputError(validation.error.issues[0].message);
+      } else {
+        mutateComment(body);
+        setInputError("");
+        setCommentInput("");
+      }
     }
   }
 
   useEffect(() => {
-    if (publication.reactions) {
+    if (publication?.reactions) {
       const alreadyReacted: boolean = publication.reactions.some((reaction) => reaction.userId === userId);
       setReacted(alreadyReacted);
     }
-  }, [publication.reactions, userId]);
+  }, [publication?.reactions, userId]);
 
   return (
+    publication &&
     !isLoading && (
       <>
         <div className={"md:pt-20"}>
@@ -94,7 +93,7 @@ function PublicationInteraction() {
               </form>
 
               {inputError && <span className="text-red-500 text-xs h-10">{inputError}</span>}
-              <CommentsThread comments={publication?.comments}></CommentsThread>
+              <CommentsThread comments={publication.comments}></CommentsThread>
             </div>
           </div>
         </div>
