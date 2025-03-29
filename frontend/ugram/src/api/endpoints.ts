@@ -10,5 +10,8 @@ const description = "description";
 const pictures = "pictures";
 const login = "oauth2/authorization/google-client";
 const logout = "logout";
+const notifications = "notifications";
+const unseen = "unseen";
+const seen = "seen";
 
-export { host, users, publications, feed, pictures, searchByUsername, tag, description, login, logout, comments, reactions };
+export { host, users, publications, feed, pictures, searchByUsername, tag, description, login, logout, comments, reactions, notifications, unseen, seen };

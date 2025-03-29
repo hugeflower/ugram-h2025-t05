@@ -5,7 +5,9 @@ import com.app.ugram.api.notification.mapper.NotificationMapper;
 import com.app.ugram.api.notification.request.NotificationRequest;
 import com.app.ugram.api.notification.response.NotificationResponse;
 import com.app.ugram.domain.notification.Notification;
+import com.app.ugram.domain.user.User;
 import com.app.ugram.service.NotificationService;
+import com.app.ugram.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
@@ -18,10 +20,12 @@ import java.util.UUID;
 @RequestMapping("/notifications")
 public class NotificationResource {
     private final NotificationService service;
+    private final UserService userService;
 
     @Autowired
-    public NotificationResource(NotificationService notificationService) {
+    public NotificationResource(NotificationService notificationService, UserService userService) {
         this.service = notificationService;
+        this.userService = userService;
     }
 
     @PostMapping("")
@@ -42,13 +46,13 @@ public class NotificationResource {
         return ResponseEntity.noContent().build();
     }
 
-    @GetMapping("/unseen/{userId}")
+    @GetMapping("/unseen")
     public ResponseEntity<List<NotificationResponse>> getUnseenNotificationsByUserId(
-        @PathVariable UUID userId,
         @RequestParam(value = "page", defaultValue = "0") int page,
         @RequestParam(value = "limit", defaultValue = "20") int limit
     ) {
-        List<Notification> notifications = service.getUnseenNotificationsByUserId(userId, page, limit);
+        User currentUser = userService.getCurrentUser();
+        List<Notification> notifications = service.getUnseenNotificationsByUserId(currentUser.getId(), page, limit);
         List<NotificationResponse> response = NotificationMapper.from(notifications);
 
         return ResponseEntity.ok(response);
