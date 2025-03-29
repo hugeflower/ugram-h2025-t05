@@ -3,3 +3,4 @@
 frontend/ugram/node_modules
 .env
 .vscode/
+/backend/.jpb

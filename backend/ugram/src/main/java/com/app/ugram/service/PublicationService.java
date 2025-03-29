@@ -1,6 +1,8 @@
 package com.app.ugram.service;
 
 import com.app.ugram.domain.comment.Comment;
+import com.app.ugram.domain.notification.Notification;
+import com.app.ugram.domain.notification.NotificationType;
 import com.app.ugram.domain.picture.PublicationPictureData;
 import com.app.ugram.domain.publication.Publication;
 import com.app.ugram.domain.publication.PublicationRepository;
@@ -19,11 +21,13 @@ import java.util.UUID;
 public class PublicationService {
     private final PublicationRepository publicationRepository;
     private final S3PictureService s3PictureService;
+    private final NotificationService notificationService;
 
     @Autowired
-    public PublicationService(PublicationRepository publicationRepository, S3PictureService s3PictureService) {
+    public PublicationService(PublicationRepository publicationRepository, S3PictureService s3PictureService, NotificationService notificationService) {
         this.publicationRepository = publicationRepository;
         this.s3PictureService = s3PictureService;
+        this.notificationService = notificationService;
     }
 
     @Transactional
@@ -75,16 +79,39 @@ public class PublicationService {
     @Transactional
     public void addComment(Comment comment, UUID publicationId) {
         publicationRepository.addComment(comment, publicationId);
+        Notification notification = buildCommentNotification(comment, publicationId);
+        notificationService.createNotification(notification);
     }
 
     @Transactional
     public void addReaction(Reaction reaction, UUID publicationId, UUID userId) {
         Publication publication = getPublicationById(publicationId);
-        boolean alreadyLikedByCurrentUser = publication.getReactions().stream()
-            .anyMatch(publicationReaction -> publicationReaction.getOwnerId().equals(userId));
-        if (!alreadyLikedByCurrentUser) {
+        if (!isAlreadyLikedByCurrentUser(publication.getReactions(), userId)) {
             publicationRepository.addReaction(reaction, publicationId);
+            Notification notification = buildReactionNotification(reaction, publicationId);
+            notificationService.createNotification(notification);
         }
     }
 
+    private Notification buildCommentNotification(Comment comment, UUID publicationId) {
+        return Notification.createNew(
+            getPublicationById(publicationId).getUserId(),
+            publicationId,
+            comment.getUserName(),
+            NotificationType.COMMENT
+        );
+    }
+
+    private Notification buildReactionNotification(Reaction reaction, UUID publicationId) {
+        return Notification.createNew(
+            getPublicationById(publicationId).getUserId(),
+            publicationId,
+            reaction.getOwnerUsername(),
+            NotificationType.REACTION
+        );
+    }
+
+    private boolean isAlreadyLikedByCurrentUser(List<Reaction> reactions, UUID userId) {
+        return reactions.stream().anyMatch(reaction -> reaction.getOwnerId().equals(userId));
+    }
 }
