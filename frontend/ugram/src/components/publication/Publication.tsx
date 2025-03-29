@@ -24,7 +24,6 @@ function Publication(props: Props) {
   const navigate = useNavigate();
   const [reacted, setReacted] = useState(false);
   const { mutate: mutateReaction } = useAddPublicationReaction();
-  const { mutate: mutateComment } = useCreatePublicationComment();
   const { userId } = useUser();
 
   function handleReaction() {
@@ -38,15 +37,6 @@ function Publication(props: Props) {
       console.log(alreadyReacted);
     }
   }, [props.publication.reactions, userId]);
-
-  function handleCommentButton() {
-    const body: CreateCommentInput = {
-      publicationId: props.publication.id,
-      content: "J'aime les Ghoules",
-    };
-
-    mutateComment(body);
-  }
 
   return (
     <>
@@ -71,7 +61,7 @@ function Publication(props: Props) {
         </div>
         <div className={"pl-1 text-amber-50 font-[Roboto] font-normal text-md "}>{props.publication.description}</div>
         <div className={"flex flex-row gap-2 pt-3"}>
-          <CommentButton onClick={handleCommentButton} />
+          <CommentButton />
           <span>{props.publication.comments.length}</span>
           <ReactionButton onClick={handleReaction} reacted={reacted} />
           <span>{props.publication.reactions.length}</span>

@@ -2,7 +2,7 @@ import { comments, host, publications } from "@/api/endpoints.ts";
 import { createBearerToken } from "@/api/TokenUtils.ts";
 import { CreateCommentInput } from "@/api/schemas/publications/commentSchema.ts";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { getPublicationsQueryKey, getUserPublicationsQueryKey } from "@/hooks/publications/queryKeys.ts";
+import { getPublicationByIdQueryKey } from "@/hooks/publications/queryKeys.ts";
 
 async function CreatePublicationComment(comment: CreateCommentInput): Promise<void> {
   const response = await fetch(`${host}/${publications}/${comments}`, {
@@ -26,8 +26,7 @@ function useCreatePublicationComment() {
       throw new Error("do something with the error : " + error);
     },
     onSuccess: () => {
-      queryClient.invalidateQueries({ queryKey: [getPublicationsQueryKey] });
-      queryClient.invalidateQueries({ queryKey: [getUserPublicationsQueryKey] });
+      queryClient.invalidateQueries({ queryKey: [getPublicationByIdQueryKey] });
     },
   });
 }

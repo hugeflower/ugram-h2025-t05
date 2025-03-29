@@ -3,6 +3,7 @@ import { createBearerToken } from "@/api/TokenUtils.ts";
 import { useQuery } from "@tanstack/react-query";
 import { getUserQueryKey } from "@/hooks/users/queryKeys.ts";
 import { PublicationSchema } from "@/api/schemas/publications/publicationSchema.ts";
+import {getPublicationByIdQueryKey} from "@/hooks/publications/queryKeys.ts";
 
 async function fetchPublication(publicationId: string): Promise<PublicationSchema> {
   const response = await fetch(`${host}/${publications}/${publicationId}`, {
@@ -23,7 +24,7 @@ async function fetchPublication(publicationId: string): Promise<PublicationSchem
 
 function useGetPublicationById(publicationId: string) {
   return useQuery({
-    queryKey: [getUserQueryKey, publicationId],
+    queryKey: [getPublicationByIdQueryKey, publicationId],
     queryFn: () => fetchPublication(publicationId),
   });
 }

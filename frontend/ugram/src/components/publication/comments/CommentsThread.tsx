@@ -1,22 +1,21 @@
 import { CommentSchema } from "@/api/schemas/publications/commentSchema.ts";
-import {PublicationSchema} from "@/api/schemas/publications/publicationSchema.ts";
-import {Publication} from "@/components/publication/Publication.tsx";
+import { Comment } from "@/components/publication/comments/Comment.tsx";
 
 interface Props {
-    comments: CommentSchema[];
+  comments: CommentSchema[];
 }
 function CommentsThread(props: Props) {
-    return(
+  return (
     <>
-        <div className={"h-full border-amber-100 border-1"}>
-            {props.comments.map((item: CommentSchema, i: number) => (
-                <div key={i} className={"text-amber-50"}>
-                    {item.content}
-                </div>
-            ))}
-        </div>
+      <div className={"overflow-y-auto no-scrollbar flex flex-col gap-1"}>
+        {(props.comments?.slice().reverse() || []).map((comment: CommentSchema, i: number) => (
+          <div key={i} className={"text-amber-50"}>
+            <Comment author={comment.userName} content={comment.content} />
+          </div>
+        ))}
+      </div>
     </>
-    );
+  );
 }
 
-export { CommentsThread }
+export { CommentsThread };
