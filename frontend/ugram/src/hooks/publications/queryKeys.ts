@@ -5,4 +5,11 @@ const updatePublicationQueryKey = "updatePublication";
 const getNotificationsQueryKey = "getNotifications";
 const setSeenNotificationQueryKey = "setSeenNotification";
 
-export { getPublicationsQueryKey, getUserPublicationsQueryKey, deletePublicationQueryKey, updatePublicationQueryKey, getNotificationsQueryKey, setSeenNotificationQueryKey };
+export {
+  getPublicationsQueryKey,
+  getUserPublicationsQueryKey,
+  deletePublicationQueryKey,
+  updatePublicationQueryKey,
+  getNotificationsQueryKey,
+  setSeenNotificationQueryKey,
+};
