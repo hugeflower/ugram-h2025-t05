@@ -3,15 +3,11 @@ import { PublicationTags } from "@/components/publication/tags/PublicationTags.t
 import "@/assets/styles/publication.css";
 import { PublicationSchema } from "@/api/schemas/publications/publicationSchema.ts";
 import { PublicationOptionsMenu } from "@/components/publication/inputs/PublicationOptionsMenu.tsx";
-import { Dialog, DialogBody } from "@material-tailwind/react";
 import { useEffect, useState } from "react";
 import { useUser } from "@/contexts/UserContext.tsx";
-import { UButton } from "@/components/system/UButton.tsx";
 import { useNavigate } from "react-router";
 import { CommentButton } from "@/components/publication/comments/CommentButton.tsx";
 import { ReactionButton } from "@/components/publication/inputs/ReactionButton.tsx";
-import { useCreatePublicationComment } from "@/hooks/publications/UseCreatePublicationComment.tsx";
-import { CreateCommentInput } from "@/api/schemas/publications/commentSchema.ts";
 import { useAddPublicationReaction } from "@/hooks/publications/UseAddPublicationReaction.tsx";
 
 interface Props {
@@ -19,8 +15,6 @@ interface Props {
 }
 
 function Publication(props: Props) {
-  const [open, setOpen] = useState(false);
-  const handleOpen = () => setOpen(!open);
   const navigate = useNavigate();
   const [reacted, setReacted] = useState(false);
   const { mutate: mutateReaction } = useAddPublicationReaction();
@@ -40,19 +34,11 @@ function Publication(props: Props) {
 
   return (
     <>
-      <Dialog open={open} handler={handleOpen}>
-        <DialogBody>
-          <div>
-            <img src={props.publication.pictureUrl} alt={props.publication.description} className={"rounded-3xl w-full h-auto lg:max-h-screen object-cover"} />
-          </div>
-        </DialogBody>
-      </Dialog>
-      <UButton text={"Click me!"} onClick={() => navigate(`/publication?id=${props.publication.id}`)} />
       <div>
         <div className={"p-1 h-10"}>
           <div className="float-end">{props.publication.userId === userId && <PublicationOptionsMenu publication={props.publication} />}</div>
         </div>
-        <div onClick={handleOpen} className={"aspect-square"}>
+        <div onClick={() => navigate(`/publication?id=${props.publication.id}`)} className={"aspect-square cursor-pointer"}>
           <img src={props.publication.pictureUrl} alt={props.publication.description} className={"rounded-3xl w-full h-full object-cover"} />
         </div>
         <div className={"flex justify-between text-amber-50 font-[Roboto] font-normal text-xs p-1"}>

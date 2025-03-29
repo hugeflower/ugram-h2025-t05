@@ -7,7 +7,7 @@ interface Props {
 function CommentButton(props: Props) {
   return (
     <>
-      <div onClick={props.onClick} className={props.className + " cursor-pointer"}>
+      <div onClick={props.onClick} className={props.className}>
         <ChatBubbleOvalLeftEllipsisIcon className="size-6" color={"white"} />
       </div>
     </>

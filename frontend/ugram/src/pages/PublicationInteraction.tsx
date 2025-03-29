@@ -8,18 +8,22 @@ import { useEffect, useState } from "react";
 import { useAddPublicationReaction } from "@/hooks/publications/UseAddPublicationReaction.tsx";
 import { useUser } from "@/contexts/UserContext.tsx";
 import { PaperAirplaneIcon } from "@heroicons/react/24/outline";
-import { CreateCommentInput } from "@/api/schemas/publications/commentSchema.ts";
+import {
+  CreateCommentContentSchema,
+  CreateCommentInput,
+} from "@/api/schemas/publications/commentSchema.ts";
 import { useCreatePublicationComment } from "@/hooks/publications/UseCreatePublicationComment.tsx";
 
 function PublicationInteraction() {
-  const { userId } = useUser();
   const [searchParams] = useSearchParams();
   const publicationId = searchParams.get("id");
-  const { data: publication, isLoading } = useGetPublicationById(publicationId ?? "");
-  const { mutate: mutateComment } = useCreatePublicationComment();
-
+  const [commentInput, setCommentInput] = useState("");
+  const [inputError, setInputError] = useState("");
   const [reacted, setReacted] = useState(false);
   const { mutate: mutateReaction } = useAddPublicationReaction();
+  const { data: publication, isLoading } = useGetPublicationById(publicationId ?? "");
+  const { mutate: mutateComment } = useCreatePublicationComment();
+  const { userId } = useUser();
 
   function handleReaction() {
     if (!reacted) {
@@ -33,11 +37,26 @@ function PublicationInteraction() {
     e.preventDefault();
     const body: CreateCommentInput = {
       publicationId: publication.id,
-      content: "chat",
+      content: commentInput,
     };
 
-    mutateComment(body);
+    const validation = CreateCommentContentSchema.safeParse(commentInput);
+    if(!validation.success) {
+      setInputError(validation.error.issues[0].message);
+    }
+    else{
+      mutateComment(body);
+      setInputError("");
+      setCommentInput("");
+    }
   }
+
+  useEffect(() => {
+    if (publication.reactions) {
+      const alreadyReacted: boolean = publication.reactions.some((reaction) => reaction.userId === userId);
+      setReacted(alreadyReacted);
+    }
+  }, [publication.reactions, userId]);
 
   return (
     !isLoading && (
@@ -64,6 +83,8 @@ function PublicationInteraction() {
               <form className={"w-full flex gap-2 pb-2"} onSubmit={handleCommentButton}>
                 <input
                   type="text"
+                  value={commentInput}
+                  onChange={(e) => setCommentInput(e.target.value)}
                   placeholder={"What do you think about this post ?"}
                   className={"w-full p-2 pl-4 text-amber-50 border-amber-50 border-0 border-b-1 focus:border-0"}
                 />
@@ -71,6 +92,8 @@ function PublicationInteraction() {
                   <PaperAirplaneIcon className={"w-6 cursor-pointer"} color={"white"} />
                 </button>
               </form>
+
+              {inputError && <span className="text-red-500 text-xs h-10">{inputError}</span>}
               <CommentsThread comments={publication?.comments}></CommentsThread>
             </div>
           </div>
