@@ -10,7 +10,7 @@ public class ReactionMapper {
         return new ReactionResponse(
             reaction.getId().toString(),
             reaction.getOwnerId().toString(),
-            reaction.getOwnerUsername(),
+            reaction.getOwnerUsername().toString(),
             reaction.getCreationDateTime().toString()
         );
     }
