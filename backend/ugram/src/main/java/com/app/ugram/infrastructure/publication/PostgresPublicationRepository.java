@@ -4,6 +4,9 @@ import com.app.ugram.domain.comment.Comment;
 import com.app.ugram.domain.exceptions.publication.PublicationNotFoundException;
 import com.app.ugram.domain.publication.Publication;
 import com.app.ugram.domain.publication.PublicationRepository;
+import com.app.ugram.domain.reaction.Reaction;
+import com.app.ugram.infrastructure.reaction.ReactionModel;
+import com.app.ugram.infrastructure.reaction.ReactionModelMapper;
 import com.app.ugram.infrastructure.comment.CommentModel;
 import com.app.ugram.infrastructure.comment.CommentModelMapper;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -117,6 +120,17 @@ public class PostgresPublicationRepository implements PublicationRepository {
 
         commentModel.setPublication(publicationModel);
         publicationModel.getComments().add(commentModel);
+
+        client.save(publicationModel);
+    }
+
+    @Override
+    public void addReaction(Reaction reaction, UUID publicationId) {
+        ReactionModel reactionModel = ReactionModelMapper.from(reaction);
+        PublicationModel publicationModel = client.findById(publicationId.toString())
+            .orElseThrow(() -> new PublicationNotFoundException(publicationId));
+        reactionModel.setPublication(publicationModel);
+        publicationModel.getReactions().add(reactionModel);
 
         client.save(publicationModel);
     }
