@@ -6,7 +6,7 @@ import { Profile } from "@/pages/Profile.tsx";
 import { Users } from "@/pages/Users.tsx";
 import { ProtectedRoute } from "@/router/ProtectedRoute.tsx";
 import { Login } from "@/pages/Login.tsx";
-import {PublicationInteraction} from "@/pages/PublicationInteraction.tsx";
+import { PublicationInteraction } from "@/pages/PublicationInteraction.tsx";
 
 function Router() {
   return (

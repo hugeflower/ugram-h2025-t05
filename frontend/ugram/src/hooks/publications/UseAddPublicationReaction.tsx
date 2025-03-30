@@ -1,7 +1,7 @@
 import { host, publications, reactions } from "@/api/endpoints.ts";
 import { createBearerToken } from "@/api/TokenUtils.ts";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { getPublicationsQueryKey, getUserPublicationsQueryKey } from "@/hooks/publications/queryKeys.ts";
+import { getPublicationByIdQueryKey, getPublicationsQueryKey, getUserPublicationsQueryKey } from "@/hooks/publications/queryKeys.ts";
 
 async function AddPublicationReaction(publicationId: string): Promise<void> {
   const response = await fetch(`${host}/${publications}/${reactions}`, {
@@ -25,6 +25,7 @@ function useAddPublicationReaction() {
       throw new Error("do something with the error : " + error);
     },
     onSuccess: () => {
+      queryClient.invalidateQueries({ queryKey: [getPublicationByIdQueryKey] });
       queryClient.invalidateQueries({ queryKey: [getPublicationsQueryKey] });
       queryClient.invalidateQueries({ queryKey: [getUserPublicationsQueryKey] });
     },

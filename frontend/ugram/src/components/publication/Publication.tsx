@@ -28,7 +28,6 @@ function Publication(props: Props) {
     if (props.publication.reactions) {
       const alreadyReacted: boolean = props.publication.reactions.some((reaction) => reaction.userId === userId);
       setReacted(alreadyReacted);
-      console.log(alreadyReacted);
     }
   }, [props.publication.reactions, userId]);
 
@@ -47,10 +46,9 @@ function Publication(props: Props) {
         </div>
         <div className={"pl-1 text-amber-50 font-[Roboto] font-normal text-md "}>{props.publication.description}</div>
         <div className={"flex flex-row gap-2 pt-3"}>
-          <CommentButton />
-          <span>{props.publication.comments.length}</span>
+          <CommentButton counter={props.publication.comments.length} className={"flex flex-row gap-2"} />
           <ReactionButton onClick={handleReaction} reacted={reacted} />
-          <span>{props.publication.reactions.length}</span>
+          <span className={"text-amber-50"}>{props.publication.reactions.length}</span>
         </div>
 
         <div className={"pl-1"}>

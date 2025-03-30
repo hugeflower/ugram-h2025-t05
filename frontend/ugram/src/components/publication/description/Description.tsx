@@ -1,15 +1,13 @@
 interface Props {
-    description: string;
+  description: string;
 }
 
 function Description(props: Props) {
-    return(
-        <>
-            <div className={"text-amber-50 text-lg"}>
-                {props.description}
-            </div>
-        </>
-    );
+  return (
+    <>
+      <div className={"text-amber-50 text-lg"}>{props.description}</div>
+    </>
+  );
 }
 
 export { Description };
