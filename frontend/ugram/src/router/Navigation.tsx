@@ -4,6 +4,7 @@ import { UModal } from "@/components/system/modal/UModal.tsx";
 import { UPlusRoundButton } from "@/components/system/UPlusRoundButton.tsx";
 import { PublicationCreationForm } from "@/components/publication/inputs/PublicationCreationForm.tsx";
 import { useUser } from "@/contexts/UserContext.tsx";
+import { NotificationMenu } from "@/components/notifications/NotificationMenu.tsx";
 
 function Navigation({ children }: { children: React.ReactElement }) {
   const { authenticated } = useUser();
@@ -15,6 +16,7 @@ function Navigation({ children }: { children: React.ReactElement }) {
       <div> {children} </div>
       {authenticated && (
         <>
+          <NotificationMenu className={"fixed bottom-36 right-6 z-10"} />
           <UModal icon={<UPlusRoundButton />} className={"fixed bottom-6 right-6 z-10"} title={"Create a publication"}>
             <PublicationCreationForm />
           </UModal>
