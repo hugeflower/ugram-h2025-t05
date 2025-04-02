@@ -40,6 +40,6 @@ mvn flyway:migrate -Dflyway.url=jdbc:postgresql://localhost:5432/ugram-dev -Dfly
 Note that Powershell on Windows understands poorly characters like ":" and "/" so to avoid a bad compilation of those commands, you can wrap the flyway configurations with double quotes.
 This way, Powershell will understand that this is one complete statement. Here is an example :
 ```sh
-mvn flyway:migrate "-Dflyway.url=jdbc:postgresql://localhost:5432/ugram-dev" "-Dflyway.user=your_user" "-Dflyway.password=your_password"
+mvn flyway:migrate "-Dflyway.url=jdbc:postgresql://localhost:5432/ugram-dev" "-Dflyway.user=user" "-Dflyway.password=password"
 
 ```

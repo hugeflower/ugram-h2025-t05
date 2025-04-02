@@ -10,7 +10,7 @@ function CommentsThread(props: Props) {
       <div className={"overflow-y-auto no-scrollbar flex flex-col gap-1"}>
         {(props.comments?.slice().reverse() || []).map((comment: CommentSchema, i: number) => (
           <div key={i} className={"text-amber-50"}>
-            <Comment author={comment.userName} content={comment.content} />
+            <Comment comment={comment} />
           </div>
         ))}
       </div>

@@ -12,5 +12,6 @@ export {
   deletePublicationQueryKey,
   updatePublicationQueryKey,
   getNotificationsQueryKey,
-  setSeenNotificationQueryKey, getPublicationByIdQueryKey,
+  setSeenNotificationQueryKey,
+  getPublicationByIdQueryKey,
 };
