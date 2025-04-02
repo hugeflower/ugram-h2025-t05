@@ -1,7 +1,7 @@
 import { UModal } from "@/components/system/modal/UModal.tsx";
-import { PublicationDeleteConfirmation } from "@/components/publication/PublicationDeleteConfirmation.tsx";
+import { PublicationDeleteConfirmation } from "@/components/publication/inputs/PublicationDeleteConfirmation.tsx";
 import { PublicationSchema, UpdatePublicationInput } from "@/api/schemas/publications/publicationSchema.ts";
-import { UpdatePublicationForm } from "@/components/publication/UpdatePublicationForm.tsx";
+import { UpdatePublicationForm } from "@/components/publication/inputs/UpdatePublicationForm.tsx";
 import { PencilIcon, TrashIcon } from "@heroicons/react/24/outline";
 
 interface Props {

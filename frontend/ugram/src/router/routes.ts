@@ -15,6 +15,10 @@ const routes = {
     path: "/login",
     name: "Login",
   },
+  publication: {
+    path: "/publication",
+    name: "PublicationInteraction",
+  },
 };
 
 export { routes };
