@@ -47,7 +47,7 @@ public class NotificationResource {
     }
 
     @GetMapping("/unseen")
-    public ResponseEntity<List<NotificationResponse>> getUnseenNotificationsByUserId(
+    public ResponseEntity<List<NotificationResponse>> getUnseenNotifications(
         @RequestParam(value = "page", defaultValue = "0") int page,
         @RequestParam(value = "limit", defaultValue = "20") int limit
     ) {
