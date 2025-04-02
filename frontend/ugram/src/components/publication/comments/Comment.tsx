@@ -1,4 +1,4 @@
-import {CommentSchema} from "@/api/schemas/publications/commentSchema.ts";
+import { CommentSchema } from "@/api/schemas/publications/commentSchema.ts";
 
 interface Props {
   comment: CommentSchema;
