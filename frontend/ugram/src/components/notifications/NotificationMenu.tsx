@@ -1,14 +1,14 @@
 import { useGetUnseenNotifications } from "@/hooks/notifications/UseGetUnseenNotifications.tsx";
 import { NotificationCounter } from "@/components/notifications/NotificationCounter.tsx";
-// import { useSetSeenNotification } from "@/hooks/notifications/UseSetSeenNotification.tsx";
 import { Notification } from "@/api/schemas/notifications/notificationSchema.ts";
+import { Menu, MenuHandler, MenuItem, MenuList } from "@material-tailwind/react";
+import { NotificationItem } from "@/components/notifications/NotificationItem.tsx";
 
 interface Props {
   className: string;
 }
 function NotificationMenu({ className }: Props) {
   const { data, isLoading } = useGetUnseenNotifications();
-  // const { mutate } = useSetSeenNotification();
 
   function getNotificationsList(): Notification[] {
     return data?.pages.flatMap((page) => page.data) ?? [];
@@ -19,14 +19,23 @@ function NotificationMenu({ className }: Props) {
   }
 
   return (
-    !isLoading && (
+    !isLoading &&
+    getNotificationCount() != 0 && (
       <div className={className}>
-        <NotificationCounter count={getNotificationCount()} />
-        <ul hidden={true}>
-          <li>Notification 1</li>
-          <li>Notification 2</li>
-          <li>Notification 3</li>
-        </ul>
+        <Menu>
+          <MenuHandler>
+            <button>
+              <NotificationCounter count={getNotificationCount()} />
+            </button>
+          </MenuHandler>
+          <MenuList className="flex flex-col gap-2 bg-gray-900 text-white border border-gray-700 shadow-lg max-h-72">
+            {getNotificationsList().map((notif: Notification, i: number) => (
+              <MenuItem className="flex items-center gap-4 p-2" key={i}>
+                <NotificationItem notification={notif} />
+              </MenuItem>
+            ))}
+          </MenuList>
+        </Menu>
       </div>
     )
   );
