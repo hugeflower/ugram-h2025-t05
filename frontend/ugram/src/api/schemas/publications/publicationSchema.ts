@@ -10,6 +10,7 @@ type PublicationSchema = {
   username: string;
   description: string;
   pictureUrl: string;
+  thumbnailUrl: string;
   tags: TagSchema[];
   mentions: MentionSchema[];
   comments: CommentSchema[];

@@ -8,6 +8,7 @@ public record PublicationResponse(
     String username,
     String description,
     String pictureUrl,
+    String thumbnailUrl,
     List<TagResponse> tags,
     List<MentionResponse> mentions,
     List<CommentResponse> comments,
