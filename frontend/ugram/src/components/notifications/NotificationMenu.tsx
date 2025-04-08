@@ -24,9 +24,9 @@ function NotificationMenu({ className }: Props) {
       <div className={className}>
         <Menu>
           <MenuHandler>
-            <button>
+            <div className={"p-0 m-0"}>
               <NotificationCounter count={getNotificationCount()} />
-            </button>
+            </div>
           </MenuHandler>
           <MenuList className="flex flex-col gap-2 bg-gray-900 text-white border border-gray-700 shadow-lg max-h-72">
             {getNotificationsList().map((notif: Notification, i: number) => (

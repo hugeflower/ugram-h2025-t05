@@ -24,32 +24,40 @@ function NotificationItem(props: Props) {
   }
 
   function redirectToPublication() {
-    mutate({ notificationId: props.notification.id });
+    seenNotification();
     navigate(`/publication?id=${props.notification.publicationId}`);
+  }
+
+  function seenNotification() {
+    mutate({ notificationId: props.notification.id });
   }
 
   return (
     <>
-      <div onClick={redirectToPublication} className="flex flex-col gap-1">
-        {props.notification.type === "COMMENT" ? (
-          <div className="flex gap-1">
-            <Typography variant="small" color="white" className="font-semibold">
-              @{props.notification.fromUser} commented on your publication!
-            </Typography>
-          </div>
-        ) : null}
-        {props.notification.type === "REACTION" ? (
-          <>
-            <Typography variant="small" color="white" className="font-semibold">
-              @{props.notification.fromUser} reacted to your publication!
-            </Typography>
-          </>
-        ) : null}
+      <div>
+        <div></div>
+        <div onClick={redirectToPublication} className="flex flex-col gap-1">
+          {props.notification.type === "COMMENT" ? (
+            <div className="flex gap-1">
+              <Typography variant="small" color="white" className="font-semibold">
+                @{props.notification.fromUser} commented on your publication!
+              </Typography>
+            </div>
+          ) : null}
+          {props.notification.type === "REACTION" ? (
+            <>
+              <Typography variant="small" color="white" className="font-semibold">
+                @{props.notification.fromUser} reacted to your publication!
+              </Typography>
+            </>
+          ) : null}
 
-        <Typography color={"gray"} className="flex items-center gap-1 text-sm font-medium">
-          <ClockIcon />
-          {props.notification.creationDateTime.split("T")[0]}
-        </Typography>
+          <Typography color={"gray"} className="flex items-center gap-1 text-sm font-medium">
+            <ClockIcon />
+            {props.notification.creationDateTime.split("T")[0]}
+          </Typography>
+        </div>
+        <div></div>
       </div>
     </>
   );
