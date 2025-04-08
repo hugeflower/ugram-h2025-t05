@@ -17,8 +17,8 @@ public class PictureFactory {
     public static PublicationPictureData createCroppedPictureData(MultipartFile pictureData, UUID userId, UUID publicationId) throws IOException {
         BufferedImage originalPicture = ImageIO.read(pictureData.getInputStream());
         BufferedImage croppedSquare = getCroppedSquare(originalPicture);
-        Image resultingImage = croppedSquare.getScaledInstance(300, 300, Image.SCALE_SMOOTH);
-        BufferedImage croppedPicture = new BufferedImage(300, 300, BufferedImage.TYPE_INT_RGB);
+        Image resultingImage = croppedSquare.getScaledInstance(48, 48, Image.SCALE_SMOOTH);
+        BufferedImage croppedPicture = new BufferedImage(48, 48, BufferedImage.TYPE_INT_RGB);
         croppedPicture.getGraphics().drawImage(resultingImage, 0, 0, null);
         ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
         ImageIO.write(croppedPicture, "jpg", byteArrayOutputStream);

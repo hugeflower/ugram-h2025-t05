@@ -38,7 +38,7 @@ function Publication(props: Props) {
           <div className="float-end">{props.publication.userId === userId && <PublicationOptionsMenu publication={props.publication} />}</div>
         </div>
         <div onClick={() => navigate(`/publication?id=${props.publication.id}`)} className={"aspect-square cursor-pointer"}>
-          <img src={props.publication.thumbnailUrl} alt={props.publication.description} className={"rounded-3xl w-full h-full object-cover"} />
+          <img src={props.publication.pictureUrl} alt={props.publication.description} className={"rounded-3xl w-full h-full object-cover"} />
         </div>
         <div className={"flex justify-between text-amber-50 font-[Roboto] font-normal text-xs p-1"}>
           <span>{props.publication.username}</span>

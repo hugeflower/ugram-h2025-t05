@@ -23,7 +23,6 @@ public class PublicationMapper {
             publication.getUserName().toString(),
             publication.getDescription().toString(),
             publication.getPictureUrl().toString(),
-            publication.getThumbnailUrl().toString(),
             tags,
             mentions,
             comments,
