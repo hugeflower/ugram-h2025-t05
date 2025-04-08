@@ -1,7 +1,8 @@
-import { Typography } from "@material-tailwind/react";
+import {Avatar, Tooltip, Typography} from "@material-tailwind/react";
 import { Notification } from "@/api/schemas/notifications/notificationSchema.ts";
 import { useNavigate } from "react-router";
 import { useSetSeenNotification } from "@/hooks/notifications/UseSetSeenNotification.tsx";
+import { EyeIcon } from "@heroicons/react/16/solid";
 
 interface Props {
   notification: Notification;
@@ -34,22 +35,20 @@ function NotificationItem(props: Props) {
 
   return (
     <>
-      <div>
-        <div></div>
+      <div className={"flex gap-1 py-1 hover:bg-gray-800 rounded-xl p-1"}>
+        <div>
+          <Avatar size="lg" src="https://docs.material-tailwind.com/img/face-2.jpg" alt="avatar" variant="rounded" />
+        </div>
         <div onClick={redirectToPublication} className="flex flex-col gap-1">
           {props.notification.type === "COMMENT" ? (
-            <div className="flex gap-1">
-              <Typography variant="small" color="white" className="font-semibold">
-                @{props.notification.fromUser} commented on your publication!
-              </Typography>
-            </div>
+            <Typography variant="small" color="white" className="font-normal">
+              @{props.notification.fromUser} commented on your publication!
+            </Typography>
           ) : null}
           {props.notification.type === "REACTION" ? (
-            <>
-              <Typography variant="small" color="white" className="font-semibold">
-                @{props.notification.fromUser} reacted to your publication!
-              </Typography>
-            </>
+            <Typography variant="small" color="white" className="font-semibold">
+              @{props.notification.fromUser} reacted to your publication!
+            </Typography>
           ) : null}
 
           <Typography color={"gray"} className="flex items-center gap-1 text-sm font-medium">
@@ -57,7 +56,9 @@ function NotificationItem(props: Props) {
             {props.notification.creationDateTime.split("T")[0]}
           </Typography>
         </div>
-        <div></div>
+        <Tooltip content="Mark as read">
+        <EyeIcon onClick={seenNotification} className={"w-5 mr-2"} />
+        </Tooltip>
       </div>
     </>
   );
