@@ -4,6 +4,7 @@ import com.app.ugram.api.notification.builder.NotificationBuilder;
 import com.app.ugram.api.notification.mapper.NotificationMapper;
 import com.app.ugram.api.notification.request.NotificationRequest;
 import com.app.ugram.api.notification.response.NotificationResponse;
+import com.app.ugram.domain.exceptions.publication.UpdatingForbiddenPublicationException;
 import com.app.ugram.domain.notification.Notification;
 import com.app.ugram.domain.user.User;
 import com.app.ugram.service.NotificationService;
@@ -40,6 +41,10 @@ public class NotificationResource {
     @PutMapping("/{id}/seen")
     public ResponseEntity<Void> setSeenNotification(@PathVariable UUID id) {
         Notification notification = service.getNotificationById(id);
+        User currentUser = userService.getCurrentUser();
+        if (!notification.getUserId().equals(currentUser.getId())) {
+            throw new UpdatingForbiddenPublicationException();
+        }
         notification.setSeen(true);
         service.updateNotification(notification);
 

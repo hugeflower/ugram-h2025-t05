@@ -9,6 +9,7 @@ import com.app.ugram.api.publication.request.PublicationRequest;
 import com.app.ugram.api.publication.request.ReactionRequest;
 import com.app.ugram.api.publication.response.PublicationResponse;
 import com.app.ugram.domain.comment.Comment;
+import com.app.ugram.domain.exceptions.publication.UpdatingForbiddenPublicationException;
 import com.app.ugram.domain.publication.Publication;
 import com.app.ugram.domain.reaction.Reaction;
 import com.app.ugram.domain.user.User;
@@ -143,7 +144,7 @@ public class PublicationResource {
     }
 
     @DeleteMapping()
-    public ResponseEntity<Void> deletePublicationByUserId() {
+    public ResponseEntity<Void> deletePublicationsOfCurrentUser() {
         User currentUser = userService.getCurrentUser();
         service.deletePublicationsByUserId(currentUser.getId());
 
