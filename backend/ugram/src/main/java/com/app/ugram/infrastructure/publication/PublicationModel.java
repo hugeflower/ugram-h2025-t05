@@ -17,6 +17,7 @@ public class PublicationModel {
     private String username;
     private String description;
     private String pictureUrl;
+    private String thumbnailUrl;
     private String creationDate;
 
     @OneToMany(mappedBy = "publication", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
@@ -28,13 +29,15 @@ public class PublicationModel {
     @OneToMany(mappedBy = "publication", cascade = CascadeType.ALL, orphanRemoval = true, fetch = FetchType.EAGER)
     private List<ReactionModel> reactions;
 
-    public PublicationModel(String id, String userId, String username, String description, String pictureUrl, String creationDate, List<TagModel> tags,
+    public PublicationModel(String id, String userId, String username, String description, String pictureUrl, String thumbnailUrl,
+                            String creationDate, List<TagModel> tags,
                             List<MentionModel> mentions, List<CommentModel> comments, List<ReactionModel> reactions) {
         this.id = id;
         this.userId = userId;
         this.username = username;
         this.description = description;
         this.pictureUrl = pictureUrl;
+        this.thumbnailUrl = thumbnailUrl;
         this.creationDate = creationDate;
         this.tags = tags;
         this.mentions = mentions;
@@ -63,6 +66,10 @@ public class PublicationModel {
 
     public String getPictureUrl() {
         return pictureUrl;
+    }
+
+    public String getThumbnailUrl() {
+        return thumbnailUrl;
     }
 
     public String getCreationDate() {

@@ -36,7 +36,7 @@ public class S3PictureClient implements PictureUploadClient {
     }
 
     public Url uploadPublicationPicture(PublicationPictureData pictureData) throws IOException {
-        String key = pictureData.getUserId() + "/" + pictureData.getPublicationId() + ".jpg";
+        String key = getPictureKey(pictureData);
         PutObjectRequest putObjectRequest = PutObjectRequest.builder().bucket(bucketName).key(key).build();
 
         try {
@@ -64,5 +64,12 @@ public class S3PictureClient implements PictureUploadClient {
 
     public Url buildS3ResourceUrl(String s3key) {
         return new Url("https://" + bucketName + ".s3." + region + ".amazonaws.com/" + s3key);
+    }
+
+    private String getPictureKey(PublicationPictureData pictureData) {
+        return switch (pictureData.getPictureType()) {
+            case CROPPED -> pictureData.getUserId() + "/" + pictureData.getPublicationId() + "-crop.jpg";
+            default -> pictureData.getUserId() + "/" + pictureData.getPublicationId() + ".jpg";
+        };
     }
 }

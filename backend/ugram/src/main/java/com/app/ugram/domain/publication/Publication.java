@@ -17,6 +17,7 @@ public class Publication {
     private final UserName userName;
     private final UTCDateTime creationDate;
     private Url pictureUrl;
+    private Url thumbnailUrl;
     private Description description;
     private List<Tag> tags;
     private List<Mention> mentions;
@@ -24,32 +25,35 @@ public class Publication {
     private List<Reaction> reactions;
 
     private Publication(UUID id, UUID userId, UserName userName, Description description,
-                        List<Tag> tags, Url pictureUrl, List<Mention> mentions, List<Comment> comments, List<Reaction> reactions, UTCDateTime creationDate) {
+                        List<Tag> tags, Url pictureUrl, Url thumbnailUrl,
+                        List<Mention> mentions, List<Comment> comments, List<Reaction> reactions, UTCDateTime creationDate) {
         this.id = id;
         this.userId = userId;
         this.userName = userName;
         this.description = description;
         this.tags = tags;
         this.pictureUrl = pictureUrl;
+        this.thumbnailUrl = thumbnailUrl;
         this.mentions = mentions;
         this.comments = comments;
         this.reactions = reactions;
         this.creationDate = creationDate;
     }
 
-    public static Publication createNew(UUID userId, UserName userName, Description description, List<Tag> tags, Url pictureUrl, List<Mention> mentions,
+    public static Publication createNew(UUID userId, UserName userName, Description description,
+                                        List<Tag> tags, Url pictureUrl, Url thumbnailUrl, List<Mention> mentions,
                                         UTCDateTime creationDate) {
         UUID id = UUID.randomUUID();
         List<Comment> emptyComments = List.of();
         List<Reaction> noReactions = List.of();
-        return new Publication(id, userId, userName, description, tags, pictureUrl, mentions, emptyComments, noReactions, creationDate);
+        return new Publication(id, userId, userName, description, tags, pictureUrl, thumbnailUrl, mentions, emptyComments, noReactions, creationDate);
     }
 
     public static Publication createWithId(UUID id, UUID userId, UserName userName, Description description,
-                                           List<Tag> tags, Url pictureUrl, List<Mention> mentions,
+                                           List<Tag> tags, Url pictureUrl, Url thumbnailUrl, List<Mention> mentions,
                                            List<Comment> comments, List<Reaction> reactions,
                                            UTCDateTime creationDate) {
-        return new Publication(id, userId, userName, description, tags, pictureUrl, mentions, comments, reactions, creationDate);
+        return new Publication(id, userId, userName, description, tags, pictureUrl, thumbnailUrl, mentions, comments, reactions, creationDate);
     }
 
     public UUID getId() {
@@ -86,6 +90,14 @@ public class Publication {
 
     public void setPictureUrl(Url pictureUrl) {
         this.pictureUrl = pictureUrl;
+    }
+
+    public Url getThumbnailUrl() {
+        return thumbnailUrl;
+    }
+
+    public void setThumbnailUrl(Url thumbnailUrl) {
+        this.thumbnailUrl = thumbnailUrl;
     }
 
     public List<Mention> getMentions() {
