@@ -27,7 +27,10 @@ public class PublicationService {
     private final UserService userService;
 
     @Autowired
-    public PublicationService(PublicationRepository publicationRepository, S3PictureService s3PictureService, NotificationService notificationService, UserService userService) {
+    public PublicationService(PublicationRepository publicationRepository,
+                              S3PictureService s3PictureService,
+                              NotificationService notificationService,
+                              UserService userService) {
         this.publicationRepository = publicationRepository;
         this.s3PictureService = s3PictureService;
         this.notificationService = notificationService;
@@ -50,8 +53,9 @@ public class PublicationService {
     @Transactional
     public void updatePublication(Publication publication) {
         User currentUser = userService.getCurrentUser();
-        if (!publication.getUserId().equals(currentUser.getId()))
+        if (!publication.getUserId().equals(currentUser.getId())) {
             throw new UpdatingForbiddenPublicationException();
+        }
         publicationRepository.update(publication);
     }
 
@@ -59,8 +63,9 @@ public class PublicationService {
     public void deletePublicationById(UUID id) throws IOException {
         Publication publication = publicationRepository.findById(id);
         User currentUser = userService.getCurrentUser();
-        if (!publication.getUserId().equals(currentUser.getId()))
+        if (!publication.getUserId().equals(currentUser.getId())) {
             throw new UpdatingForbiddenPublicationException();
+        }
         s3PictureService.deleteFile(publication.getPictureUrl());
         publicationRepository.deleteById(id);
     }
