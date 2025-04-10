@@ -30,6 +30,7 @@ public class PublicationModelMapper {
             publication.getUserName().toString(),
             publication.getDescription().toString(),
             publication.getPictureUrl().toString(),
+            publication.getThumbnailUrl().toString(),
             publication.getCreationDate().toString(),
             null,
             null,
@@ -61,6 +62,7 @@ public class PublicationModelMapper {
         UserName userName = new UserName(model.getUsername());
         Description description = new Description(model.getDescription());
         Url pictureUrl = new Url(model.getPictureUrl());
+        Url thumbnailUrl = new Url(model.getThumbnailUrl());
         UTCDateTime creationDate = new UTCDateTime(Instant.parse(model.getCreationDate()));
         List<Tag> tags = model.getTags().stream().map(TagModelMapper::from).toList();
         List<Mention> mentions = model.getMentions().stream().map(MentionModelMapper::from).toList();
@@ -74,6 +76,7 @@ public class PublicationModelMapper {
             description,
             tags,
             pictureUrl,
+            thumbnailUrl,
             mentions,
             comments,
             reactions,
