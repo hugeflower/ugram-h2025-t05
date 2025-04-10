@@ -22,7 +22,7 @@ public class PublicationBuilder {
         List<Tag> tags = buildTags(request.tags());
         List<Mention> mentions = buildMentions(request.mentions());
 
-        return Publication.createNew(userId, userName, description, tags, new Url(""), mentions, creationDate);
+        return Publication.createNew(userId, userName, description, tags, new Url(""), new Url(""), mentions, creationDate);
     }
 
     public static void updateFields(Publication publication, PublicationRequest request) {
