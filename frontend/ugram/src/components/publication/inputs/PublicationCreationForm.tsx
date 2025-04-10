@@ -9,6 +9,7 @@ import { UButton } from "@/components/system/UButton.tsx";
 import { useModal } from "@/contexts/ModalContext.tsx";
 import { TextInput } from "@/components/inputs/TextInput.tsx";
 import { InputButton } from "@/components/system/InputButton.tsx";
+import ReactGA from "react-ga4";
 
 function PublicationCreationForm() {
   const [formData, setFormData] = useState<CreatePublicationInput>({ description: "", tags: [], mentions: [] });
@@ -55,6 +56,10 @@ function PublicationCreationForm() {
 
   function handleSubmit(event: FormEvent) {
     if (validateFields(event) && picture) {
+      ReactGA.event({
+        category: "Publication",
+        action: "Success creating a publication",
+      });
       mutate({ body: formData, picture: picture });
       closeModal();
     }

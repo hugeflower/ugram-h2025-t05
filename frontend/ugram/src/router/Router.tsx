@@ -7,8 +7,14 @@ import { Users } from "@/pages/Users.tsx";
 import { ProtectedRoute } from "@/router/ProtectedRoute.tsx";
 import { Login } from "@/pages/Login.tsx";
 import { PublicationInteraction } from "@/pages/PublicationInteraction.tsx";
+import ReactGA from "react-ga4";
+import { useEffect } from "react";
 
 function Router() {
+  useEffect(() => {
+    ReactGA.send({ hitType: "pageview", page: window.location.pathname + window.location.search });
+  }, [window.location]);
+
   return (
     <BrowserRouter>
       <Navigation>

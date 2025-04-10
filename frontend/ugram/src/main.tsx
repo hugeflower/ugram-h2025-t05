@@ -1,6 +1,7 @@
 import { StrictMode } from "react";
 import { createRoot } from "react-dom/client";
 import * as Sentry from "@sentry/react";
+import ReactGA from "react-ga4";
 import "./index.css";
 import App from "./App.tsx";
 import { ThemeProvider } from "@material-tailwind/react";
@@ -17,6 +18,8 @@ Sentry.init({
   replaysSessionSampleRate: 0.1,
   replaysOnErrorSampleRate: 1.0,
 });
+
+ReactGA.initialize("G-BYKTM0QGNG");
 
 const rootElement = document.getElementById("root");
 if (rootElement) {
