@@ -1,4 +1,4 @@
-import {Avatar, Tooltip, Typography} from "@material-tailwind/react";
+import { Avatar, Tooltip, Typography } from "@material-tailwind/react";
 import { Notification } from "@/api/schemas/notifications/notificationSchema.ts";
 import { useNavigate } from "react-router";
 import { useSetSeenNotification } from "@/hooks/notifications/UseSetSeenNotification.tsx";
@@ -59,7 +59,7 @@ function NotificationItem(props: Props) {
           </Typography>
         </div>
         <Tooltip content="Mark as read">
-        <EyeIcon onClick={seenNotification} className={"w-5 mr-2"} />
+          <EyeIcon onClick={seenNotification} className={"w-5 mr-2"} />
         </Tooltip>
       </div>
     </>
