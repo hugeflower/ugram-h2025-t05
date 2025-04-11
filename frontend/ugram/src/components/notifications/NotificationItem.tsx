@@ -37,7 +37,7 @@ function NotificationItem(props: Props) {
 
   return (
     <>
-      <div className={"flex gap-1 py-1 hover:bg-gray-800 rounded-xl p-1"}>
+      <div className={"flex gap-1 py-1 hover:bg-gray-800 rounded-xl p-1 w-full"}>
         <div>
           <Avatar size="lg" src={props.notification.thumbnailUrl} alt="avatar" variant="rounded" />
         </div>
@@ -48,7 +48,7 @@ function NotificationItem(props: Props) {
             </Typography>
           ) : null}
           {props.notification.type === "REACTION" ? (
-            <Typography variant="small" color="white" className="font-semibold">
+            <Typography variant="small" color="white" className="font-normal">
               @{props.notification.fromUser} reacted to your publication!
             </Typography>
           ) : null}
@@ -58,9 +58,11 @@ function NotificationItem(props: Props) {
             {props.notification.creationDateTime.split("T")[0]}
           </Typography>
         </div>
-        <Tooltip content="Mark as read">
-          <EyeIcon onClick={seenNotification} className={"w-5 mr-2"} />
-        </Tooltip>
+        <div className={"ml-auto"}>
+          <Tooltip content="Mark as read">
+            <EyeIcon onClick={seenNotification} className={"w-5 mr-2"} />
+          </Tooltip>
+        </div>
       </div>
     </>
   );
