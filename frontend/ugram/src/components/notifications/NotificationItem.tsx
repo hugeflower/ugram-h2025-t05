@@ -33,11 +33,13 @@ function NotificationItem(props: Props) {
     mutate({ notificationId: props.notification.id });
   }
 
+  console.log(props);
+
   return (
     <>
       <div className={"flex gap-1 py-1 hover:bg-gray-800 rounded-xl p-1"}>
         <div>
-          <Avatar size="lg" src="https://docs.material-tailwind.com/img/face-2.jpg" alt="avatar" variant="rounded" />
+          <Avatar size="lg" src={props.notification.thumbnailUrl} alt="avatar" variant="rounded" />
         </div>
         <div onClick={redirectToPublication} className="flex flex-col gap-1">
           {props.notification.type === "COMMENT" ? (

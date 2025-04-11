@@ -4,6 +4,7 @@ const NotificationSchema = z.object({
   id: z.string(),
   userId: z.string(),
   publicationId: z.string(),
+  thumbnailUrl: z.string(),
   fromUser: z.string(),
   type: z.string(),
   creationDateTime: z.string(),
