@@ -7,13 +7,16 @@ import com.app.ugram.api.notification.response.NotificationResponse;
 import com.app.ugram.domain.exceptions.publication.UpdatingForbiddenPublicationException;
 import com.app.ugram.domain.notification.Notification;
 import com.app.ugram.domain.user.User;
+import com.app.ugram.domain.utils.Url;
 import com.app.ugram.service.NotificationService;
+import com.app.ugram.service.PublicationService;
 import com.app.ugram.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
 import org.springframework.web.bind.annotation.*;
 
 import java.net.URI;
+import java.util.HashMap;
 import java.util.List;
 import java.util.UUID;
 
@@ -21,11 +24,13 @@ import java.util.UUID;
 @RequestMapping("/notifications")
 public class NotificationResource {
     private final NotificationService service;
+    private final PublicationService publicationService;
     private final UserService userService;
 
     @Autowired
-    public NotificationResource(NotificationService notificationService, UserService userService) {
+    public NotificationResource(NotificationService notificationService, PublicationService publicationService, UserService userService) {
         this.service = notificationService;
+        this.publicationService = publicationService;
         this.userService = userService;
     }
 
@@ -58,7 +63,14 @@ public class NotificationResource {
     ) {
         User currentUser = userService.getCurrentUser();
         List<Notification> notifications = service.getUnseenNotificationsByUserId(currentUser.getId(), page, limit);
-        List<NotificationResponse> response = NotificationMapper.from(notifications);
+
+        HashMap<UUID, Url> thumbnails = new HashMap<>();
+        notifications.forEach(notification -> {
+            Url thumbnailUrl = publicationService.getPublicationById(notification.getPublicationId()).getThumbnailUrl();
+            thumbnails.put(notification.getPublicationId(), thumbnailUrl);
+        });
+
+        List<NotificationResponse> response = NotificationMapper.from(notifications, thumbnails);
 
         return ResponseEntity.ok(response);
     }
