@@ -4,6 +4,7 @@ public record NotificationResponse(
     String id,
     String userId,
     String publicationId,
+    String thumbnailUrl,
     String fromUser,
     String type,
     String creationDateTime,

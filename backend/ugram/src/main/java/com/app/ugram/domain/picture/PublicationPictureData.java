@@ -5,8 +5,8 @@ import java.util.UUID;
 public class PublicationPictureData extends PictureData {
     private final UUID publicationId;
 
-    public PublicationPictureData(byte[] photoData, UUID publicationId, UUID userId) {
-        super(photoData, userId);
+    public PublicationPictureData(byte[] photoData, UUID userId, PictureType pictureType, UUID publicationId) {
+        super(photoData, userId, pictureType);
         this.publicationId = publicationId;
     }
 

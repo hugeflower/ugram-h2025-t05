@@ -3,6 +3,7 @@ package com.app.ugram.service;
 import com.app.ugram.domain.comment.Comment;
 import com.app.ugram.domain.notification.Notification;
 import com.app.ugram.domain.notification.NotificationType;
+import com.app.ugram.domain.picture.PictureFactory;
 import com.app.ugram.domain.picture.PublicationPictureData;
 import com.app.ugram.domain.publication.Publication;
 import com.app.ugram.domain.publication.PublicationRepository;
@@ -32,9 +33,12 @@ public class PublicationService {
 
     @Transactional
     public void create(Publication publication, MultipartFile publicationPicture) throws IOException {
-        PublicationPictureData pictureData = new PublicationPictureData(publicationPicture.getBytes(), publication.getId(), publication.getUserId());
-        Url resourceUrl = s3PictureService.uploadFile(pictureData);
+        PublicationPictureData originalPictureData = PictureFactory.createOriginalPictureData(publicationPicture, publication.getUserId(), publication.getId());
+        PublicationPictureData croppedPictureData = PictureFactory.createCroppedPictureData(publicationPicture, publication.getUserId(), publication.getId());
+        Url resourceUrl = s3PictureService.uploadFile(originalPictureData);
+        Url thumbnailUrl = s3PictureService.uploadFile(croppedPictureData);
         publication.setPictureUrl(resourceUrl);
+        publication.setThumbnailUrl(thumbnailUrl);
         publicationRepository.create(publication);
     }
 
