@@ -30,7 +30,7 @@ function ImageEditor({ imageData, onChange }: Props) {
   }, [onChange]);
 
   function handleImageChange() {
-    const data = canvasRef.current?.toDataURL("image/jpeg" as TDataUrlOptions) ?? "";
+    const data = canvasRef.current?.toDataURL("image/jpeg" as unknown as TDataUrlOptions) ?? "";
     fetch(data)
       .then((res) => res.blob())
       .then((blob) => {
