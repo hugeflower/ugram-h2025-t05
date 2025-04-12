@@ -15,4 +15,21 @@ const unseen = "unseen";
 const seen = "seen";
 const popular = "popular";
 
-export { host, users, publications, feed, pictures, searchByUsername, tag, description, login, logout, comments, reactions, notifications, unseen, seen, popular };
+export {
+  host,
+  users,
+  publications,
+  feed,
+  pictures,
+  searchByUsername,
+  tag,
+  description,
+  login,
+  logout,
+  comments,
+  reactions,
+  notifications,
+  unseen,
+  seen,
+  popular,
+};
