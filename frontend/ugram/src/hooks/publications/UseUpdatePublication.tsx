@@ -1,7 +1,11 @@
 import { host, publications } from "@/api/endpoints.ts";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
 import { UpdatePublicationInput } from "@/api/schemas/publications/publicationSchema.ts";
-import { getPublicationsQueryKey, getUserPublicationsQueryKey } from "@/hooks/publications/queryKeys.ts";
+import {
+  getPopularTagsQueryKey,
+  getPublicationsQueryKey,
+  getUserPublicationsQueryKey
+} from "@/hooks/publications/queryKeys.ts";
 import { createBearerToken } from "@/api/TokenUtils.ts";
 
 interface Props {
@@ -33,6 +37,7 @@ function useUpdatePublication() {
     onSuccess: () => {
       queryClient.invalidateQueries({ queryKey: [getPublicationsQueryKey] });
       queryClient.invalidateQueries({ queryKey: [getUserPublicationsQueryKey] });
+      queryClient.invalidateQueries({ queryKey: [getPopularTagsQueryKey] });
     },
   });
 }
