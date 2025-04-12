@@ -6,10 +6,13 @@ import { SearchBar } from "@/components/inputs/SearchBar.tsx";
 import { useGetPublicationsByTag } from "@/hooks/publications/useGetPublicationsByTag.tsx";
 import { useGetPublicationsByDesc } from "@/hooks/publications/useGetPublicationsByDesc.tsx";
 import { SearchPublicationSchema } from "@/api/schemas/publications/publicationSchema.ts";
-import {PopularTags} from "@/components/publication/tags/PopularTags.tsx";
+import { PopularTags } from "@/components/publication/tags/PopularTags.tsx";
+import { useSearchParams } from "react-router";
 
 function Home() {
-  const [searchResult, setSearchResult] = useState("");
+  const [searchParams] = useSearchParams();
+
+  const [searchResult, setSearchResult] = useState(searchParams.get("tag") ? "#" + searchParams.get("tag") : "");
   const [isRenderingFeed, setIsRenderingFeed] = useState(true);
   const [isRenderingTag, setIsRenderingTag] = useState(false);
   const [isRenderingDesc, setIsRenderingDesc] = useState(false);
@@ -55,6 +58,10 @@ function Home() {
       }
     }
   }, [inView, hasNextPageFeed, fetchNextPageFeed, hasNextPageTag, fetchNextPageTag, hasNextPageDesc, fetchNextPageDesc]);
+
+  useEffect(() => {
+    setSearchResult(searchParams.get("tag") ? "#" + searchParams.get("tag") : "");
+  }, [searchParams]);
 
   function reloadTagSearch() {
     refetchTag();
