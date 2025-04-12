@@ -6,6 +6,7 @@ import { SearchBar } from "@/components/inputs/SearchBar.tsx";
 import { useGetPublicationsByTag } from "@/hooks/publications/useGetPublicationsByTag.tsx";
 import { useGetPublicationsByDesc } from "@/hooks/publications/useGetPublicationsByDesc.tsx";
 import { SearchPublicationSchema } from "@/api/schemas/publications/publicationSchema.ts";
+import {PopularTags} from "@/components/publication/tags/PopularTags.tsx";
 
 function Home() {
   const [searchResult, setSearchResult] = useState("");
@@ -95,6 +96,7 @@ function Home() {
         <div className={"w-full flex justify-center"}>
           <SearchBar searchResult={searchResult} onSearch={setSearchResult} placeholder="Search by keyword or #tag" schema={SearchPublicationSchema} />
         </div>
+        <PopularTags />
         {isRenderingFeed && <PublicationsGallery publications={dataFeed?.pages.flatMap((page) => page.data) ?? []} />}
         {isRenderingTag && <PublicationsGallery publications={dataTag?.pages.flatMap((page) => page.data) ?? []} />}
         {isRenderingDesc && <PublicationsGallery publications={dataDesc?.pages.flatMap((page) => page.data) ?? []} />}
