@@ -13,10 +13,10 @@ import { InputButton } from "@/components/system/InputButton.tsx";
 function PublicationCreationForm() {
   const [formData, setFormData] = useState<CreatePublicationInput>({ description: "", tags: [], mentions: [] });
   const [errors, setErrors] = useState<Partial<Record<keyof CreatePublicationInput | "picture", string>>>({});
-  const [picture, setPicture] = useState<File | null>(null);
   const [picturePreview, setPicturePreview] = useState<string>("");
   const [currentTag, setCurrentTag] = useState<string>("");
   const [currentMention, setCurrentMention] = useState("");
+  const [picture, setPicture] = useState<File | null>(null);
 
   const { mutate } = useCreatePublication();
   const { closeModal } = useModal();
@@ -130,8 +130,8 @@ function PublicationCreationForm() {
       <DialogBody>
         <div className="mb-1 flex flex-col gap-4 w-full">
           {errors.picture && <span className="text-red-500">{errors.picture}</span>}
-          <UPictureDropZone picturePreview={picturePreview}>
-            <input id="dropzone-file" type="file" className="hidden" accept="image/jpeg" onChange={(e) => setPicture(e.target.files && e.target.files[0])} />
+          <UPictureDropZone image={picturePreview} onChange={setPicture}>
+            <input id="dropzone-file" type="file" className="hidden" accept="image/jpeg" onChange={(e) => setPicture(e.target.files && e.target?.files[0])} />
           </UPictureDropZone>
           <TextInput onChange={handleChange} value={formData.description} name="description" error={errors.description} fullWidth label="Description" />
           <InputButton onClick={storeTag} label={"Hashtags"} currentValue={currentTag} name="tags" onChange={handleChange} error={errors.tags} />
