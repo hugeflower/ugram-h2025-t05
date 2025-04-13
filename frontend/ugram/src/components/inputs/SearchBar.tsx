@@ -26,15 +26,7 @@ function SearchBar(props: Props) {
     <div className="p-2 min-w-80 max-w-128">
       <div className="relative w-full min-w-[200px]">
         <div className="absolute grid w-5 h-5 top-2/4 right-3 -translate-y-2/4 place-items-center text-amber-50">
-          <svg
-            xmlns="http://www.w3.org/2000/svg"
-            fill="none"
-            viewBox="0 0 24 24"
-            strokeWidth="1.5"
-            stroke="currentColor"
-            aria-hidden="true"
-            className="w-5 h-5"
-          >
+          <svg xmlns="http://www.w3.org/2000/svg" fill="none" viewBox="0 0 24 24" strokeWidth="1.5" stroke="currentColor" className="w-5 h-5">
             <path strokeLinecap="round" strokeLinejoin="round" d="M21 21l-5.197-5.197m0 0A7.5 7.5 0 105.196 5.196a7.5 7.5 0 0010.607 10.607z"></path>
           </svg>
         </div>
