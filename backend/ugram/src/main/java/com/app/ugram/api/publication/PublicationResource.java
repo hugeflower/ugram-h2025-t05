@@ -86,7 +86,7 @@ public class PublicationResource {
         return ResponseEntity.ok(response);
     }
 
-    @GetMapping("/popular")
+    @GetMapping("/tag/popular")
     public ResponseEntity<List<TagResponse>> getPopularTags(
         @RequestParam(value = "limit", defaultValue = "10") int limit
     ) {
