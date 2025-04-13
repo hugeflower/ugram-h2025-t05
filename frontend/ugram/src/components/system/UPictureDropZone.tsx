@@ -1,6 +1,10 @@
+import { ImageEditor } from "@/components/image-editor/ImageEditor.tsx";
+import { ReactNode } from "react";
+
 interface Props {
-  picturePreview: string;
-  children?: React.ReactNode;
+  image: string;
+  children?: ReactNode;
+  onChange: (file: File) => void;
 }
 
 function UPictureDropZone(props: Props) {
@@ -8,9 +12,9 @@ function UPictureDropZone(props: Props) {
     <>
       <div className="relative flex m-3">
         <div className="w-full mb-3">
-          {props.picturePreview !== "" ? (
-            <div className="flex flex-col items-center justify-center py-3 w-full border border-gray-300 border-dashed rounded-2xl cursor-pointer bg-gray-50">
-              <img src={props.picturePreview} alt="Your image" className="flex-auto max-h-40 object-contain" />
+          {props.image !== "" ? (
+            <div className="flex h-60 md:h-100 flex-col items-center justify-center py-3 w-full border border-gray-300 border-dashed rounded-2xl cursor-pointer bg-gray-50">
+              <ImageEditor imageData={props.image} onChange={props.onChange} />
             </div>
           ) : (
             <label

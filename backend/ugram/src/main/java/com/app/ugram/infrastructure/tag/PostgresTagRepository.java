@@ -28,4 +28,10 @@ public class PostgresTagRepository implements TagRepository {
         List<TagModel> tagModels = client.findByPublicationId(publicationId.toString());
         return tagModels.stream().map(TagModelMapper::from).toList();
     }
+
+    @Override
+    public List<Tag> findAllTags() {
+        List<TagModel> tagModels = client.findAll();
+        return tagModels.stream().map(TagModelMapper::from).toList();
+    }
 }
