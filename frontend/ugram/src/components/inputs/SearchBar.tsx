@@ -1,7 +1,5 @@
 import { ZodString } from "zod";
 import {useEffect, useState} from "react";
-import { Button, Input } from "@material-tailwind/react";
-import { MagnifyingGlassCircleIcon, PaperAirplaneIcon } from "@heroicons/react/24/outline";
 import { MagnifyingGlassIcon } from "@heroicons/react/16/solid";
 
 interface Props {
