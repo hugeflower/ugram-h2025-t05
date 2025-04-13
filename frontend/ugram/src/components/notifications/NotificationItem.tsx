@@ -2,7 +2,7 @@ import { Avatar, Tooltip, Typography } from "@material-tailwind/react";
 import { Notification } from "@/api/schemas/notifications/notificationSchema.ts";
 import { useNavigate } from "react-router";
 import { useSetSeenNotification } from "@/hooks/notifications/UseSetSeenNotification.tsx";
-import {ClockIcon, EyeIcon} from "@heroicons/react/16/solid";
+import { ClockIcon, EyeIcon } from "@heroicons/react/16/solid";
 
 interface Props {
   notification: Notification;
