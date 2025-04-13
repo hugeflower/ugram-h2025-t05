@@ -3,6 +3,7 @@ package com.app.ugram.api.exceptions;
 import com.app.ugram.domain.exceptions.CustomException;
 import com.app.ugram.domain.exceptions.picture.PictureNotFoundException;
 import com.app.ugram.domain.exceptions.publication.PublicationNotFoundException;
+import com.app.ugram.domain.exceptions.publication.UpdatingForbiddenPublicationException;
 import com.app.ugram.domain.exceptions.user.UserNotFoundException;
 import org.springframework.http.HttpStatus;
 import org.springframework.http.ResponseEntity;
@@ -23,6 +24,7 @@ public class CustomExceptionMapper {
                 PublicationNotFoundException.EXCEPTION_TYPE,
                 UserNotFoundException.EXCEPTION_TYPE,
                 PictureNotFoundException.EXCEPTION_TYPE -> HttpStatus.NOT_FOUND;
+            case UpdatingForbiddenPublicationException.EXCEPTION_TYPE -> HttpStatus.FORBIDDEN;
             default -> throw new IllegalStateException("Unexpected value: " + exceptionType);
         };
     }

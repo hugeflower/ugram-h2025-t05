@@ -1,6 +1,7 @@
 package com.app.ugram.service;
 
 import com.app.ugram.domain.comment.Comment;
+import com.app.ugram.domain.exceptions.publication.UpdatingForbiddenPublicationException;
 import com.app.ugram.domain.notification.Notification;
 import com.app.ugram.domain.notification.NotificationType;
 import com.app.ugram.domain.picture.PictureFactory;
@@ -8,6 +9,7 @@ import com.app.ugram.domain.picture.PublicationPictureData;
 import com.app.ugram.domain.publication.Publication;
 import com.app.ugram.domain.publication.PublicationRepository;
 import com.app.ugram.domain.reaction.Reaction;
+import com.app.ugram.domain.user.User;
 import com.app.ugram.domain.utils.Url;
 import jakarta.transaction.Transactional;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -23,12 +25,17 @@ public class PublicationService {
     private final PublicationRepository publicationRepository;
     private final S3PictureService s3PictureService;
     private final NotificationService notificationService;
+    private final UserService userService;
 
     @Autowired
-    public PublicationService(PublicationRepository publicationRepository, S3PictureService s3PictureService, NotificationService notificationService) {
+    public PublicationService(PublicationRepository publicationRepository,
+                              S3PictureService s3PictureService,
+                              NotificationService notificationService,
+                              UserService userService) {
         this.publicationRepository = publicationRepository;
         this.s3PictureService = s3PictureService;
         this.notificationService = notificationService;
+        this.userService = userService;
     }
 
     @Transactional
@@ -49,12 +56,20 @@ public class PublicationService {
 
     @Transactional
     public void updatePublication(Publication publication) {
+        User currentUser = userService.getCurrentUser();
+        if (!publication.getUserId().equals(currentUser.getId())) {
+            throw new UpdatingForbiddenPublicationException();
+        }
         publicationRepository.update(publication);
     }
 
     @Transactional
     public void deletePublicationById(UUID id) throws IOException {
         Publication publication = publicationRepository.findById(id);
+        User currentUser = userService.getCurrentUser();
+        if (!publication.getUserId().equals(currentUser.getId())) {
+            throw new UpdatingForbiddenPublicationException();
+        }
         s3PictureService.deleteFile(publication.getPictureUrl());
         publicationRepository.deleteById(id);
     }
