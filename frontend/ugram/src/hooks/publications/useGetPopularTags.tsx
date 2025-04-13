@@ -1,6 +1,6 @@
 import { useQuery } from "@tanstack/react-query";
 import { getPopularTagsQueryKey } from "@/hooks/publications/queryKeys.ts";
-import {host, popular, publications, tag} from "@/api/endpoints.ts";
+import { host, popular, publications, tag } from "@/api/endpoints.ts";
 import { createBearerToken } from "@/api/TokenUtils.ts";
 
 async function fetchPopularTags(limit: number) {
