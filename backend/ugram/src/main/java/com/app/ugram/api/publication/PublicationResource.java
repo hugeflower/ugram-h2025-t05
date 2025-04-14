@@ -4,15 +4,19 @@ import com.app.ugram.api.publication.builder.CommentBuilder;
 import com.app.ugram.api.publication.builder.PublicationBuilder;
 import com.app.ugram.api.publication.builder.ReactionBuilder;
 import com.app.ugram.api.publication.mapper.PublicationMapper;
+import com.app.ugram.api.publication.mapper.TagMapper;
 import com.app.ugram.api.publication.request.CommentRequest;
 import com.app.ugram.api.publication.request.PublicationRequest;
 import com.app.ugram.api.publication.request.ReactionRequest;
 import com.app.ugram.api.publication.response.PublicationResponse;
+import com.app.ugram.api.publication.response.TagResponse;
 import com.app.ugram.domain.comment.Comment;
 import com.app.ugram.domain.publication.Publication;
 import com.app.ugram.domain.reaction.Reaction;
+import com.app.ugram.domain.tag.Tag;
 import com.app.ugram.domain.user.User;
 import com.app.ugram.service.PublicationService;
+import com.app.ugram.service.TagService;
 import com.app.ugram.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -28,11 +32,13 @@ import java.util.UUID;
 @RequestMapping("/publications")
 public class PublicationResource {
     private final PublicationService service;
+    private final TagService tagService;
     private final UserService userService;
 
     @Autowired
-    public PublicationResource(PublicationService service, UserService userService) {
+    public PublicationResource(PublicationService service, TagService tagService, UserService userService) {
         this.service = service;
+        this.tagService = tagService;
         this.userService = userService;
     }
 
@@ -76,6 +82,16 @@ public class PublicationResource {
     ) {
         List<Publication> publications = service.getPublicationsByTag(tagname, page, limit);
         List<PublicationResponse> response = PublicationMapper.from(publications);
+
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/tag/popular")
+    public ResponseEntity<List<TagResponse>> getPopularTags(
+        @RequestParam(value = "limit", defaultValue = "10") int limit
+    ) {
+        List<Tag> tags = tagService.getTagsByPopularity(limit);
+        List<TagResponse> response = TagMapper.from(tags);
 
         return ResponseEntity.ok(response);
     }
@@ -143,7 +159,7 @@ public class PublicationResource {
     }
 
     @DeleteMapping()
-    public ResponseEntity<Void> deletePublicationByUserId() {
+    public ResponseEntity<Void> deletePublicationsOfCurrentUser() {
         User currentUser = userService.getCurrentUser();
         service.deletePublicationsByUserId(currentUser.getId());
 

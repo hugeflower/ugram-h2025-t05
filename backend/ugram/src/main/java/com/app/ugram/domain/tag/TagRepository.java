@@ -7,4 +7,6 @@ public interface TagRepository {
     void createMany(List<Tag> tags);
 
     List<Tag> findByPublicationId(UUID id);
+
+    List<Tag> findAllTags();
 }

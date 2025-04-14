@@ -65,13 +65,12 @@ public class UserResource {
         return ResponseEntity.created(location).build();
     }
 
-    @PutMapping("/{id}")
+    @PutMapping()
     public ResponseEntity<Void> update(
-        @RequestBody UpdateUserRequest request,
-        @PathVariable UUID id) {
-        User user = service.getUserById(id);
-        UserBuilder.updateFields(user, request);
-        service.updateUser(user);
+        @RequestBody UpdateUserRequest request) {
+        User currentUser = service.getCurrentUser();
+        UserBuilder.updateFields(currentUser, request);
+        service.updateUser(currentUser);
 
         return ResponseEntity.noContent().build();
     }

@@ -1,7 +1,6 @@
 import { UpdateUserInput } from "@/api/schemas/users/userSchema.ts";
 import { host, users } from "@/api/endpoints.ts";
 import { useMutation, useQueryClient } from "@tanstack/react-query";
-import { useUser } from "@/contexts/UserContext.tsx";
 import { getUserQueryKey } from "@/hooks/users/queryKeys.ts";
 import { createBearerToken } from "@/api/TokenUtils.ts";
 interface Props {
@@ -9,7 +8,6 @@ interface Props {
 }
 
 function useUpdateUser() {
-  const { userId } = useUser();
   const queryClient = useQueryClient();
 
   return useMutation({
@@ -23,7 +21,7 @@ function useUpdateUser() {
   });
 
   async function updateUser({ body }: Props): Promise<void> {
-    const response = await fetch(`${host}/${users}/${userId ?? ""}`, {
+    const response = await fetch(`${host}/${users}`, {
       method: "PUT",
       headers: {
         "Content-Type": "application/json",
