@@ -19,7 +19,7 @@ Sentry.init({
   replaysOnErrorSampleRate: 1.0,
 });
 
-ReactGA.initialize("G-BYKTM0QGNG");
+ReactGA.initialize(import.meta.env.VITE_GA_MEASUREMENT_ID);
 
 const rootElement = document.getElementById("root");
 if (rootElement) {
