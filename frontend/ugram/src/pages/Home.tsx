@@ -8,6 +8,7 @@ import { useGetPublicationsByDesc } from "@/hooks/publications/useGetPublication
 import { SearchPublicationSchema } from "@/api/schemas/publications/publicationSchema.ts";
 import { PopularTags } from "@/components/publication/tags/PopularTags.tsx";
 import { useSearchParams } from "react-router";
+import { useGetDescriptionSuggestion } from "@/hooks/publications/useGetDescriptionSuggestion.tsx";
 
 function Home() {
   const [searchParams] = useSearchParams();
@@ -38,6 +39,11 @@ function Home() {
     isLoading: isLoadingDesc,
     refetch: refetchDesc,
   } = useGetPublicationsByDesc(searchResult, 0, 4);
+
+  const{
+    data: descSuggestion,
+      refetch: refetchDescSuggestion
+  } = useGetDescriptionSuggestion(searchResult, 4)
 
   const { ref, inView } = useInView({
     rootMargin: "20px",
@@ -89,6 +95,8 @@ function Home() {
       reloadTagSearch();
     } else if (searchResult) {
       reloadDescSearch();
+      refetchDescSuggestion();
+      console.log(descSuggestion);
     } else {
       reloadAll();
     }

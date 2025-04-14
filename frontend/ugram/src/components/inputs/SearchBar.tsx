@@ -1,5 +1,5 @@
 import { ZodString } from "zod";
-import {useEffect, useState} from "react";
+import { useEffect, useState} from "react";
 import { MagnifyingGlassIcon } from "@heroicons/react/16/solid";
 
 interface Props {
@@ -11,7 +11,7 @@ interface Props {
 
 function SearchBar(props: Props) {
   const [inputError, setInputError] = useState("");
-  const [searchInput, setSearchInput] = useState("");
+  const [searchInput, setSearchInput] = useState(props.searchResult ?? "");
 
   function emitSearchParam(param: string) {
     const result = props.schema.safeParse(param);
@@ -30,6 +30,10 @@ function SearchBar(props: Props) {
     }
   }, [searchInput]);
 
+  useEffect(() => {
+    setSearchInput(props.searchResult);
+  }, [props.searchResult]);
+
   return (
     <div className="p-2 min-w-80 max-w-128">
       <div className="relative w-full min-w-[200px]">
@@ -43,7 +47,7 @@ function SearchBar(props: Props) {
           <input
             onChange={(e) => setSearchInput(e.target.value)}
             type="text"
-            defaultValue={props.searchResult}
+            value={searchInput}
             placeholder={props.placeholder ?? "Type here..."}
             className={"w-full p-2 pl-4 text-amber-50 border-amber-50 border-0 border-b-1 focus:border-0"}
           />
