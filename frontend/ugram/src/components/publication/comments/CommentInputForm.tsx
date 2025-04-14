@@ -2,6 +2,7 @@ import { PaperAirplaneIcon } from "@heroicons/react/24/outline";
 import { CreateCommentContentSchema, CreateCommentInput } from "@/api/schemas/publications/commentSchema.ts";
 import { useCreatePublicationComment } from "@/hooks/publications/UseCreatePublicationComment.tsx";
 import { useState } from "react";
+import ReactGA from "react-ga4";
 
 interface Props {
   publicationId: string;
@@ -13,6 +14,10 @@ function CommentInputForm(props: Props) {
   const [inputError, setInputError] = useState("");
 
   function handleCommentButton(e: React.FormEvent<HTMLFormElement>) {
+    ReactGA.event({
+      category: "Comment",
+      action: "Clicked to send comment",
+    });
     e.preventDefault();
     if (props.publicationId) {
       const body: CreateCommentInput = {

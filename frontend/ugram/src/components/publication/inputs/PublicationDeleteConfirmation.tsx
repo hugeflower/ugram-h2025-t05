@@ -1,6 +1,7 @@
 import { UButton } from "@/components/system/UButton.tsx";
 import { useModal } from "@/contexts/ModalContext.tsx";
 import { useDeletePublication } from "@/hooks/publications/UseDeletePublication.tsx";
+import ReactGA from "react-ga4";
 
 interface Props {
   publicationId: string;
@@ -11,6 +12,10 @@ function PublicationDeleteConfirmation(props: Props) {
   const { mutate } = useDeletePublication();
 
   const deletePublication = () => {
+    ReactGA.event({
+      category: "Publication",
+      action: "Clicked on delete publication",
+    });
     mutate(props.publicationId);
     closeModal();
   };

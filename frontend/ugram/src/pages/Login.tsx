@@ -4,6 +4,7 @@ import { useUser } from "@/contexts/UserContext.tsx";
 import { useEffect } from "react";
 import { routes } from "@/router/routes.ts";
 import { GoogleSignIn } from "@/components/system/GoogleSignIn.tsx";
+import ReactGA from "react-ga4";
 
 function Login() {
   const location = useLocation();
@@ -15,6 +16,10 @@ function Login() {
     const userAuthenticated = params.get("userAuthenticated");
     const idToken = params.get("idToken");
     if (userAuthenticated && idToken) {
+      ReactGA.event({
+        category: "OAuthLogin",
+        action: "Login",
+      });
       localStorage.setItem("userAuthenticated", userAuthenticated);
       localStorage.setItem("idToken", idToken);
       setAuthenticated(true);

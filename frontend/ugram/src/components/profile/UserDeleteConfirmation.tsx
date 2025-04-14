@@ -2,6 +2,7 @@ import { UButton } from "@/components/system/UButton.tsx";
 import { useDeleteUser } from "@/hooks/users/useDeleteUser.tsx";
 import { useState } from "react";
 import { Dialog, DialogBody, DialogFooter, DialogHeader } from "@material-tailwind/react";
+import ReactGA from "react-ga4";
 
 function UserDeleteConfirmation() {
   const [open, setOpen] = useState(false);
@@ -9,6 +10,10 @@ function UserDeleteConfirmation() {
   const { mutateAsync: deleteUser } = useDeleteUser();
 
   async function deleteAccount() {
+    ReactGA.event({
+      category: "User",
+      action: "Clicked on delete user",
+    });
     try {
       await deleteUser();
     } catch (e) {
