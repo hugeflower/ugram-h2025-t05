@@ -50,7 +50,15 @@ function Users() {
           <span className={"flex flex-col items-center"}>
             <h1 className={"pb-36 font-sans font-black text-5xl text-amber-50 drop-shadow"}>Users list</h1>
           </span>
-          <SearchBar searchResult={searchResult} onSearch={setSearchResult} placeholder={"Search for a username : @user.name"} schema={SearchMentionSchema} />
+          <SearchBar
+            value={searchResult}
+            onInput={() => {
+              return 0;
+            }}
+            onSubmit={setSearchResult}
+            placeholder={"Search for a username : @user.name"}
+            schema={SearchMentionSchema}
+          />
           {searchResult != "" ? (
             <UsersList users={usersAll?.pages.flatMap((page) => page.data) ?? []} />
           ) : (

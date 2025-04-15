@@ -13,7 +13,8 @@ import { useGetDescriptionSuggestion } from "@/hooks/publications/useGetDescript
 function Home() {
   const [searchParams] = useSearchParams();
 
-  const [searchResult, setSearchResult] = useState(searchParams.get("tag") ? "#" + searchParams.get("tag") : "");
+  const [searchResult, setSearchResult] = useState("");
+  const [searchInput, setSearchInput] = useState(searchParams.get("tag") ? "#" + searchParams.get("tag") : "");
   const [isRenderingFeed, setIsRenderingFeed] = useState(true);
   const [isRenderingTag, setIsRenderingTag] = useState(false);
   const [isRenderingDesc, setIsRenderingDesc] = useState(false);
@@ -40,10 +41,7 @@ function Home() {
     refetch: refetchDesc,
   } = useGetPublicationsByDesc(searchResult, 0, 4);
 
-  const{
-    data: descSuggestion,
-      refetch: refetchDescSuggestion
-  } = useGetDescriptionSuggestion(searchResult, 4)
+  const { data: descSuggestion, refetch: refetchDescSuggestion } = useGetDescriptionSuggestion(searchInput, 4);
 
   const { ref, inView } = useInView({
     rootMargin: "20px",
@@ -66,8 +64,20 @@ function Home() {
   }, [inView, hasNextPageFeed, fetchNextPageFeed, hasNextPageTag, fetchNextPageTag, hasNextPageDesc, fetchNextPageDesc]);
 
   useEffect(() => {
+    setSearchInput(searchParams.get("tag") ? "#" + searchParams.get("tag") : "");
     setSearchResult(searchParams.get("tag") ? "#" + searchParams.get("tag") : "");
   }, [searchParams]);
+
+  function handleInput(search: string) {
+    setSearchInput(search);
+    if (searchInput != "") {
+      if (searchInput.startsWith("#")) {
+        console.log("#");
+      } else {
+        refetchDescSuggestion();
+      }
+    }
+  }
 
   function reloadTagSearch() {
     refetchTag();
@@ -96,11 +106,10 @@ function Home() {
     } else if (searchResult) {
       reloadDescSearch();
       refetchDescSuggestion();
-      console.log(descSuggestion);
     } else {
       reloadAll();
     }
-  }, [searchResult, refetchTag, refetchDesc, refetchFeed]);
+  }, [searchResult]);
 
   return (
     !(isLoadingFeed || isLoadingTag || isLoadingDesc) && (
@@ -109,7 +118,14 @@ function Home() {
           <h1 className={"pb-36 font-sans font-black text-5xl text-amber-50 drop-shadow"}>Home feed</h1>
         </span>
         <div className={"w-full flex justify-center"}>
-          <SearchBar searchResult={searchResult} onSearch={setSearchResult} placeholder="Search by keyword or #tag" schema={SearchPublicationSchema} />
+          <SearchBar
+            value={searchInput}
+            onInput={handleInput}
+            onSubmit={setSearchResult}
+            placeholder="Search by keyword or #tag"
+            schema={SearchPublicationSchema}
+            suggestions={descSuggestion}
+          />
         </div>
         <PopularTags />
         {isRenderingFeed && <PublicationsGallery publications={dataFeed?.pages.flatMap((page) => page.data) ?? []} />}

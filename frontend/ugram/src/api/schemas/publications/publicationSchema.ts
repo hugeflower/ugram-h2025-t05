@@ -35,8 +35,8 @@ const CreatePublicationSchema = z.object({
 
 const SearchPublicationSchema = z
   .string()
-  .regex(/^#?\w+$/, "Only # and alphanumeric characters  (max 20 characters).")
-  .max(20)
+  .regex(/^#?[\w\s.,!?]+$/, "Only # and alphanumeric characters  (max 100 characters).")
+  .max(100, "max 100 characters")
   .min(0);
 
 type UpdatePublicationInput = z.infer<typeof UpdatePublicationSchema>;
