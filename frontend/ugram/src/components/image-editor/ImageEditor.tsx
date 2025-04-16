@@ -1,5 +1,6 @@
-import { useEffect, useRef } from "react";
-import { Canvas, Image, TDataUrlOptions, filters } from "fabric";
+import { useCallback, useEffect, useRef, useState } from "react";
+import { Canvas, Image, TDataUrlOptions, filters, PencilBrush } from "fabric";
+import { PaintBrushIcon, ArrowPathIcon, MoonIcon, SunIcon, ChevronDoubleUpIcon, LightBulbIcon, SparklesIcon } from "@heroicons/react/24/outline";
 
 interface Props {
   imageData: string;
@@ -9,50 +10,67 @@ interface Props {
 function ImageEditor({ imageData, onChange }: Props) {
   const canvasRef = useRef<Canvas | null>(null);
   const imgRef = useRef<Image | null>(null);
+  const containerRef = useRef<HTMLDivElement | null>(null);
+  const [isDrawing, setIsDrawing] = useState(false);
 
   useEffect(() => {
     canvasRef.current?.dispose();
     const canvas = new Canvas("image-editor-canvas");
     canvasRef.current = canvas;
     canvas.on("object:modified", handleImageChange);
-
-    addImage(imageData);
-    resizeCanvas();
+    canvas.on("path:created", handleImageChange);
+    setImage(imageData);
     canvas.renderAll();
+    handleImageChange();
 
-    window.addEventListener("resize", resizeCanvas);
+    function handleResize() {
+      resizeImage();
+      resizeCanvas();
+      canvas?.renderAll();
+      handleImageChange();
+    }
+
+    window.addEventListener("resize", handleResize);
 
     return () => {
-      window.removeEventListener("resize", resizeCanvas);
-
+      window.removeEventListener("resize", handleResize);
       canvas.dispose();
     };
-  }, [onChange]);
+  }, []);
 
-  function handleImageChange() {
+  const handleImageChange = useCallback(() => {
     const data = canvasRef.current?.toDataURL("image/jpeg" as unknown as TDataUrlOptions) ?? "";
     fetch(data)
       .then((res) => res.blob())
       .then((blob) => {
-        const file = new File([blob], "File name", { type: "image/png" });
+        const file = new File([blob], "file.jpeg", { type: "image/jpeg" });
         onChange(file);
       });
+  }, [onChange]);
+
+  function setDrawingMode() {
+    setIsDrawing((prevIsDrawing) => {
+      const newIsDrawing = !prevIsDrawing;
+      const canvas = canvasRef.current;
+      if (canvas) {
+        canvas.freeDrawingBrush = new PencilBrush(canvas);
+        canvas.freeDrawingBrush.width = 5;
+        canvas.freeDrawingBrush.color = "green";
+        canvas.isDrawingMode = newIsDrawing;
+      }
+      return newIsDrawing;
+    });
   }
 
-  function addImage(dataBase64: string) {
+  function setImage(dataBase64: string) {
     const canvas = canvasRef.current;
     if (canvas) {
       Image.fromURL(dataBase64).then((img) => {
-        img.scale(getCanvasScale());
-        img.set({
-          left: (canvas.getWidth() - img.getScaledWidth()) / 2, // Center horizontally
-          top: (canvas.getHeight() - img.getScaledHeight()) / 2,
-          selectable: false,
-        });
-
         imgRef.current = img;
+        resizeCanvas();
         canvas.add(img);
-        canvas.renderAll();
+        resizeImage();
+        resizeCanvas();
         handleImageChange();
       });
     }
@@ -69,44 +87,37 @@ function ImageEditor({ imageData, onChange }: Props) {
   }
 
   function resizeImage() {
-    const img = imgRef.current;
-    const canvas = canvasRef.current;
+    const container = containerRef.current;
+    const containerWidth = container?.offsetWidth;
+    const containerHeight = container?.offsetHeight;
 
-    if (img && canvas) {
-      img.scale(getCanvasScale());
-      img.set({
-        left: (canvas.getWidth() - img.getScaledWidth()) / 2,
-        top: (canvas.getHeight() - img.getScaledHeight()) / 2,
-        selectable: false,
-      });
+    if (containerWidth && containerHeight) {
+      const size = Math.min(containerWidth, containerHeight) * 0.9;
+      const img = imgRef.current;
+
+      if (img) {
+        const scaleX = size / img.width!;
+        const scaleY = size / img.height!;
+        const scale = Math.min(scaleX, scaleY);
+        img.scale(scale);
+        img.set({
+          left: 0,
+          top: 0,
+          selectable: false,
+        });
+      }
     }
   }
 
-  const resizeCanvas = () => {
-    const container = document.getElementById("image-editor-container");
-    if (container && canvasRef.current) {
-      const width = container.offsetWidth;
-      const height = container.offsetHeight;
-
-      if (canvasRef.current instanceof Canvas) {
-        canvasRef.current.setWidth(width);
-        canvasRef.current.setHeight(height);
-        resizeImage();
-        canvasRef.current.renderAll();
-      }
-    }
-  };
-
-  function getCanvasScale(): number {
-    const img = imgRef.current;
+  function resizeCanvas() {
     const canvas = canvasRef.current;
-    if (!img || !canvas) return 1;
-    const canvasWidth = canvas.getWidth();
-    const canvasHeight = canvas.getHeight();
-    const scaleX = canvasWidth / img.width!;
-    const scaleY = canvasHeight / img.height!;
-
-    return Math.min(scaleX, scaleY);
+    const img = imgRef.current;
+    if (canvas && img) {
+      canvas.setDimensions({
+        width: img.getScaledWidth(),
+        height: img.getScaledHeight(),
+      });
+    }
   }
 
   function resetCanvas() {
@@ -115,7 +126,7 @@ function ImageEditor({ imageData, onChange }: Props) {
     if (canvas && img) {
       canvas.clear();
       img.filters = [];
-      img?.applyFilters();
+      img.applyFilters();
       canvas.add(imgRef.current!);
       canvas.renderAll();
       handleImageChange();
@@ -123,17 +134,24 @@ function ImageEditor({ imageData, onChange }: Props) {
   }
 
   return (
-    <div id="image-editor-container" className="relative flex flex-col w-full h-full justify-center items-center">
-      <canvas id="image-editor-canvas" />
-      <div className="controls flex flex-row gap-2">
-        <button onClick={() => applyFilter(new filters.Grayscale())}>Grey</button>
-        <button onClick={() => applyFilter(new filters.Brightness({ brightness: 0.1 }))}>Bright</button>
-        <button onClick={() => applyFilter(new filters.Brightness({ brightness: -0.1 }))}>Dark</button>
-        <button onClick={() => applyFilter(new filters.Contrast({ contrast: 0.5 }))}>Contrast</button>
-        <button onClick={() => applyFilter(new filters.Invert())}>Invert</button>
-        <button onClick={() => resetCanvas()}>Reset</button>
+    <>
+      <div ref={containerRef} className="relative flex items-center justify-center h-7/8 w-full">
+        <canvas id="image-editor-canvas" />
       </div>
-    </div>
+      <div className="flex flex-row gap-2 md:gap-3 h-1/8">
+        <button onClick={() => applyFilter(new filters.Grayscale())}>{<LightBulbIcon className={"size-5 md:size-7 stroke-gray-600 fill-gray-300"} />}</button>
+        <button onClick={() => applyFilter(new filters.Brightness({ brightness: 0.1 }))}>{<SunIcon className={"size-5 md:size-7 stroke-orange-300"} />}</button>
+        <button onClick={() => applyFilter(new filters.Brightness({ brightness: -0.1 }))}>{<MoonIcon className={"size-5 md:size-7 stroke-teal-600"} />}</button>
+        <button onClick={() => applyFilter(new filters.BlendColor({ color: "#B163FF", mode: "add", alpha: 0.3 }))}>
+          {<SparklesIcon className={"size-5 md:size-7 stroke-violet-500"} />}
+        </button>
+        <button onClick={() => applyFilter(new filters.Saturation({ saturation: 0.1 }))}>
+          {<ChevronDoubleUpIcon className={"size-5 md:size-7 stroke-orange-600"} />}
+        </button>
+        <button onClick={() => setDrawingMode()}>{<PaintBrushIcon className={`size-5 md:size-7 stroke-green-600 ${isDrawing && "fill-green-300"}`} />}</button>
+        <button onClick={() => resetCanvas()}>{<ArrowPathIcon className={"size-5 md:size-7 stroke-red-700"} />}</button>
+      </div>
+    </>
   );
 }
 

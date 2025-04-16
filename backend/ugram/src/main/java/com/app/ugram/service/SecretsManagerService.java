@@ -57,20 +57,17 @@ public class SecretsManagerService {
 
     public String getGoogleClientSecret() {
         var a = getSecretValue(googleClientSecret, googleClientSecret);
-        System.out.println("googleClientSecret: " + a);
 
         return getSecretValue(googleClientSecret, googleClientSecret);
     }
 
     public String getGoogleRedirectUri() {
         var a = getSecretValue(googleRedirectUri, googleRedirectUri);
-        System.out.println("googleRedirectUri: " + a);
         return getSecretValue(googleRedirectUri, googleRedirectUri);
     }
 
     public String getGoogleClientId() {
         var a = getSecretValue(googleClientId, googleClientId);
-        System.out.println("googleClientId: " + a);
         return getSecretValue(googleClientId, googleClientId);
     }
 
