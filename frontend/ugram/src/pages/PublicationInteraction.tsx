@@ -9,6 +9,7 @@ import { useAddPublicationReaction } from "@/hooks/publications/UseAddPublicatio
 import { useUser } from "@/contexts/UserContext.tsx";
 import { ArrowUturnLeftIcon } from "@heroicons/react/16/solid";
 import { CommentInputForm } from "@/components/publication/comments/CommentInputForm.tsx";
+import ReactGA from "react-ga4";
 
 function PublicationInteraction() {
   const [searchParams] = useSearchParams();
@@ -20,6 +21,10 @@ function PublicationInteraction() {
   const { userId } = useUser();
 
   function handleReaction() {
+    ReactGA.event({
+      category: "Reaction",
+      action: "Clicked on reaction in publication page",
+    });
     if (!reacted && publication) {
       mutateReaction(publication.id);
     } else {

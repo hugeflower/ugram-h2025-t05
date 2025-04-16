@@ -78,7 +78,7 @@ public class PublicationService {
     @Transactional
     public void deletePublicationsByUserId(UUID userId) {
         publicationRepository.deleteByUserId(userId);
-    } // todo delete picture from s3
+    }
 
     public List<Publication> getPublicationsByUserId(UUID userId, int page, int limit) {
         return publicationRepository.findByUserId(userId, page, limit);

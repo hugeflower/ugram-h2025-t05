@@ -22,8 +22,8 @@ public class OAuth2GoogleUserBuilder {
     private static String getAttributeValue(OAuth2User oauth2User, String attributeName) {
         try {
             return oauth2User.getAttribute(attributeName);
-        } catch (NullPointerException e) {
-            return "";
+        } catch (Exception e) {
+            return attributeName;
         }
     }
 
