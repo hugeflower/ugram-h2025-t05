@@ -3,7 +3,7 @@ import { PublicationTag } from "@/components/publication/tags/PublicationTag.tsx
 import { TagSchema } from "@/api/schemas/publications/tagSchema.ts";
 
 function PopularTags() {
-  const { data } = useGetPopularTags(10);
+  const { data } = useGetPopularTags(4);
 
   return (
     data && (

@@ -8,7 +8,7 @@ public class TagModelMapper {
     public static TagModel from(Tag tag) {
         return new TagModel(
             tag.getId().toString(),
-            tag.getName());
+            tag.getName().toLowerCase());
     }
 
     public static Tag from(TagModel model) {
