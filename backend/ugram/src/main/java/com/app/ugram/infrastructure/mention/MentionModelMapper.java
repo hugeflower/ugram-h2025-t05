@@ -10,7 +10,7 @@ public class MentionModelMapper {
         return new MentionModel(
             mention.getId().toString(),
             mention.getMentionedUserId().toString(),
-            mention.getUsername().toString()
+            mention.getUsername().toString().toLowerCase()
         );
     }
 
