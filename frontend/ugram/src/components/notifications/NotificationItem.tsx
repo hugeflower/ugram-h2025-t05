@@ -20,8 +20,6 @@ function NotificationItem(props: Props) {
     mutate({ notificationId: props.notification.id });
   }
 
-  console.log(props);
-
   return (
     <>
       <div className={"flex gap-1 py-1 hover:bg-gray-800 rounded-xl p-1 w-full"}>

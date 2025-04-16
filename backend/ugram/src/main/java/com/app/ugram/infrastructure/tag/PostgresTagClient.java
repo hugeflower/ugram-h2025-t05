@@ -8,4 +8,6 @@ import java.util.List;
 @Repository
 public interface PostgresTagClient extends JpaRepository<TagModel, String> {
     List<TagModel> findByPublicationId(String publicationId);
+
+    List<TagModel> findByNameContainingIgnoreCase(String name);
 }

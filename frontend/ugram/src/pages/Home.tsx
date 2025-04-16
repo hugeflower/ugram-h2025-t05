@@ -9,12 +9,14 @@ import { SearchPublicationSchema } from "@/api/schemas/publications/publicationS
 import { PopularTags } from "@/components/publication/tags/PopularTags.tsx";
 import { useSearchParams } from "react-router";
 import { useGetDescriptionSuggestion } from "@/hooks/publications/useGetDescriptionSuggestion.tsx";
+import { useGetTagSuggestion } from "@/hooks/publications/useGetTagSuggestion.tsx";
 
 function Home() {
   const [searchParams] = useSearchParams();
 
   const [searchResult, setSearchResult] = useState("");
   const [searchInput, setSearchInput] = useState(searchParams.get("tag") ? "#" + searchParams.get("tag") : "");
+  const [debouncedInputValue, setDebouncedInputValue] = useState("");
   const [isRenderingFeed, setIsRenderingFeed] = useState(true);
   const [isRenderingTag, setIsRenderingTag] = useState(false);
   const [isRenderingDesc, setIsRenderingDesc] = useState(false);
@@ -42,6 +44,7 @@ function Home() {
   } = useGetPublicationsByDesc(searchResult, 0, 4);
 
   const { data: descSuggestion, refetch: refetchDescSuggestion } = useGetDescriptionSuggestion(searchInput, 4);
+  const { data: tagSuggestion, refetch: refetchTagSuggestion } = useGetTagSuggestion(searchInput.substring(1), 4);
 
   const { ref, inView } = useInView({
     rootMargin: "20px",
@@ -72,12 +75,19 @@ function Home() {
     setSearchInput(search);
     if (searchInput != "") {
       if (searchInput.startsWith("#")) {
-        console.log("#");
+        refetchTagSuggestion();
       } else {
         refetchDescSuggestion();
       }
     }
   }
+
+  useEffect(() => {
+    const delayInputTimeoutId = setTimeout(() => {
+      setDebouncedInputValue(searchInput);
+    }, 500);
+    return () => clearTimeout(delayInputTimeoutId);
+  }, [searchInput]);
 
   function reloadTagSearch() {
     refetchTag();
@@ -105,7 +115,6 @@ function Home() {
       reloadTagSearch();
     } else if (searchResult) {
       reloadDescSearch();
-      refetchDescSuggestion();
     } else {
       reloadAll();
     }
@@ -124,7 +133,7 @@ function Home() {
             onSubmit={setSearchResult}
             placeholder="Search by keyword or #tag"
             schema={SearchPublicationSchema}
-            suggestions={descSuggestion}
+            suggestions={searchInput.startsWith("#") ? tagSuggestion : descSuggestion}
           />
         </div>
         <PopularTags />

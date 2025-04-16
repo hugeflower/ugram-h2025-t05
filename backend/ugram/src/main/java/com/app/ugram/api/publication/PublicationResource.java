@@ -110,11 +110,22 @@ public class PublicationResource {
     }
 
     @GetMapping("/description/suggestion")
-    public ResponseEntity<List<SuggestionResponse>> getPopularTags(
+    public ResponseEntity<List<SuggestionResponse>> getDescriptionSuggestion(
         @RequestParam(value = "description") String description,
         @RequestParam(value = "limit", defaultValue = "3") int limit
     ) {
         List<String> suggestions = service.getDescriptionSuggestionByDesc(description, limit);
+        List<SuggestionResponse> response = SuggestionMapper.from(suggestions);
+
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/tag/suggestion")
+    public ResponseEntity<List<SuggestionResponse>> getTagSuggestion(
+        @RequestParam(value = "tag") String description,
+        @RequestParam(value = "limit", defaultValue = "3") int limit
+    ) {
+        List<String> suggestions = tagService.getTagSuggestionByName(description, limit);
         List<SuggestionResponse> response = SuggestionMapper.from(suggestions);
 
         return ResponseEntity.ok(response);

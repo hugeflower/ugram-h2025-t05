@@ -9,28 +9,16 @@ interface Props {
   onSubmit: (query: string) => void;
   schema: ZodString;
   placeholder?: string;
-  suggestions?: SuggestionSchema[] | undefined;
+  suggestions?: SuggestionSchema[];
 }
 
 function SearchBar(props: Props) {
   const [inputError, setInputError] = useState("");
   const [searchInput, setSearchInput] = useState(props.value ?? "");
-  const [debouncedInputValue, setDebouncedInputValue] = useState("");
 
   const handleInputChange = (content: string) => {
-    setSearchInput(content);
+    props.onInput(content);
   };
-
-  useEffect(() => {
-    const delayInputTimeoutId = setTimeout(() => {
-      setDebouncedInputValue(searchInput);
-    }, 500);
-    return () => clearTimeout(delayInputTimeoutId);
-  }, [searchInput, 500]);
-
-  useEffect(() => {
-    props.onInput(debouncedInputValue);
-  }, [debouncedInputValue]);
 
   function emitSearchParam(param: string) {
     const result = props.schema.safeParse(param);
@@ -47,16 +35,11 @@ function SearchBar(props: Props) {
     if (searchInput == "") {
       emitSearchParam(searchInput);
     }
-    props.onInput(searchInput);
   }, [searchInput]);
 
   useEffect(() => {
     setSearchInput(props.value);
   }, [props.value]);
-
-  useEffect(() => {
-    console.log(props.suggestions);
-  }, [props.suggestions]);
 
   return (
     <div className="p-2 min-w-80 max-w-128">

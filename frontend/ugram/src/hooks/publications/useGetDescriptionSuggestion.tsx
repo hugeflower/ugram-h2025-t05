@@ -4,7 +4,7 @@ import { getDescriptionSuggestionsQueryKey } from "@/hooks/publications/queryKey
 import { createBearerToken } from "@/api/TokenUtils.ts";
 import { SuggestionSchema } from "@/api/schemas/publications/SuggestionSchema.ts";
 
-async function fetchDescriptionSuggestion(desc: string, limit: number): Promise<{ data: SuggestionSchema[]; nextPage: number | null }> {
+async function fetchDescriptionSuggestion(desc: string, limit: number): Promise<SuggestionSchema[]> {
   const response = await fetch(`${host}/${publications}/${description}/${suggestion}?description=${desc}&limit=${limit}`, {
     method: "GET",
     headers: {
