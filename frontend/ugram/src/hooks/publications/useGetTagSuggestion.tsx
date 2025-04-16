@@ -1,6 +1,6 @@
-import { host, publications, suggestion, tag} from "@/api/endpoints.ts";
+import { host, publications, suggestion, tag } from "@/api/endpoints.ts";
 import { useQuery } from "@tanstack/react-query";
-import { getTagSuggestionsQueryKey} from "@/hooks/publications/queryKeys.ts";
+import { getTagSuggestionsQueryKey } from "@/hooks/publications/queryKeys.ts";
 import { createBearerToken } from "@/api/TokenUtils.ts";
 import { SuggestionSchema } from "@/api/schemas/publications/SuggestionSchema.ts";
 

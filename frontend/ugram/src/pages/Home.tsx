@@ -16,7 +16,6 @@ function Home() {
 
   const [searchResult, setSearchResult] = useState("");
   const [searchInput, setSearchInput] = useState(searchParams.get("tag") ? "#" + searchParams.get("tag") : "");
-  const [debouncedInputValue, setDebouncedInputValue] = useState("");
   const [isRenderingFeed, setIsRenderingFeed] = useState(true);
   const [isRenderingTag, setIsRenderingTag] = useState(false);
   const [isRenderingDesc, setIsRenderingDesc] = useState(false);

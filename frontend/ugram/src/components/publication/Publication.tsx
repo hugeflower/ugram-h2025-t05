@@ -45,17 +45,18 @@ function Publication(props: Props) {
           <span>{props.publication.creationDate.split("T")[0]}</span>
         </div>
         <div className={"pl-1 text-amber-50 font-[Roboto] font-normal text-md "}>{props.publication.description}</div>
-        <div className={"flex flex-row gap-2 pt-3"}>
+        <div className={"flex flex-row gap-2 pt-1"}>
           <CommentButton counter={props.publication.comments.length} className={"flex flex-row gap-2"} />
           <ReactionButton onClick={handleReaction} reacted={reacted} />
           <span className={"text-amber-50"}>{props.publication.reactions.length}</span>
         </div>
-
-        <div className={"pl-1"}>
-          <PublicationMentions mentions={props.publication.mentions} />
-        </div>
-        <div className={"pl-1"}>
-          <PublicationTags tags={props.publication.tags} />
+        <div className={"h-12"}>
+          <div className={"pl-1"}>
+            <PublicationMentions mentions={props.publication.mentions} />
+          </div>
+          <div className={"pl-1"}>
+            <PublicationTags tags={props.publication.tags} />
+          </div>
         </div>
       </div>
     </>
