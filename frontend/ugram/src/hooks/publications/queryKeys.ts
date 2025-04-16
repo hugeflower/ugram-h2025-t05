@@ -6,6 +6,8 @@ const getPublicationByIdQueryKey = "getPublicationById";
 const getNotificationsQueryKey = "getNotifications";
 const setSeenNotificationQueryKey = "setSeenNotification";
 const getPopularTagsQueryKey = "getPopularTags";
+const getDescriptionSuggestionsQueryKey = "getDescriptionSuggestions";
+const getTagSuggestionsQueryKey = "getTagSuggestions";
 
 export {
   getPublicationsQueryKey,
@@ -16,4 +18,6 @@ export {
   setSeenNotificationQueryKey,
   getPublicationByIdQueryKey,
   getPopularTagsQueryKey,
+  getDescriptionSuggestionsQueryKey,
+  getTagSuggestionsQueryKey,
 };

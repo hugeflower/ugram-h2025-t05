@@ -38,4 +38,16 @@ public class TagService {
 
         return sortedByFrequency;
     }
+
+    public List<String> getTagSuggestionByName(String description, int limit) {
+        List<Tag> tags = tagRepository.findByname(description,0, limit);
+        List<String> suggestions = new ArrayList<>();
+        for (Tag tag : tags) {
+            String name = tag.getName();
+            if (!suggestions.contains("#" + name)) {
+                suggestions.add("#" + name);
+            }
+        }
+        return suggestions;
+    }
 }

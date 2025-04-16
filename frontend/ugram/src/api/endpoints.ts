@@ -7,6 +7,7 @@ const reactions = "reactions";
 const feed = "feed";
 const tag = "tag";
 const description = "description";
+const suggestion = "suggestion";
 const pictures = "pictures";
 const login = "oauth2/authorization/google-client";
 const logout = "logout";
@@ -32,4 +33,5 @@ export {
   unseen,
   seen,
   popular,
+  suggestion,
 };

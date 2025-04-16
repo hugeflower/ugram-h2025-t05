@@ -4,11 +4,13 @@ import com.app.ugram.api.publication.builder.CommentBuilder;
 import com.app.ugram.api.publication.builder.PublicationBuilder;
 import com.app.ugram.api.publication.builder.ReactionBuilder;
 import com.app.ugram.api.publication.mapper.PublicationMapper;
+import com.app.ugram.api.publication.mapper.SuggestionMapper;
 import com.app.ugram.api.publication.mapper.TagMapper;
 import com.app.ugram.api.publication.request.CommentRequest;
 import com.app.ugram.api.publication.request.PublicationRequest;
 import com.app.ugram.api.publication.request.ReactionRequest;
 import com.app.ugram.api.publication.response.PublicationResponse;
+import com.app.ugram.api.publication.response.SuggestionResponse;
 import com.app.ugram.api.publication.response.TagResponse;
 import com.app.ugram.domain.comment.Comment;
 import com.app.ugram.domain.publication.Publication;
@@ -103,6 +105,28 @@ public class PublicationResource {
     ) {
         List<Publication> publications = service.getPublicationFeed(page, limit);
         List<PublicationResponse> response = PublicationMapper.from(publications);
+
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/description/suggestion")
+    public ResponseEntity<List<SuggestionResponse>> getDescriptionSuggestion(
+        @RequestParam(value = "description") String description,
+        @RequestParam(value = "limit", defaultValue = "3") int limit
+    ) {
+        List<String> suggestions = service.getDescriptionSuggestionByDesc(description, limit);
+        List<SuggestionResponse> response = SuggestionMapper.from(suggestions);
+
+        return ResponseEntity.ok(response);
+    }
+
+    @GetMapping("/tag/suggestion")
+    public ResponseEntity<List<SuggestionResponse>> getTagSuggestion(
+        @RequestParam(value = "tag") String description,
+        @RequestParam(value = "limit", defaultValue = "3") int limit
+    ) {
+        List<String> suggestions = tagService.getTagSuggestionByName(description, limit);
+        List<SuggestionResponse> response = SuggestionMapper.from(suggestions);
 
         return ResponseEntity.ok(response);
     }

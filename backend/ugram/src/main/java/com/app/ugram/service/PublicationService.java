@@ -17,6 +17,7 @@ import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
 import java.io.IOException;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.UUID;
 
@@ -132,5 +133,16 @@ public class PublicationService {
 
     private boolean isAlreadyLikedByCurrentUser(List<Reaction> reactions, UUID userId) {
         return reactions.stream().anyMatch(reaction -> reaction.getOwnerId().equals(userId));
+    }
+
+    public List<String> getDescriptionSuggestionByDesc(String description, int limit) {
+        List<Publication> publications = publicationRepository.findByDescription(description,0, limit);
+        List<String> suggestions = new ArrayList<>();
+        for (Publication publication : publications) {
+            if (!suggestions.contains(publication.getDescription().toString())) {
+                suggestions.add(publication.getDescription().toString());
+            }
+        }
+        return suggestions;
     }
 }

@@ -9,4 +9,6 @@ public interface TagRepository {
     List<Tag> findByPublicationId(UUID id);
 
     List<Tag> findAllTags();
+
+    List<Tag> findByname(String description, int i, int limit);
 }

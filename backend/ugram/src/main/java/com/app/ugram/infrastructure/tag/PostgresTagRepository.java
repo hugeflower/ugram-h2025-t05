@@ -34,4 +34,10 @@ public class PostgresTagRepository implements TagRepository {
         List<TagModel> tagModels = client.findAll();
         return tagModels.stream().map(TagModelMapper::from).toList();
     }
+
+    @Override
+    public List<Tag> findByname(String name, int i, int limit) {
+        List<TagModel> tagModels = client.findByNameContainingIgnoreCase(name);
+        return tagModels.stream().map(TagModelMapper::from).toList();
+    }
 }
