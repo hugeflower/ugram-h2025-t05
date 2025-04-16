@@ -46,6 +46,11 @@ https://d2ot6lpz34r7nx.cloudfront.net/
 ### Logs
 ![cwlogs.png](cwlogs.png)
 
+## Google Analytics
+### Dashboard
+![ga-dashboard.png](ga-dashboard.png)
+### Events view
+![ga-event.png](ga-event.png)
 
 ## Documentation
 ***
@@ -92,10 +97,17 @@ This applies to publications on both the home feed `/` and user profile `/profil
 - Editing or deleting publications: To modify or remove a publication, click on the pencil or the trashcan located at 
 the top right corner of the post. A user can only modify or delete one of their posts. 
 - Tags and mentions needs to be added with the button "Add" on the right of the creation or update modal and then published with the image. 
-- Mentions needs to follow the format name.othername
-- Viewing one publication in a dedicated view: Clicking on a publication will open it in full-screen mode, allowing for an immersive viewing experience.
+- Viewing one publication in a dedicated view: Clicking on a publication will open it in full-screen mode, allowing for an interactive viewing experience. 
+This view allows users to comment and interact with the post.
+- A reaction button allows user to like a post. This option is available in the home and publicaton views.
+- When creating a publication, the user can edit the picture by adding some filters and drawing.
 
+### Notification system
+This applies to all reaction and comment action.
 
+- A notification is sent to the owner of the publication when a user interacts with one of his publications.
+- The owner can click on the notification to be redirected to the publication page or can clear the notification white the seen button.
+- In the notification menu every notification is accompanied by a resized thumbnail of the picture of the publication.
 
 ## Start app (dev purpose only)
 ***
