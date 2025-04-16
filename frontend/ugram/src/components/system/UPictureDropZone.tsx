@@ -13,7 +13,7 @@ function UPictureDropZone(props: Props) {
       <div className="relative flex m-3">
         <div className="w-full mb-3">
           {props.image !== "" ? (
-            <div className="flex h-60 md:h-100 flex-col items-center justify-center py-3 w-full border border-gray-300 border-dashed rounded-2xl cursor-pointer bg-gray-50">
+            <div className="flex h-60 md:h-150 flex-col items-center justify-center py-3 w-full border border-gray-300 border-dashed rounded-2xl cursor-pointer bg-gray-50">
               <ImageEditor imageData={props.image} onChange={props.onChange} />
             </div>
           ) : (

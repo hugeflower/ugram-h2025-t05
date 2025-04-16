@@ -11,17 +11,12 @@ import java.util.UUID;
 
 public class PictureFactory {
     public static PublicationPictureData createOriginalPictureData(MultipartFile pictureData, UUID userId, UUID publicationId) throws IOException {
-        return new PublicationPictureData(pictureData.getBytes(), userId, PictureType.ORIGINAL, publicationId);
+        ByteArrayOutputStream byteArrayOutputStream = rescaleAndResizePicture(pictureData, 1024, 1024);
+        return new PublicationPictureData(byteArrayOutputStream.toByteArray(), userId, PictureType.ORIGINAL, publicationId);
     }
 
     public static PublicationPictureData createCroppedPictureData(MultipartFile pictureData, UUID userId, UUID publicationId) throws IOException {
-        BufferedImage originalPicture = ImageIO.read(pictureData.getInputStream());
-        BufferedImage croppedSquare = getCroppedSquare(originalPicture);
-        Image resultingImage = croppedSquare.getScaledInstance(48, 48, Image.SCALE_SMOOTH);
-        BufferedImage croppedPicture = new BufferedImage(48, 48, BufferedImage.TYPE_INT_RGB);
-        croppedPicture.getGraphics().drawImage(resultingImage, 0, 0, null);
-        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
-        ImageIO.write(croppedPicture, "jpg", byteArrayOutputStream);
+        ByteArrayOutputStream byteArrayOutputStream = rescaleAndResizePicture(pictureData, 48, 48);
         return new PublicationPictureData(byteArrayOutputStream.toByteArray(), userId, PictureType.CROPPED, publicationId);
     }
 
@@ -31,5 +26,16 @@ public class PictureFactory {
         int x = (originalPicture.getWidth() - squareSide) / 2;
         int y = (originalPicture.getHeight() - squareSide) / 2;
         return originalPicture.getSubimage(x, y, squareSide, squareSide);
+    }
+
+    private static ByteArrayOutputStream rescaleAndResizePicture(MultipartFile pictureData, int targetWidth, int targetHeight) throws IOException {
+        BufferedImage originalPicture = ImageIO.read(pictureData.getInputStream());
+        BufferedImage croppedSquare = getCroppedSquare(originalPicture);
+        Image resultingImage = croppedSquare.getScaledInstance(targetWidth, targetHeight, Image.SCALE_SMOOTH);
+        BufferedImage croppedPicture = new BufferedImage(targetWidth, targetHeight, BufferedImage.TYPE_INT_RGB);
+        croppedPicture.getGraphics().drawImage(resultingImage, 0, 0, null);
+        ByteArrayOutputStream byteArrayOutputStream = new ByteArrayOutputStream();
+        ImageIO.write(croppedPicture, "jpg", byteArrayOutputStream);
+        return byteArrayOutputStream;
     }
 }
