@@ -8,6 +8,15 @@ https://d2ot6lpz34r7nx.cloudfront.net/
 
 #  Overview
 ***
+
+## Advanced Features
+
+- (5) L'usager doit pouvoir rechercher par mot clé ou description avec autocomplétion
+- (5) L'usager doit pouvoir consulter les mots-clés les plus populaires
+- (5) L'usager doit pouvoir appliquer des filtres sur ses photos lors du téléversement
+- (5) L'usager doit pouvoir dessiner sur la photo lors du téléversement
+
+
 ## Technologies
 - Docker
 - AWS (CloudFront, RDS, Beanstalk, S3, SecretManager, CloudWatch)
