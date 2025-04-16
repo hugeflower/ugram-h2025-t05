@@ -81,13 +81,6 @@ function Home() {
     }
   }
 
-  useEffect(() => {
-    const delayInputTimeoutId = setTimeout(() => {
-      setDebouncedInputValue(searchInput);
-    }, 500);
-    return () => clearTimeout(delayInputTimeoutId);
-  }, [searchInput]);
-
   function reloadTagSearch() {
     refetchTag();
     setIsRenderingTag(true);

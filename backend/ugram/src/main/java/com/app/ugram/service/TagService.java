@@ -1,6 +1,5 @@
 package com.app.ugram.service;
 
-import com.app.ugram.domain.publication.Publication;
 import com.app.ugram.domain.tag.Tag;
 import com.app.ugram.domain.tag.TagRepository;
 import org.springframework.beans.factory.annotation.Autowired;
@@ -45,8 +44,8 @@ public class TagService {
         List<String> suggestions = new ArrayList<>();
         for (Tag tag : tags) {
             String name = tag.getName();
-            if (!suggestions.contains("#"+name)) {
-                suggestions.add("#"+name);
+            if (!suggestions.contains("#" + name)) {
+                suggestions.add("#" + name);
             }
         }
         return suggestions;
