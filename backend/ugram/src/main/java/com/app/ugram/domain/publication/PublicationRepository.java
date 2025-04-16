@@ -19,6 +19,8 @@ public interface PublicationRepository {
 
     List<Publication> findByUserId(UUID id, int page, int limit);
 
+    List<Publication> findAllByUserId(UUID userId);
+
     List<Publication> findLatest(int page, int limit);
 
     List<Publication> findByDescription(String description, int page, int limit);

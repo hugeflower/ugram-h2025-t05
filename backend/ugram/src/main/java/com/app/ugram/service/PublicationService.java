@@ -72,11 +72,15 @@ public class PublicationService {
             throw new UpdatingForbiddenPublicationException();
         }
         s3PictureService.deleteFile(publication.getPictureUrl());
+        notificationService.deleteNotificationByPublicationId(id);
         publicationRepository.deleteById(id);
     }
 
     @Transactional
     public void deletePublicationsByUserId(UUID userId) {
+        publicationRepository.findAllByUserId(userId).forEach(publication ->
+            notificationService.deleteNotificationByPublicationId(publication.getId())
+        );
         publicationRepository.deleteByUserId(userId);
     }
 

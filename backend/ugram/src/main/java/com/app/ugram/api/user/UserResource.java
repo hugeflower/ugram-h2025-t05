@@ -6,6 +6,7 @@ import com.app.ugram.api.user.request.UpdateUserRequest;
 import com.app.ugram.api.user.request.UserRequest;
 import com.app.ugram.api.user.response.UserResponse;
 import com.app.ugram.domain.user.User;
+import com.app.ugram.service.PublicationService;
 import com.app.ugram.service.UserService;
 import org.springframework.beans.factory.annotation.Autowired;
 import org.springframework.http.ResponseEntity;
@@ -20,10 +21,12 @@ import java.util.UUID;
 @RequestMapping("/users")
 public class UserResource {
     private final UserService service;
+    private final PublicationService publicationService;
 
     @Autowired
-    public UserResource(UserService service) {
+    public UserResource(UserService service, PublicationService publicationService) {
         this.service = service;
+        this.publicationService = publicationService;
     }
 
     @GetMapping
@@ -78,6 +81,7 @@ public class UserResource {
     @DeleteMapping()
     public ResponseEntity<Void> delete() {
         User currentUser = service.getCurrentUser();
+        publicationService.deletePublicationsByUserId(currentUser.getId());
         service.deleteUser(currentUser.getId());
 
         return ResponseEntity.noContent().build();
