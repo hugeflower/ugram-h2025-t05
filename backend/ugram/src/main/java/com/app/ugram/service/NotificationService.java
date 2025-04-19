@@ -32,4 +32,8 @@ public class NotificationService {
     public Notification getNotificationById(UUID id) {
         return notificationRepository.findById(id);
     }
+
+    public void deleteNotificationByPublicationId(UUID publicationId) {
+        notificationRepository.deleteByPublicationId(publicationId);
+    }
 }

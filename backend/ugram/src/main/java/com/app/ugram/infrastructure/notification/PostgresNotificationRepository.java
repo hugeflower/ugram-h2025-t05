@@ -56,4 +56,12 @@ public class PostgresNotificationRepository implements NotificationRepository {
 
         return NotificationModelMapper.from(model);
     }
+
+    @Override
+    public void deleteByPublicationId(UUID publicationId) {
+        List<NotificationModel> relatedNotifications = client.findByPublicationId(publicationId.toString());
+        for (NotificationModel notificationModel : relatedNotifications) {
+            client.deleteById(notificationModel.getId());
+        }
+    }
 }

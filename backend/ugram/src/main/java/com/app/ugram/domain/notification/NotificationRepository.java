@@ -9,4 +9,5 @@ public interface NotificationRepository {
     List<Notification> getUnseenByUserId(UUID userId, int page, int limit);
 
     Notification findById(UUID id);
+    void deleteByPublicationId(UUID publicationId);
 }

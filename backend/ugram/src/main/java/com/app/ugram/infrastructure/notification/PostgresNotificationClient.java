@@ -7,4 +7,5 @@ import java.util.List;
 
 public interface PostgresNotificationClient extends JpaRepository<NotificationModel, String> {
     List<NotificationModel> findByUserIdAndSeenFalse(String userId, Pageable pageable);
+    List<NotificationModel> findByPublicationId(String publicationId);
 }
