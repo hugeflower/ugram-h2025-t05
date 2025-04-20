@@ -18,11 +18,5 @@ public class AppServer {
     public static void main(String[] args) {
         ApplicationContext context = SpringApplication.run(AppServer.class, args);
         AppServer appServer = context.getBean(AppServer.class);
-        appServer.clearDatabase();
-    }
-
-    private void clearDatabase() {
-        userRepository.deleteAll();
-        publicationRepository.deleteAll();
     }
 }
