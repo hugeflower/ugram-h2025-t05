@@ -6,6 +6,10 @@
 ## uGram link
 https://d2ot6lpz34r7nx.cloudfront.net/
 
+## Swagger link
+Open a web browser and navigate
+to https://d36uu7gmhgzd7j.cloudfront.net/swagger-ui/index.html#/
+
 #  Overview
 ***
 
@@ -60,6 +64,8 @@ https://d2ot6lpz34r7nx.cloudfront.net/
 ![ga-dashboard.png](ga-dashboard.png)
 ### Events view
 ![ga-event.png](ga-event.png)
+### Realtime overview
+![ga-realtime-overview.png](ga-realtime-overview.png)
 
 ## Documentation
 ***

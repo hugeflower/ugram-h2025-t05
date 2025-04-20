@@ -30,7 +30,7 @@ To access the Swagger UI for this application:
 
 1. Start the Spring Boot application.
 2. Open a web browser and navigate
-   to [http://localhost:8181/swagger-ui/index.html#](http://localhost:8181/swagger-ui/index.html#).
+   to [https://d36uu7gmhgzd7j.cloudfront.net/swagger-ui/index.html#/](http://localhost:8181/swagger-ui/index.html#).
 
 ## Database migrations
 run the following command to apply new migrations
