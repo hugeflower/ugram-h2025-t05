@@ -19,13 +19,12 @@ function NotificationMenu({ className }: Props) {
   }
 
   return (
-    !isLoading &&
-    getNotificationCount() != 0 && (
+    !isLoading && (
       <div className={className}>
         <Menu>
           <MenuHandler>
             <div className={"p-0 m-0"}>
-              <NotificationCounter count={getNotificationCount()} />
+              {getNotificationCount() > 0 && (<NotificationCounter count={getNotificationCount()} />)}
             </div>
           </MenuHandler>
           <MenuList className="flex flex-col gap-2 bg-gray-900 text-white border border-gray-700 shadow-lg max-h-72 w-full lg:w-fit lg:max-w-300">

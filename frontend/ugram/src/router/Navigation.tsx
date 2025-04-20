@@ -16,11 +16,11 @@ function Navigation({ children }: { children: React.ReactElement }) {
       <div> {children} </div>
       {authenticated && (
         <>
-          <NotificationMenu className={"fixed bottom-36 right-6 z-10"} />
           <UModal icon={<UPlusRoundButton />} className={"fixed bottom-6 right-6 z-10"} title={"Create a publication"}>
             <PublicationCreationForm />
           </UModal>
-          <Menu className={"fixed bottom-21 right-6 z-10"} />
+          <NotificationMenu className={"fixed bottom-21 right-6 z-10"} />
+          <Menu className={"fixed bottom-36 right-6 z-10"} />
         </>
       )}
     </div>
