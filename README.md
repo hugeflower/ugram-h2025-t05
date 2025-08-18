@@ -1,14 +1,8 @@
 # ugram-h2025
-- Charlie Brassard 536 874 757
-- Hugo Lafleur 909 199 969
-- Alexis Leduc 536 784 932
+- Charlie Brassard 
+- Hugo Lafleur 
+- Alexis Leduc
 
-## uGram link
-https://d2ot6lpz34r7nx.cloudfront.net/
-
-## Swagger link
-Open a web browser and navigate
-to https://d36uu7gmhgzd7j.cloudfront.net/swagger-ui/index.html#/
 
 #  Overview
 ***
